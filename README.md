@@ -51,3 +51,20 @@ YouTubeチャンネル「世界クリーチャー図鑑」（https://www.youtube
   - `name_en` / `name_ko` / `name_zh`：各言語のクリーチャー名（全300件整備済み）
   - `hook_en` / `hook_ko` / `hook_zh`：フックの翻訳（公開済み・予約済み・制作中分のみ。制作予定分は常時マスク表示のため不要）
 - ネタバレ防止マスク（公開中のみ本名表示、それ以外は「？？？」）は全言語で適用される。検索も各言語の公開中タイトルだけが対象。
+
+## 自動再生成（C方式・2026-12-02移行）
+
+- **正本ソースは GitHub リポジトリの `source` ブランチ**（`episodes.json` と `build_site.py`）。この2ファイルは main ブランチには置かない。main に置くと GitHub Pages でそのまま配信され、未公開分を含む全データが漏れてしまうため。
+- GitHub Actions ワークフロー `.github/workflows/daily-rebuild.yml`（main ブランチ）が毎日 **09:00 UTC = 18:00 JST** に自動実行され、`source` ブランチのソースでサイト一式を再生成し、**差分がある場合のみ** main へコミット＆プッシュする。個別ページとVSページの開示判定は生成日ベースなので、その日の18:00公開分はこの再生成で開示される（トップページ側は従来どおり閲覧日ベースで自動切替）。
+- **ローカルで `episodes.json`（や `build_site.py`）を更新したら、必ず `source` ブランチへも同じ内容を push すること。** 忘れると、翌18:00の自動再生成が旧ソースで生成物を上書きし、ローカルの変更が消える。
+  ```bash
+  # マニフェスト（NUL区切りで対象パスを書いたファイル）を用意してから：
+  printf 'episodes.json\0build_site.py\0' > /tmp/paths-source.bin
+  /opt/hatch/bin/github push-files --owner world-creature-zukan \
+    --repo world-creature-zukan.github.io --branch source \
+    --message "Update site source" \
+    --source-dir ~/workspace/kieta_mono_zukan/website \
+    --paths-file /tmp/paths-source.bin
+  ```
+- ローカルで手動ビルドして生成物を main へ直接 push するのは**旧手順**。今後は原則として行わない（自動再生成と競合し、`source` ブランチ側の内容で上書きされる）。緊急時に手動で反映した場合は、その元になった `episodes.json` を `source` ブランチへも必ず同期すること。
+- 手動で再生成を試したいときは、GitHub の Actions 画面から「Daily rebuild (18:00 JST)」を workflow_dispatch で実行する。`dry_run`（デフォルト true）のままならビルドと差分確認だけでコミットしない。**公開日当日の18:00より前に dry_run=false で実行すると、個別ページが先行開示されるので注意。**

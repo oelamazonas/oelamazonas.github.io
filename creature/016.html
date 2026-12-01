@@ -80,12 +80,14 @@
     overflow-x:hidden;}
   a{color:inherit;}
   ::selection{background:var(--yellow); color:#191100;}
-  .lang-switch{position:absolute; top:14px; right:14px; z-index:5; display:flex; gap:6px;}
-  .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
-    padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
-    color:var(--muted); box-shadow:3px 3px 0 #000; text-decoration:none;}
-  .lang-switch a:hover{color:var(--text); transform:translateY(-1px);}
-  .lang-switch a.on{background:var(--yellow); color:#191100;}
+  .lang-dd{position:absolute; top:14px; right:14px; z-index:5; display:inline-block;}
+  .lang-dd select{appearance:none; -webkit-appearance:none; font-family:var(--pop);
+    font-weight:800; font-size:.82rem; letter-spacing:.06em; height:38px; line-height:1;
+    padding:0 29px 0 12px; border:3px solid #000; border-radius:9px;
+    background:var(--yellow); color:#191100; box-shadow:3px 3px 0 #000; cursor:pointer;}
+  .lang-dd::after{content:"\25BE"; position:absolute; right:10px; top:50%;
+    transform:translateY(-52%); font-size:.75rem; font-weight:900; color:#191100;
+    pointer-events:none;}
   .topbar{position:relative; max-width:880px; margin:0 auto; padding:20px 16px 4px;}
   .logo{display:inline-block; font-family:var(--pop); font-size:.78rem; font-weight:800;
     letter-spacing:.28em; color:#fff; background:linear-gradient(180deg,#ff5a3c,#e8232a);
@@ -174,8 +176,10 @@
   footer a{color:var(--cyan); text-decoration:none; font-weight:700;}
   footer .links{display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;}
   @media (max-width:640px){
-    .lang-switch{top:10px; right:10px; gap:5px;}
-    .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
+    .lang-dd{top:10px; right:10px;}
+    .lang-dd select{height:34px; font-size:.72rem; padding:0 23px 0 9px;
+      border-width:2.5px; box-shadow:2.5px 2.5px 0 #000;}
+    .lang-dd::after{right:8px; font-size:.68rem;}
     .thumb-ph{font-size:2.2rem; -webkit-text-stroke:1.5px var(--yellow);}
     .body{padding:16px 15px 20px;}
     .nav a,.nav .spacer{min-width:110px;}
@@ -183,7 +187,7 @@
 </style>
 </head>
 <body>
-<nav class="lang-switch" aria-label="Language"><a href="016.html" hreflang="ja" class="on">JA</a><a href="016-en.html" hreflang="en">EN</a><a href="016-ko.html" hreflang="ko">KO</a><a href="016-zh.html" hreflang="zh">ZH</a></nav>
+<span class="lang-dd"><select class="lang-select" aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="016.html" selected>JA</option><option value="016-en.html">EN</option><option value="016-ko.html">KO</option><option value="016-zh.html">ZH</option></select></span>
 <div class="topbar"><a class="logo" href="../index.html">WORLD CREATURE ZUKAN</a></div>
 <main>
   <article class="panel">

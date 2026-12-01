@@ -118,6 +118,35 @@
   .daterow b{color:var(--text);}
   .hook{font-size:1.02rem; color:var(--text); margin-top:14px; line-height:1.8;}
   .hook.teaser{color:var(--muted);}
+  /* ===== 図鑑スペック（公開中のみ表示） ===== */
+  .spec{margin-top:20px; background:var(--panel2); border:3px solid #000;
+    border-top:8px solid var(--cyan); border-radius:10px; box-shadow:5px 5px 0 rgba(0,0,0,.5);
+    padding:14px 16px 15px;}
+  .spec-title{font-family:var(--display); font-weight:900; font-size:1.02rem;
+    letter-spacing:.08em; color:var(--cyan); margin-bottom:11px;}
+  .spec-row{display:flex; align-items:center; gap:11px; margin-top:9px;}
+  .spec-lbl{flex:0 0 4.6em; font-family:var(--pop); font-size:.8rem; font-weight:800; color:var(--muted);}
+  .spec-bar{flex:1; height:15px; background:#05070f; border:2px solid #000; border-radius:6px; overflow:hidden;}
+  .spec-fill{height:100%; border-radius:3px;}
+  .spec-fill.len{background:linear-gradient(90deg,#1d7fb8,var(--cyan));}
+  .spec-fill.wgt{background:linear-gradient(90deg,#7a5af8,#b18cff);}
+  .spec-fill.dgr{background:linear-gradient(90deg,#ff9a1f,var(--red));}
+  .spec-val{flex:0 0 auto; min-width:5.2em; text-align:right; font-family:var(--display);
+    font-weight:900; font-size:.98rem;}
+  .spec-status{display:inline-block; margin-left:2px; font-family:var(--pop); font-size:.85rem;
+    font-weight:800; color:#191100; background:var(--yellow); border:2px solid #000;
+    border-radius:6px; box-shadow:2px 2px 0 #000; padding:2px 11px;}
+  /* ===== シェアボタン ===== */
+  .share-row{display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin-top:20px;}
+  .share-row .share-lbl{font-family:var(--pop); font-size:.8rem; font-weight:800;
+    color:var(--muted); letter-spacing:.1em;}
+  .share-btn{display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+    padding:8px 18px; border-radius:9px; border:2.5px solid #000; box-shadow:3px 3px 0 #000;
+    font-family:var(--pop); font-weight:800; font-size:.85rem; text-decoration:none; color:#fff;}
+  .share-btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 #000;}
+  .share-x{background:#000; border-color:#3a3f4d;}
+  .share-threads{background:#1c1c22;}
+  .share-line{background:#06c755; color:#06330f;}
   .btn{display:inline-block; font-family:var(--pop); padding:13px 28px; border-radius:12px;
     font-weight:800; text-decoration:none; font-size:1rem; border:3px solid #000;
     box-shadow:6px 6px 0 rgba(0,0,0,.65); transition:transform .12s, box-shadow .12s;
@@ -159,7 +188,9 @@
       <div class="badges"><span class="badge b-live">Published</span></div>
       
       <p class="hook">One of the largest flying animals ever — it flew with the height of a giraffe</p>
+      <div class="spec"><div class="spec-title">Zukan Specs</div><div class="spec-row"><span class="spec-lbl">Length</span><div class="spec-bar"><div class="spec-fill len" style="width:90%"></div></div><span class="spec-val">10.5m</span></div><div class="spec-row"><span class="spec-lbl">Weight</span><div class="spec-bar"><div class="spec-fill wgt" style="width:76%"></div></div><span class="spec-val">225kg</span></div><div class="spec-row"><span class="spec-lbl">Danger</span><div class="spec-bar"><div class="spec-fill dgr" style="width:40%"></div></div><span class="spec-val">40 / 100</span></div><div class="spec-row"><span class="spec-lbl">Status</span><span class="spec-status">Extinct</span></div></div>
       <a class="btn" href="https://youtu.be/FHAsuNrcK0Q" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+      <div class="share-row"><span class="share-lbl">Share</span><a class="share-btn share-x" href="https://twitter.com/intent/tweet?text=Quetzalcoatlus%20%7C%20No.024%20%7C%20World%20Creature%20Zukan&amp;url=https%3A%2F%2Fworld-creature-zukan.github.io%2Fcreature%2F024-en.html" target="_blank" rel="noopener">X</a><a class="share-btn share-threads" href="https://www.threads.net/intent/post?text=Quetzalcoatlus%20%7C%20No.024%20%7C%20World%20Creature%20Zukan%20https%3A%2F%2Fworld-creature-zukan.github.io%2Fcreature%2F024-en.html" target="_blank" rel="noopener">Threads</a><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fworld-creature-zukan.github.io%2Fcreature%2F024-en.html" target="_blank" rel="noopener">LINE</a></div>
     </div>
   </article>
   <nav class="nav"><a href="023-en.html">← Previous creature<small>No.023 Mongolian Death Worm</small></a><a href="../en.html">Back to the Zukan top</a><a href="025-en.html">Next creature →<small>No.025 Box Jellyfish</small></a></nav>

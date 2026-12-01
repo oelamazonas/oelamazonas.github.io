@@ -242,9 +242,9 @@
   a{color:inherit;}
   ::selection{background:var(--yellow); color:#191100;}
 
-  /* ===== 右上コントロール（言語＋モード切替） ===== */
-  .top-controls{position:absolute; top:14px; right:14px; z-index:20; display:flex;
-    flex-direction:column; align-items:flex-end; gap:8px;}
+  /* ===== 左上コントロール（言語＋モード切替） ===== */
+  .top-controls{position:absolute; top:14px; left:14px; z-index:20; display:flex;
+    flex-direction:column; align-items:flex-start; gap:8px;}
   .lang-switch{display:flex; gap:6px;}
   .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
     padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
@@ -289,6 +289,45 @@
   .btn-list{background:#0d173a; color:var(--cyan); border-color:var(--cyan);
     box-shadow:6px 6px 0 rgba(0,0,0,.65);}
   .btn-list:hover{color:#fff;}
+  .btn-vs{background:var(--yellow); color:#191100; transform:rotate(1.2deg);}
+  .btn-vs:hover{transform:rotate(0deg) translateY(-2px);}
+
+  /* ===== 今日の一体＋ガチャ ===== */
+  .today{margin-top:22px; background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:3px solid #000; border-top:9px solid var(--red); border-radius:12px;
+    box-shadow:8px 8px 0 rgba(0,0,0,.55); padding:16px 18px 18px;}
+  .today-head{display:flex; align-items:center; justify-content:space-between; gap:12px;
+    flex-wrap:wrap; margin-bottom:13px;}
+  .today-title{font-family:var(--display); font-size:1.25rem; font-weight:900;
+    letter-spacing:.06em; color:var(--yellow); text-shadow:2px 2px 0 #000;}
+  .gacha-btn{font-family:var(--pop); font-weight:800; font-size:.9rem; padding:9px 18px;
+    min-height:44px; border-radius:10px; border:3px solid #000; cursor:pointer;
+    background:linear-gradient(180deg,#ff5a3c,#e8232a); color:#fff;
+    box-shadow:4px 4px 0 #000; transition:transform .12s, box-shadow .12s;}
+  .gacha-btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000;}
+  .today-card{display:flex; gap:18px; align-items:stretch;}
+  .today-card .t-media{flex:0 0 46%; position:relative;}
+  .today-card .t-thumb{display:block; width:100%; height:100%; aspect-ratio:16/9;
+    object-fit:cover; border-radius:9px; border:2.5px solid #000; background:#05070f;}
+  .today-card .t-body{flex:1; display:flex; flex-direction:column; gap:7px; min-width:0;}
+  .today-card .t-name{font-size:1.45rem; font-weight:900; line-height:1.3;}
+  .today-card .t-hook{font-size:.92rem; color:var(--muted); flex:1;}
+  .today-card .t-btns{display:flex; gap:9px; flex-wrap:wrap;}
+  @keyframes gachaPop{0%{transform:scale(.96) rotate(-.6deg);}55%{transform:scale(1.015) rotate(.4deg);}100%{transform:scale(1) rotate(0);}}
+  .gacha-pop{animation:gachaPop .38s ease-out;}
+
+  /* ===== シェアボタン ===== */
+  .share-row{display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin-top:16px;}
+  .share-row .share-lbl{font-family:var(--pop); font-size:.8rem; font-weight:800;
+    color:var(--muted); letter-spacing:.1em;}
+  .share-btn{display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+    padding:8px 18px; border-radius:9px; border:2.5px solid #000; box-shadow:3px 3px 0 #000;
+    font-family:var(--pop); font-weight:800; font-size:.85rem; text-decoration:none; color:#fff;}
+  .share-btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 #000;}
+  .share-x{background:#000; border-color:#3a3f4d;}
+  .share-threads{background:#1c1c22;}
+  .share-line{background:#06c755; color:#06330f;}
+  footer .share-row{justify-content:center; margin:0 0 14px;}
 
   /* ===== 統計：能力値パネル ===== */
   .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
@@ -429,7 +468,7 @@
 
   @media (max-width:640px){
     header{padding:108px 16px 30px;}
-    .top-controls{top:10px; right:10px; gap:6px;}
+    .top-controls{top:10px; left:10px; gap:6px;}
     .lang-switch{gap:5px;}
     .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
     .mt-btn{font-size:.8rem; padding:6px 13px; min-height:36px;}
@@ -457,6 +496,10 @@
     .hook{font-size:.78rem;}
     .badge{font-size:.66rem; padding:2px 8px;}
     #map{height:70vh; min-height:460px;}
+    .today{padding:13px 13px 15px;}
+    .today-card{flex-direction:column; gap:12px;}
+    .today-card .t-media{flex:none;}
+    .today-card .t-name{font-size:1.2rem;}
     .cz-popup .leaflet-popup-content{margin:11px 12px;}
   }
 </style>
@@ -477,6 +520,7 @@
   <div class="cta">
     <a class="btn btn-sub" href="https://www.youtube.com/@world_creature_zukan?sub_confirmation=1" target="_blank" rel="noopener">▶ 채널 구독</a>
     <a class="btn btn-list" href="https://www.youtube.com/playlist?list=PLOZLUPs_fgis" target="_blank" rel="noopener">본편 재생목록</a>
+    <a class="btn btn-vs" href="vs-ko.html">⚔ VS 대결</a>
   </div>
   <div class="stats">
     <div class="stat live"><div class="num" id="stLive">-</div><div class="lbl">공개 중</div></div>
@@ -485,6 +529,13 @@
   </div>
 </header>
 <main>
+  <section class="today" id="todaySec">
+    <div class="today-head">
+      <span class="today-title">오늘의 크리처</span>
+      <button type="button" class="gacha-btn" id="gachaBtn">🎲 랜덤 뽑기</button>
+    </div>
+    <div id="todayCard"></div>
+  </section>
   <div class="controls" id="controls">
     <input class="search" id="q" type="search" placeholder="이름으로 검색 (예: 메갈로돈, 호랑이, 크라켄)" aria-label="이름으로 검색">
     <div class="chips" id="chips"></div>
@@ -495,6 +546,7 @@
   </div>
 </main>
 <footer>
+  <div class="share-row"><span class="share-lbl">공유</span><a class="share-btn share-x" href="https://twitter.com/intent/tweet?text=%EC%84%B8%EA%B3%84%20%ED%81%AC%EB%A6%AC%EC%B2%98%20%EB%8F%84%EA%B0%90%20%7C%20%EC%A7%84%EC%A7%9C%EB%A1%9C%20%EC%A1%B4%EC%9E%AC%ED%95%98%EB%8A%94%20%EC%83%9D%EB%AC%BC%20300%EC%A2%85%21%20%EC%8B%AC%ED%95%B4%C2%B7%EA%B3%A0%EB%8C%80%C2%B7%EC%9C%84%ED%97%98%C2%B7UMA%EB%A5%BC%20%EB%A7%A4%EC%9D%BC%20%EC%98%81%EC%83%81%EC%9C%BC%EB%A1%9C%20%EC%86%8C%EA%B0%9C&amp;url=https%3A%2F%2Fworld-creature-zukan.github.io%2Fko.html" target="_blank" rel="noopener">X</a><a class="share-btn share-threads" href="https://www.threads.net/intent/post?text=%EC%84%B8%EA%B3%84%20%ED%81%AC%EB%A6%AC%EC%B2%98%20%EB%8F%84%EA%B0%90%20%7C%20%EC%A7%84%EC%A7%9C%EB%A1%9C%20%EC%A1%B4%EC%9E%AC%ED%95%98%EB%8A%94%20%EC%83%9D%EB%AC%BC%20300%EC%A2%85%21%20%EC%8B%AC%ED%95%B4%C2%B7%EA%B3%A0%EB%8C%80%C2%B7%EC%9C%84%ED%97%98%C2%B7UMA%EB%A5%BC%20%EB%A7%A4%EC%9D%BC%20%EC%98%81%EC%83%81%EC%9C%BC%EB%A1%9C%20%EC%86%8C%EA%B0%9C%20https%3A%2F%2Fworld-creature-zukan.github.io%2Fko.html" target="_blank" rel="noopener">Threads</a><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fworld-creature-zukan.github.io%2Fko.html" target="_blank" rel="noopener">LINE</a></div>
   <div class="links">
     <a href="https://www.youtube.com/@world_creature_zukan" target="_blank" rel="noopener">YouTube 채널</a>
     <a href="https://www.youtube.com/playlist?list=PLOZLUPs_fgis" target="_blank" rel="noopener">본편 재생목록</a>
@@ -593,6 +645,39 @@ function renderStats(){
 document.getElementById("q").addEventListener("input", ev => { curQuery = ev.target.value.trim(); render(); });
 renderChips(); renderStats(); render();
 
+/* ===== 今日の一体＋ランダムガチャ（対象は公開中のみ） =====
+   日替わりは閲覧日（YYYYMMDD）から決定的に1体を選ぶ。サーバー不要。 */
+function liveList(){ return EPISODES.filter(e => eff(e) === "live"); }
+function todayCardHtml(e){
+  const no = "No." + String(e.no).padStart(3, "0");
+  let h = '<div class="today-card">';
+  h += '<div class="t-media"><img class="t-thumb" loading="lazy" src="https://i.ytimg.com/vi/' + ytId(e.youtube_url) + '/hqdefault.jpg" alt="' + esc(e.name) + '"><div class="sticker">' + no + '</div></div>';
+  h += '<div class="t-body"><div class="t-name">' + esc(e.name) + '</div>';
+  h += '<span class="cat">' + esc(e.category) + '</span>';
+  if (e.hook) h += '<p class="t-hook">' + esc(e.hook) + '</p>';
+  h += '<div class="t-btns">';
+  if (e.detail) h += '<a class="pop-btn detail" href="creature/' + String(e.no).padStart(3, "0") + DETAIL_SUFFIX + '.html">' + esc(S.map_detail) + '</a>';
+  h += '<a class="pop-btn watch" href="' + e.youtube_url + '" target="_blank" rel="noopener">' + esc(S.map_watch) + '</a>';
+  h += '</div></div></div>';
+  return h;
+}
+(function initToday(){
+  const live = liveList();
+  const sec = document.getElementById("todaySec");
+  if (!live.length){ sec.style.display = "none"; return; }
+  const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  document.getElementById("todayCard").innerHTML = todayCardHtml(live[seed % live.length]);
+  document.getElementById("gachaBtn").addEventListener("click", () => {
+    const l2 = liveList();
+    if (!l2.length) return;
+    const box = document.getElementById("todayCard");
+    box.innerHTML = todayCardHtml(l2[Math.floor(Math.random() * l2.length)]);
+    box.classList.remove("gacha-pop");
+    void box.offsetWidth;
+    box.classList.add("gacha-pop");
+  });
+})();
+
 /* ===== マップモード（世界クリーチャーマップ） =====
    MAP_DATA は {no, lat, lng} のみ（+公開中のみ region）。
    名前・フックは EPISODES 側から引き、公開判定はカードと同じ eff() を使う。
@@ -650,9 +735,15 @@ function initMap(){
     touchZoom: true, doubleClickZoom: true, scrollWheelZoom: true,
     zoomSnap: 0.25, wheelPxPerZoomLevel: 90
   });
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
-    subdomains: "abcd", maxZoom: 19
+  /* ベースマップは Esri World Dark Gray Base（APIキー不要）。
+     CARTO basemaps は「API KEY REQUIRED」のプレースホルダ画像を返すように
+     なったため 2026-12-01 に切り替え。地名ラベルは Reference 層を重ねる。 */
+  const esriAttr = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, and the GIS user community';
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+    attribution: esriAttr, maxZoom: 16
+  }).addTo(mapObj);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "", maxZoom: 16
   }).addTo(mapObj);
   let layer;
   if (L.markerClusterGroup){

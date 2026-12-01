@@ -43,6 +43,15 @@ SITE = "https://world-creature-zukan.github.io"
 CHANNEL_URL = "https://www.youtube.com/@world_creature_zukan"
 PLAYLIST_URL = "https://www.youtube.com/playlist?list=PLOZLUPs_fgis"
 OG_IMAGE = "https://i.ytimg.com/vi/74kCrlILI5k/hqdefault.jpg"
+GA_MEASUREMENT_ID = "G-6SFC29E32K"
+GA_SNIPPET = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=__GA_ID__"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '__GA_ID__');
+</script>""".replace("__GA_ID__", GA_MEASUREMENT_ID)
 
 LANG_ORDER = ["ja", "en", "ko", "zh"]
 LANG_FILE = {"ja": "index.html", "en": "en.html", "ko": "ko.html", "zh": "zh.html"}
@@ -178,6 +187,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+%%GA_TAG%%
 <title>%%TITLE%%</title>
 <meta name="description" content="%%DESC%%">
 <link rel="canonical" href="%%CANONICAL%%">
@@ -604,6 +614,7 @@ def build_page(episodes, lang, today):
     strings["unit"] = L["unit"]
     html = TEMPLATE
     repl = {
+        "%%GA_TAG%%": GA_SNIPPET,
         "%%HTML_LANG%%": lang,
         "%%TITLE%%": L["title"],
         "%%DESC%%": L["desc"],

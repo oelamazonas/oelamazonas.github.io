@@ -294,6 +294,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 %%GA_TAG%%
+%%FAVICON%%
 <title>%%TITLE%%</title>
 <meta name="description" content="%%DESC%%">
 <link rel="canonical" href="%%CANONICAL%%">
@@ -1004,6 +1005,21 @@ def build_jsonld(episodes, lang, today):
     return json.dumps(data, ensure_ascii=False, indent=1)
 
 
+def favicon_links(prefix):
+    """ファビコン一式への <link> 群。prefix は個別ページ用の "../" など。
+    favicon.svg はチャンネルアイコンのPNGを埋め込んだテキストファイル
+    （GitHubコネクタの push が UTF-8 のみ対応のため、バイナリの ico/PNG は
+    別途 GitHub Web UI 等のバイナリ経路で配置する。リンクは先行して入れてある）。"""
+    return (
+        f'<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">\n'
+        f'<link rel="icon" href="{prefix}favicon.ico" sizes="any">\n'
+        f'<link rel="icon" type="image/png" sizes="32x32" href="{prefix}favicon-32.png">\n'
+        f'<link rel="icon" type="image/png" sizes="192x192" href="{prefix}icon-192.png">\n'
+        f'<link rel="icon" type="image/png" sizes="512x512" href="{prefix}icon-512.png">\n'
+        f'<link rel="apple-touch-icon" sizes="180x180" href="{prefix}apple-touch-icon.png">'
+    )
+
+
 def vs_filename(lang):
     return f"vs{VS_SUFFIX[lang]}.html"
 
@@ -1040,6 +1056,7 @@ def build_page(episodes, lang, today):
     html = TEMPLATE
     repl = {
         "%%GA_TAG%%": GA_SNIPPET,
+        "%%FAVICON%%": favicon_links(""),
         "%%HTML_LANG%%": lang,
         "%%TITLE%%": L["title"],
         "%%DESC%%": L["desc"],
@@ -1086,6 +1103,7 @@ DETAIL_TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 %%GA_TAG%%
+%%FAVICON%%
 <title>%%TITLE%%</title>
 <meta name="description" content="%%DESC%%">
 <link rel="canonical" href="%%CANONICAL%%">
@@ -1448,6 +1466,7 @@ def build_detail_page(e, lang, today, prev_e, next_e):
     html = DETAIL_TEMPLATE
     repl = {
         "%%GA_TAG%%": GA_SNIPPET,
+        "%%FAVICON%%": favicon_links("../"),
         "%%HTML_LANG%%": lang,
         "%%TITLE%%": esc(title),
         "%%DESC%%": esc(desc),
@@ -1521,6 +1540,7 @@ VS_TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 %%GA_TAG%%
+%%FAVICON%%
 <title>%%TITLE%%</title>
 <meta name="description" content="%%DESC%%">
 <link rel="canonical" href="%%CANONICAL%%">
@@ -1811,6 +1831,7 @@ def build_vs_page(episodes, lang, today):
     html = VS_TEMPLATE
     repl = {
         "%%GA_TAG%%": GA_SNIPPET,
+        "%%FAVICON%%": favicon_links(""),
         "%%HTML_LANG%%": lang,
         "%%TITLE%%": esc(f"{V['title']} | {L['site_name']}"),
         "%%DESC%%": esc(L["desc"]),

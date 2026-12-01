@@ -31,8 +31,11 @@ SEO（2026-12-01 追加）:
 - sitemap.xml（4言語 + privacy）と robots.txt（sitemap 明記）を生成する。
 
 マップモード（2026-12-01 追加）:
-- 各言語トップページ右上に「図鑑／マップ」モード切替トグル（言語スイッチャーと並置）。
-- マップは Leaflet.js（CDN）+ CARTO dark basemap。ピンは全300体分。
+- 各言語トップページ左上に「図鑑／マップ」モード切替トグル（言語スイッチャーと
+  同じ .top-controls 群に配置。2026-12-01 オーナー指示で右上→左上へ移動）。
+- マップは Leaflet.js（CDN）+ Esri World Dark Gray Base（APIキー不要。当初使った
+  CARTO basemaps が「API KEY REQUIRED」のプレースホルダ画像を返すようになったため
+  2026-12-01 に切替。地名は World Dark Gray Reference 層を重ねて表示）。ピンは全300体分。
 - 地域データは episodes.json の region_ja/en/ko/zh + lat/lng（全300件整備済み）。
 - マップ用データ（MAP_DATA）は {no, lat, lng} のみで、名前・フックは一切含めない。
   region ラベルは生成時点で公開中の分だけ付ける。未公開のポップアップは
@@ -40,6 +43,20 @@ SEO（2026-12-01 追加）:
   公開判定はカードと同じ eff()（閲覧日ベース）で、公開日を過ぎればピンの中身も
   再生成なしで自動的に本名表示に切り替わる（名前・フックは EPISODES 側から引く）。
 - 密集対策に Leaflet.markercluster を使用（世界観デザインの丸バッジ＋件数）。
+
+追加機能4点（2026-12-01 追加）:
+- スペック強化: episodes.json の stats（length_m / weight_kg / danger 1-100 /
+  status）を個別ページ対象57件に整備。個別ページでは公開中のみ図鑑カード風の
+  スペック欄（体長・体重・危険度バー＋ステータス）を表示する。未公開ページには
+  数字自体が正体のヒントになるため一切出さない（開示は名前・フックと同じ
+  生成時 is_live 判定に連動）。
+- VS比較モード: vs[-lang].html を生成。VS_DATA は生成時点で公開中の話だけに
+  絞り、未公開の名前・スペック・地域を含めない。2体選ぶと比較バー＋勝敗表示、
+  ランダム対決ボタン付き。公開が増えれば再生成で自動的に増える。
+- 今日の一体＋ガチャ: トップの「今日の一体」は閲覧日（YYYYMMDD）から決定的に
+  公開中の1体を選ぶ。ガチャは公開中からランダム表示。どちらも実行時 eff() で
+  公開中のみに限定。
+- シェアボタン: 公開中の個別ページと各言語トップに X / Threads / LINE を設置。
 
 デザイン（2026-12-01 リニューアル）:
   80年代アメリカ映画ポスター×アメコミ。深海の紺黒に黄・赤・シアンのポップ3色、
@@ -112,6 +129,8 @@ LANGS = {
         "foot_yt": "YouTubeチャンネル", "foot_privacy": "プライバシーポリシー",
         "itemlist_name": "公開中のクリーチャー一覧",
         "mode_zukan": "図鑑", "mode_map": "マップ",
+        "vs_btn": "⚔ VS対決", "today_title": "今日の一体", "gacha_btn": "🎲 ランダムガチャ",
+        "share_lbl": "シェア",
         "js": {
             "map_detail": "図鑑ページへ", "map_watch": "▶ 動画を見る",
             "all": "すべて",
@@ -138,6 +157,8 @@ LANGS = {
         "foot_yt": "YouTube Channel", "foot_privacy": "Privacy Policy",
         "itemlist_name": "Published Creatures",
         "mode_zukan": "Zukan", "mode_map": "Map",
+        "vs_btn": "⚔ VS Battle", "today_title": "Creature of the Day", "gacha_btn": "🎲 Random Draw",
+        "share_lbl": "Share",
         "js": {
             "map_detail": "View entry", "map_watch": "▶ Watch video",
             "all": "All",
@@ -164,6 +185,8 @@ LANGS = {
         "foot_yt": "YouTube 채널", "foot_privacy": "개인정보 처리방침",
         "itemlist_name": "공개 중인 크리처 목록",
         "mode_zukan": "도감", "mode_map": "지도",
+        "vs_btn": "⚔ VS 대결", "today_title": "오늘의 크리처", "gacha_btn": "🎲 랜덤 뽑기",
+        "share_lbl": "공유",
         "js": {
             "map_detail": "도감 페이지로", "map_watch": "▶ 영상 보기",
             "all": "전체",
@@ -190,6 +213,8 @@ LANGS = {
         "foot_yt": "YouTube频道", "foot_privacy": "隐私政策",
         "itemlist_name": "已发布生物列表",
         "mode_zukan": "图鉴", "mode_map": "地图",
+        "vs_btn": "⚔ VS对决", "today_title": "今日生物", "gacha_btn": "🎲 随机抽取",
+        "share_lbl": "分享",
         "js": {
             "map_detail": "查看图鉴页", "map_watch": "▶ 观看视频",
             "all": "全部",
@@ -212,16 +237,55 @@ DETAIL_SUFFIX = {"ja": "", "en": "-en", "ko": "-ko", "zh": "-zh"}
 DETAIL_STRINGS = {
     "ja": {"watch": "▶ YouTubeで動画を見る", "date": "公開日",
            "prev": "← 前のクリーチャー", "next": "次のクリーチャー →",
-           "back": "図鑑トップへ戻る"},
+           "back": "図鑑トップへ戻る",
+           "spec_title": "図鑑スペック", "spec_length": "体長", "spec_weight": "体重",
+           "spec_danger": "危険度", "spec_status": "ステータス", "share": "シェア"},
     "en": {"watch": "▶ Watch on YouTube", "date": "Release date",
            "prev": "← Previous creature", "next": "Next creature →",
-           "back": "Back to the Zukan top"},
+           "back": "Back to the Zukan top",
+           "spec_title": "Zukan Specs", "spec_length": "Length", "spec_weight": "Weight",
+           "spec_danger": "Danger", "spec_status": "Status", "share": "Share"},
     "ko": {"watch": "▶ YouTube에서 영상 보기", "date": "공개일",
            "prev": "← 이전 크리처", "next": "다음 크리처 →",
-           "back": "도감 톱으로 돌아가기"},
+           "back": "도감 톱으로 돌아가기",
+           "spec_title": "도감 스펙", "spec_length": "몸길이", "spec_weight": "몸무게",
+           "spec_danger": "위험도", "spec_status": "상태", "share": "공유"},
     "zh": {"watch": "▶ 在YouTube观看视频", "date": "发布日期",
            "prev": "← 上一个生物", "next": "下一个生物 →",
-           "back": "返回图鉴首页"},
+           "back": "返回图鉴首页",
+           "spec_title": "图鉴数据", "spec_length": "体长", "spec_weight": "体重",
+           "spec_danger": "危险度", "spec_status": "状态", "share": "分享"},
+}
+
+# 生息ステータス区分（episodes.json の stats.status）の表示名
+STAT_STATUS = {
+    "extinct":     {"ja": "絶滅", "en": "Extinct", "ko": "멸종", "zh": "灭绝"},
+    "endangered":  {"ja": "絶滅危惧", "en": "Endangered", "ko": "멸종 위기", "zh": "濒危"},
+    "extant":      {"ja": "現生", "en": "Living", "ko": "현존", "zh": "现存"},
+    "legend":      {"ja": "伝説", "en": "Legend", "ko": "전설", "zh": "传说"},
+    "unconfirmed": {"ja": "未確認", "en": "Unconfirmed", "ko": "미확인", "zh": "未确认"},
+    "original":    {"ja": "オリジナル", "en": "Original", "ko": "오리지널", "zh": "原创"},
+}
+
+# ===== VS比較モード（2026-12-01追加） =====
+VS_SUFFIX = {"ja": "", "en": "-en", "ko": "-ko", "zh": "-zh"}
+VS_STRINGS = {
+    "ja": {"title": "クリーチャーVS対決", "pick": "対決する2体を選ぼう",
+           "random": "🎲 ランダム対決", "win": "WIN",
+           "length": "体長", "weight": "体重", "danger": "危険度",
+           "detail": "図鑑ページへ", "region": "生息地域"},
+    "en": {"title": "Creature VS Battle", "pick": "Pick two creatures to battle",
+           "random": "🎲 Random Battle", "win": "WIN",
+           "length": "Length", "weight": "Weight", "danger": "Danger",
+           "detail": "View entry", "region": "Habitat"},
+    "ko": {"title": "크리처 VS 대결", "pick": "대결할 2종을 고르자",
+           "random": "🎲 랜덤 대결", "win": "WIN",
+           "length": "몸길이", "weight": "몸무게", "danger": "위험도",
+           "detail": "도감 페이지로", "region": "서식 지역"},
+    "zh": {"title": "生物VS对决", "pick": "选择两只生物对决",
+           "random": "🎲 随机对决", "win": "WIN",
+           "length": "体长", "weight": "体重", "danger": "危险度",
+           "detail": "查看图鉴页", "region": "栖息地"},
 }
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -274,9 +338,9 @@ TEMPLATE = r"""<!DOCTYPE html>
   a{color:inherit;}
   ::selection{background:var(--yellow); color:#191100;}
 
-  /* ===== 右上コントロール（言語＋モード切替） ===== */
-  .top-controls{position:absolute; top:14px; right:14px; z-index:20; display:flex;
-    flex-direction:column; align-items:flex-end; gap:8px;}
+  /* ===== 左上コントロール（言語＋モード切替） ===== */
+  .top-controls{position:absolute; top:14px; left:14px; z-index:20; display:flex;
+    flex-direction:column; align-items:flex-start; gap:8px;}
   .lang-switch{display:flex; gap:6px;}
   .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
     padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
@@ -321,6 +385,45 @@ TEMPLATE = r"""<!DOCTYPE html>
   .btn-list{background:#0d173a; color:var(--cyan); border-color:var(--cyan);
     box-shadow:6px 6px 0 rgba(0,0,0,.65);}
   .btn-list:hover{color:#fff;}
+  .btn-vs{background:var(--yellow); color:#191100; transform:rotate(1.2deg);}
+  .btn-vs:hover{transform:rotate(0deg) translateY(-2px);}
+
+  /* ===== 今日の一体＋ガチャ ===== */
+  .today{margin-top:22px; background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:3px solid #000; border-top:9px solid var(--red); border-radius:12px;
+    box-shadow:8px 8px 0 rgba(0,0,0,.55); padding:16px 18px 18px;}
+  .today-head{display:flex; align-items:center; justify-content:space-between; gap:12px;
+    flex-wrap:wrap; margin-bottom:13px;}
+  .today-title{font-family:var(--display); font-size:1.25rem; font-weight:900;
+    letter-spacing:.06em; color:var(--yellow); text-shadow:2px 2px 0 #000;}
+  .gacha-btn{font-family:var(--pop); font-weight:800; font-size:.9rem; padding:9px 18px;
+    min-height:44px; border-radius:10px; border:3px solid #000; cursor:pointer;
+    background:linear-gradient(180deg,#ff5a3c,#e8232a); color:#fff;
+    box-shadow:4px 4px 0 #000; transition:transform .12s, box-shadow .12s;}
+  .gacha-btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000;}
+  .today-card{display:flex; gap:18px; align-items:stretch;}
+  .today-card .t-media{flex:0 0 46%; position:relative;}
+  .today-card .t-thumb{display:block; width:100%; height:100%; aspect-ratio:16/9;
+    object-fit:cover; border-radius:9px; border:2.5px solid #000; background:#05070f;}
+  .today-card .t-body{flex:1; display:flex; flex-direction:column; gap:7px; min-width:0;}
+  .today-card .t-name{font-size:1.45rem; font-weight:900; line-height:1.3;}
+  .today-card .t-hook{font-size:.92rem; color:var(--muted); flex:1;}
+  .today-card .t-btns{display:flex; gap:9px; flex-wrap:wrap;}
+  @keyframes gachaPop{0%{transform:scale(.96) rotate(-.6deg);}55%{transform:scale(1.015) rotate(.4deg);}100%{transform:scale(1) rotate(0);}}
+  .gacha-pop{animation:gachaPop .38s ease-out;}
+
+  /* ===== シェアボタン ===== */
+  .share-row{display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin-top:16px;}
+  .share-row .share-lbl{font-family:var(--pop); font-size:.8rem; font-weight:800;
+    color:var(--muted); letter-spacing:.1em;}
+  .share-btn{display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+    padding:8px 18px; border-radius:9px; border:2.5px solid #000; box-shadow:3px 3px 0 #000;
+    font-family:var(--pop); font-weight:800; font-size:.85rem; text-decoration:none; color:#fff;}
+  .share-btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 #000;}
+  .share-x{background:#000; border-color:#3a3f4d;}
+  .share-threads{background:#1c1c22;}
+  .share-line{background:#06c755; color:#06330f;}
+  footer .share-row{justify-content:center; margin:0 0 14px;}
 
   /* ===== 統計：能力値パネル ===== */
   .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
@@ -461,7 +564,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   @media (max-width:640px){
     header{padding:108px 16px 30px;}
-    .top-controls{top:10px; right:10px; gap:6px;}
+    .top-controls{top:10px; left:10px; gap:6px;}
     .lang-switch{gap:5px;}
     .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
     .mt-btn{font-size:.8rem; padding:6px 13px; min-height:36px;}
@@ -489,6 +592,10 @@ TEMPLATE = r"""<!DOCTYPE html>
     .hook{font-size:.78rem;}
     .badge{font-size:.66rem; padding:2px 8px;}
     #map{height:70vh; min-height:460px;}
+    .today{padding:13px 13px 15px;}
+    .today-card{flex-direction:column; gap:12px;}
+    .today-card .t-media{flex:none;}
+    .today-card .t-name{font-size:1.2rem;}
     .cz-popup .leaflet-popup-content{margin:11px 12px;}
   }
 </style>
@@ -509,6 +616,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <div class="cta">
     <a class="btn btn-sub" href="https://www.youtube.com/@world_creature_zukan?sub_confirmation=1" target="_blank" rel="noopener">%%BTN_SUB%%</a>
     <a class="btn btn-list" href="https://www.youtube.com/playlist?list=PLOZLUPs_fgis" target="_blank" rel="noopener">%%BTN_LIST%%</a>
+    <a class="btn btn-vs" href="%%VS_FILE%%">%%VS_BTN%%</a>
   </div>
   <div class="stats">
     <div class="stat live"><div class="num" id="stLive">-</div><div class="lbl">%%LBL_LIVE%%</div></div>
@@ -517,6 +625,13 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
 </header>
 <main>
+  <section class="today" id="todaySec">
+    <div class="today-head">
+      <span class="today-title">%%TODAY_TITLE%%</span>
+      <button type="button" class="gacha-btn" id="gachaBtn">%%GACHA_BTN%%</button>
+    </div>
+    <div id="todayCard"></div>
+  </section>
   <div class="controls" id="controls">
     <input class="search" id="q" type="search" placeholder="%%SEARCH_PH%%" aria-label="%%SEARCH_ARIA%%">
     <div class="chips" id="chips"></div>
@@ -527,6 +642,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
 </main>
 <footer>
+  %%SHARE_ROW%%
   <div class="links">
     <a href="https://www.youtube.com/@world_creature_zukan" target="_blank" rel="noopener">%%FOOT_YT%%</a>
     <a href="https://www.youtube.com/playlist?list=PLOZLUPs_fgis" target="_blank" rel="noopener">%%BTN_LIST%%</a>
@@ -625,6 +741,39 @@ function renderStats(){
 document.getElementById("q").addEventListener("input", ev => { curQuery = ev.target.value.trim(); render(); });
 renderChips(); renderStats(); render();
 
+/* ===== 今日の一体＋ランダムガチャ（対象は公開中のみ） =====
+   日替わりは閲覧日（YYYYMMDD）から決定的に1体を選ぶ。サーバー不要。 */
+function liveList(){ return EPISODES.filter(e => eff(e) === "live"); }
+function todayCardHtml(e){
+  const no = "No." + String(e.no).padStart(3, "0");
+  let h = '<div class="today-card">';
+  h += '<div class="t-media"><img class="t-thumb" loading="lazy" src="https://i.ytimg.com/vi/' + ytId(e.youtube_url) + '/hqdefault.jpg" alt="' + esc(e.name) + '"><div class="sticker">' + no + '</div></div>';
+  h += '<div class="t-body"><div class="t-name">' + esc(e.name) + '</div>';
+  h += '<span class="cat">' + esc(e.category) + '</span>';
+  if (e.hook) h += '<p class="t-hook">' + esc(e.hook) + '</p>';
+  h += '<div class="t-btns">';
+  if (e.detail) h += '<a class="pop-btn detail" href="creature/' + String(e.no).padStart(3, "0") + DETAIL_SUFFIX + '.html">' + esc(S.map_detail) + '</a>';
+  h += '<a class="pop-btn watch" href="' + e.youtube_url + '" target="_blank" rel="noopener">' + esc(S.map_watch) + '</a>';
+  h += '</div></div></div>';
+  return h;
+}
+(function initToday(){
+  const live = liveList();
+  const sec = document.getElementById("todaySec");
+  if (!live.length){ sec.style.display = "none"; return; }
+  const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  document.getElementById("todayCard").innerHTML = todayCardHtml(live[seed % live.length]);
+  document.getElementById("gachaBtn").addEventListener("click", () => {
+    const l2 = liveList();
+    if (!l2.length) return;
+    const box = document.getElementById("todayCard");
+    box.innerHTML = todayCardHtml(l2[Math.floor(Math.random() * l2.length)]);
+    box.classList.remove("gacha-pop");
+    void box.offsetWidth;
+    box.classList.add("gacha-pop");
+  });
+})();
+
 /* ===== マップモード（世界クリーチャーマップ） =====
    MAP_DATA は {no, lat, lng} のみ（+公開中のみ region）。
    名前・フックは EPISODES 側から引き、公開判定はカードと同じ eff() を使う。
@@ -682,9 +831,15 @@ function initMap(){
     touchZoom: true, doubleClickZoom: true, scrollWheelZoom: true,
     zoomSnap: 0.25, wheelPxPerZoomLevel: 90
   });
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
-    subdomains: "abcd", maxZoom: 19
+  /* ベースマップは Esri World Dark Gray Base（APIキー不要）。
+     CARTO basemaps は「API KEY REQUIRED」のプレースホルダ画像を返すように
+     なったため 2026-12-01 に切り替え。地名ラベルは Reference 層を重ねる。 */
+  const esriAttr = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, and the GIS user community';
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+    attribution: esriAttr, maxZoom: 16
+  }).addTo(mapObj);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "", maxZoom: 16
   }).addTo(mapObj);
   let layer;
   if (L.markerClusterGroup){
@@ -849,6 +1004,28 @@ def build_jsonld(episodes, lang, today):
     return json.dumps(data, ensure_ascii=False, indent=1)
 
 
+def vs_filename(lang):
+    return f"vs{VS_SUFFIX[lang]}.html"
+
+
+def vs_url(lang):
+    return f"{SITE}/{vs_filename(lang)}"
+
+
+def share_row_html(text, url, label):
+    """X / Threads / LINE のシェアボタン行（公開ページ専用）。"""
+    from urllib.parse import quote
+    t = quote(text)
+    u = quote(url, safe="")
+    esc = lambda s: html_lib.escape(str(s or ""), quote=True)
+    return (
+        '<div class="share-row"><span class="share-lbl">' + esc(label) + '</span>'
+        f'<a class="share-btn share-x" href="https://twitter.com/intent/tweet?text={t}&amp;url={u}" target="_blank" rel="noopener">X</a>'
+        f'<a class="share-btn share-threads" href="https://www.threads.net/intent/post?text={t}%20{u}" target="_blank" rel="noopener">Threads</a>'
+        f'<a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url={u}" target="_blank" rel="noopener">LINE</a></div>'
+    )
+
+
 def build_page(episodes, lang, today):
     L = LANGS[lang]
     hreflang = "\n".join(
@@ -888,6 +1065,11 @@ def build_page(episodes, lang, today):
         "%%DETAIL_SUFFIX%%": DETAIL_SUFFIX[lang],
         "%%MODE_ZUKAN%%": L["mode_zukan"],
         "%%MODE_MAP%%": L["mode_map"],
+        "%%VS_FILE%%": vs_filename(lang),
+        "%%VS_BTN%%": L["vs_btn"],
+        "%%TODAY_TITLE%%": L["today_title"],
+        "%%GACHA_BTN%%": L["gacha_btn"],
+        "%%SHARE_ROW%%": share_row_html(L["title"], page_url(lang), L["share_lbl"]),
         "%%MAP_DATA%%": json.dumps(map_data(episodes, lang, today), ensure_ascii=False),
         "%%DATA%%": json.dumps([episode_view(e, lang) for e in episodes], ensure_ascii=False),
         "%%STRINGS%%": json.dumps(strings, ensure_ascii=False),
@@ -989,6 +1171,35 @@ DETAIL_TEMPLATE = r"""<!DOCTYPE html>
   .daterow b{color:var(--text);}
   .hook{font-size:1.02rem; color:var(--text); margin-top:14px; line-height:1.8;}
   .hook.teaser{color:var(--muted);}
+  /* ===== 図鑑スペック（公開中のみ表示） ===== */
+  .spec{margin-top:20px; background:var(--panel2); border:3px solid #000;
+    border-top:8px solid var(--cyan); border-radius:10px; box-shadow:5px 5px 0 rgba(0,0,0,.5);
+    padding:14px 16px 15px;}
+  .spec-title{font-family:var(--display); font-weight:900; font-size:1.02rem;
+    letter-spacing:.08em; color:var(--cyan); margin-bottom:11px;}
+  .spec-row{display:flex; align-items:center; gap:11px; margin-top:9px;}
+  .spec-lbl{flex:0 0 4.6em; font-family:var(--pop); font-size:.8rem; font-weight:800; color:var(--muted);}
+  .spec-bar{flex:1; height:15px; background:#05070f; border:2px solid #000; border-radius:6px; overflow:hidden;}
+  .spec-fill{height:100%; border-radius:3px;}
+  .spec-fill.len{background:linear-gradient(90deg,#1d7fb8,var(--cyan));}
+  .spec-fill.wgt{background:linear-gradient(90deg,#7a5af8,#b18cff);}
+  .spec-fill.dgr{background:linear-gradient(90deg,#ff9a1f,var(--red));}
+  .spec-val{flex:0 0 auto; min-width:5.2em; text-align:right; font-family:var(--display);
+    font-weight:900; font-size:.98rem;}
+  .spec-status{display:inline-block; margin-left:2px; font-family:var(--pop); font-size:.85rem;
+    font-weight:800; color:#191100; background:var(--yellow); border:2px solid #000;
+    border-radius:6px; box-shadow:2px 2px 0 #000; padding:2px 11px;}
+  /* ===== シェアボタン ===== */
+  .share-row{display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin-top:20px;}
+  .share-row .share-lbl{font-family:var(--pop); font-size:.8rem; font-weight:800;
+    color:var(--muted); letter-spacing:.1em;}
+  .share-btn{display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+    padding:8px 18px; border-radius:9px; border:2.5px solid #000; box-shadow:3px 3px 0 #000;
+    font-family:var(--pop); font-weight:800; font-size:.85rem; text-decoration:none; color:#fff;}
+  .share-btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 #000;}
+  .share-x{background:#000; border-color:#3a3f4d;}
+  .share-threads{background:#1c1c22;}
+  .share-line{background:#06c755; color:#06330f;}
   .btn{display:inline-block; font-family:var(--pop); padding:13px 28px; border-radius:12px;
     font-weight:800; text-decoration:none; font-size:1rem; border:3px solid #000;
     box-shadow:6px 6px 0 rgba(0,0,0,.65); transition:transform .12s, box-shadow .12s;
@@ -1030,7 +1241,9 @@ DETAIL_TEMPLATE = r"""<!DOCTYPE html>
       <div class="badges">%%BADGES%%</div>
       %%DATEROW%%
       <p class="hook%%TEASER_CLS%%">%%HOOK%%</p>
+      %%SPEC%%
       %%WATCH%%
+      %%SHARE%%
     </div>
   </article>
   <nav class="nav">%%NAV%%</nav>
@@ -1067,6 +1280,60 @@ def fmt_date_full(d, lang):
     if lang == "ko":
         return f"{y}년 {m}월 {dd}일"
     return f"{y}年{m}月{dd}日"
+
+
+def fmt_length(m):
+    """体長（m）を読みやすい単位に整形する。"""
+    if m >= 1:
+        return f"{m:g}m"
+    if m >= 0.01:
+        return f"{m * 100:g}cm"
+    return f"{m * 1000:g}mm"
+
+
+def fmt_weight(kg):
+    """体重（kg）を読みやすい単位に整形する。"""
+    if kg >= 1000:
+        return f"{kg / 1000:g}t"
+    if kg >= 1:
+        return f"{kg:g}kg"
+    if kg >= 0.001:
+        return f"{kg * 1000:g}g"
+    return f"{kg * 1e6:g}mg"
+
+
+def bar_pct(value, ref_max, scale):
+    """対数スケールでバーの幅（%）を出す。value/ref_max は同じ単位、scale は最小単位への換算。"""
+    import math
+    v = math.log10(value * scale + 1)
+    r = math.log10(ref_max * scale + 1)
+    return max(3, min(100, round(100 * v / r)))
+
+
+def build_spec_html(e, lang):
+    """図鑑スペック欄（公開中ページ専用）。stats が無い話では空文字を返す。"""
+    st = e.get("stats")
+    if not st:
+        return ""
+    D = DETAIL_STRINGS[lang]
+    esc = lambda s: html_lib.escape(str(s or ""), quote=True)
+
+    def row(label, cls, pct, val):
+        return (f'<div class="spec-row"><span class="spec-lbl">{esc(label)}</span>'
+                f'<div class="spec-bar"><div class="spec-fill {cls}" style="width:{pct}%"></div></div>'
+                f'<span class="spec-val">{esc(val)}</span></div>')
+
+    rows = row(D["spec_length"], "len", bar_pct(st["length_m"], 30, 1000),
+               fmt_length(st["length_m"]))
+    rows += row(D["spec_weight"], "wgt", bar_pct(st["weight_kg"], 100000, 1e6),
+                fmt_weight(st["weight_kg"]))
+    rows += row(D["spec_danger"], "dgr", max(3, min(100, st["danger"])),
+                f'{st["danger"]} / 100')
+    status_lbl = STAT_STATUS.get(st["status"], {}).get(lang, st["status"])
+    rows += (f'<div class="spec-row"><span class="spec-lbl">{esc(D["spec_status"])}</span>'
+             f'<span class="spec-status">{esc(status_lbl)}</span></div>')
+    return (f'<div class="spec"><div class="spec-title">{esc(D["spec_title"])}</div>'
+            f'{rows}</div>')
 
 
 def build_detail_jsonld(e, lang, live):
@@ -1143,6 +1410,14 @@ def build_detail_page(e, lang, today, prev_e, next_e):
     if e["no"] == 298:
         badges += f'<span class="badge b-early">{esc(J["badge_early"])}</span>'
 
+    # スペック欄とシェアボタンは公開中のみ（未公開は数字も正体のヒントになるため出さない）
+    if live:
+        spec_html = build_spec_html(e, lang)
+        share_html = share_row_html(title, detail_url(e["no"], lang), D["share"])
+    else:
+        spec_html = ""
+        share_html = ""
+
     daterow = ""
     if e.get("date"):
         daterow = (f'<div class="daterow">{esc(D["date"])}：<b>'
@@ -1193,7 +1468,9 @@ def build_detail_page(e, lang, today, prev_e, next_e):
         "%%DATEROW%%": daterow,
         "%%TEASER_CLS%%": teaser_cls,
         "%%HOOK%%": hook_html,
+        "%%SPEC%%": spec_html,
         "%%WATCH%%": watch,
+        "%%SHARE%%": share_html,
         "%%NAV%%": nav,
         "%%FOOT_YT%%": esc(L["foot_yt"]),
         "%%FOOT_PRIVACY%%": esc(L["foot_privacy"]),
@@ -1238,6 +1515,328 @@ def build_detail_pages(episodes, today):
     return targets
 
 
+VS_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="%%HTML_LANG%%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+%%GA_TAG%%
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESC%%">
+<link rel="canonical" href="%%CANONICAL%%">
+%%HREFLANG%%
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:type" content="website">
+<meta property="og:url" content="%%CANONICAL%%">
+<meta property="og:site_name" content="%%SITE_NAME%%">
+<meta property="og:locale" content="%%OG_LOCALE%%">
+<meta property="og:image" content="%%OG_IMAGE%%">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%%TITLE%%">
+<meta name="twitter:description" content="%%DESC%%">
+<meta name="twitter:image" content="%%OG_IMAGE%%">
+<script type="application/ld+json">
+%%JSONLD%%
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04060f; --bg2:#081026; --panel:#0d173a; --panel2:#080f26;
+    --text:#f2f0e6; --muted:#a9b2cf; --line2:#2c3d78;
+    --yellow:#ffd23f; --red:#ff4136; --cyan:#2fc4ff;
+    --display:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    --pop:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:
+      radial-gradient(rgba(130,160,255,.07) 1.2px, transparent 1.4px),
+      linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);
+    background-size:22px 22px, 100% 100%;
+    color:var(--text); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",
+    "Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif; line-height:1.6;
+    overflow-x:hidden;}
+  a{color:inherit;}
+  ::selection{background:var(--yellow); color:#191100;}
+  .lang-switch{position:absolute; top:14px; right:14px; z-index:5; display:flex; gap:6px;}
+  .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
+    padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
+    color:var(--muted); box-shadow:3px 3px 0 #000; text-decoration:none;}
+  .lang-switch a:hover{color:var(--text); transform:translateY(-1px);}
+  .lang-switch a.on{background:var(--yellow); color:#191100;}
+  .topbar{position:relative; max-width:880px; margin:0 auto; padding:20px 16px 4px;}
+  .logo{display:inline-block; font-family:var(--pop); font-size:.78rem; font-weight:800;
+    letter-spacing:.28em; color:#fff; background:linear-gradient(180deg,#ff5a3c,#e8232a);
+    border:3px solid #000; border-radius:8px; box-shadow:4px 4px 0 #000;
+    padding:5px 13px 5px 16px; transform:rotate(-2.5deg); text-decoration:none;}
+  main{max-width:880px; margin:0 auto; padding:22px 16px 60px;}
+  h1{font-family:var(--display); font-size:clamp(1.7rem,6vw,2.7rem); font-weight:900;
+    line-height:1.25; text-align:center; margin:8px 0 4px;
+    background:linear-gradient(180deg,#fff8d0 0%,#ffd23f 40%,#ff9a1f 75%,#e83a12 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    -webkit-text-stroke:1.5px #140a00;
+    filter:drop-shadow(3px 3px 0 rgba(0,0,0,.92));}
+  .pick{text-align:center; color:var(--muted); font-family:var(--pop); font-weight:800; margin-bottom:18px;}
+  .pickers{display:flex; gap:12px; align-items:stretch;}
+  .picker{flex:1 1 0; min-width:0;}
+  .picker select{width:100%; min-height:52px; padding:10px 12px; border-radius:10px;
+    border:3px solid #000; box-shadow:4px 4px 0 rgba(0,0,0,.55); background:var(--panel);
+    color:var(--text); font-family:var(--pop); font-weight:800; font-size:1rem; outline:none;}
+  .picker select:focus{border-color:var(--yellow);}
+  .vs-mark{align-self:center; flex:0 0 auto; font-family:var(--display); font-weight:900;
+    font-size:1.5rem; color:#191100; background:var(--red); border:3px solid #000;
+    border-radius:50%; width:56px; height:56px; display:flex; align-items:center;
+    justify-content:center; box-shadow:4px 4px 0 #000; transform:rotate(-6deg);
+    color:#fff;}
+  .random-row{text-align:center; margin-top:16px;}
+  .gacha-btn{font-family:var(--pop); font-weight:800; font-size:.95rem; padding:11px 24px;
+    min-height:48px; border-radius:11px; border:3px solid #000; cursor:pointer;
+    background:linear-gradient(180deg,#ff5a3c,#e8232a); color:#fff;
+    box-shadow:5px 5px 0 #000; transition:transform .12s, box-shadow .12s;}
+  .gacha-btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000;}
+  .arena{margin-top:24px; background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:3px solid var(--line2); border-radius:14px; box-shadow:8px 8px 0 rgba(0,0,0,.55);
+    padding:18px 18px 20px;}
+  .fighters{display:flex; gap:16px;}
+  .fighter{flex:1 1 0; min-width:0; text-align:center;}
+  .fighter .f-thumb{display:block; width:100%; aspect-ratio:16/9; object-fit:cover;
+    border-radius:9px; border:2.5px solid #000; background:#05070f;}
+  .fighter .f-no{display:inline-block; font-family:var(--pop); font-size:.72rem; font-weight:800;
+    letter-spacing:.08em; color:#191100; background:var(--yellow); border:2px solid #000;
+    border-radius:5px; box-shadow:2px 2px 0 #000; padding:2px 9px; transform:rotate(-4deg);
+    margin-top:10px;}
+  .fighter .f-name{font-size:1.2rem; font-weight:900; line-height:1.35; margin-top:6px;
+    overflow-wrap:anywhere;}
+  .fighter .f-cat{display:inline-block; font-size:.7rem; font-weight:800; color:var(--yellow);
+    border:2px solid rgba(255,210,63,.55); padding:1px 8px; border-radius:6px; margin-top:5px;}
+  .fighter .f-region{color:var(--cyan); font-size:.82rem; font-weight:700; margin-top:6px;}
+  .fighter .f-link{display:inline-block; margin-top:9px; font-family:var(--pop); font-weight:800;
+    font-size:.82rem; color:var(--cyan); text-decoration:none; border:2.5px solid #000;
+    background:var(--panel2); border-radius:8px; box-shadow:3px 3px 0 #000; padding:7px 14px;}
+  .cmp{margin-top:20px;}
+  .cmp-row{margin-top:15px;}
+  .cmp-head{display:flex; align-items:baseline; gap:8px;}
+  .cmp-val{flex:1 1 0; font-family:var(--display); font-weight:900; font-size:1.05rem; min-width:0;}
+  .cmp-val.b{text-align:right;}
+  .cmp-val.win{color:var(--yellow); text-shadow:2px 2px 0 #000;}
+  .win-tag{display:inline-block; font-family:var(--pop); font-size:.66rem; font-weight:800;
+    color:#191100; background:var(--yellow); border:2px solid #000; border-radius:5px;
+    box-shadow:2px 2px 0 #000; padding:1px 7px; transform:rotate(-4deg); margin:0 4px;
+    vertical-align:middle;}
+  .cmp-lbl{flex:0 0 auto; font-family:var(--pop); font-weight:800; font-size:.85rem;
+    color:var(--muted); letter-spacing:.08em;}
+  .cmp-bars{display:flex; gap:8px; margin-top:6px;}
+  .cmp-bar{flex:1 1 0; height:16px; background:#05070f; border:2px solid #000; border-radius:6px; overflow:hidden;}
+  .cmp-bar.a{display:flex; justify-content:flex-end;}
+  .cmp-fill{height:100%;}
+  .cmp-fill.a{background:linear-gradient(90deg,#1d7fb8,var(--cyan));}
+  .cmp-fill.b{background:linear-gradient(90deg,#ff9a1f,var(--red));}
+  .cmp-fill.win{filter:brightness(1.25);}
+  .nav{margin-top:26px; text-align:center;}
+  .nav a{display:inline-block; font-family:var(--pop); font-weight:800; font-size:.9rem;
+    text-decoration:none; padding:11px 22px; border-radius:10px; border:3px solid var(--line2);
+    background:var(--panel2); color:var(--muted); box-shadow:5px 5px 0 rgba(0,0,0,.5);}
+  .nav a:hover{color:var(--text); border-color:var(--yellow);}
+  footer{border-top:4px solid var(--yellow); background:#05070f;
+    padding:26px 16px 38px; text-align:center; color:var(--muted); font-size:.85rem;}
+  footer a{color:var(--cyan); text-decoration:none; font-weight:700;}
+  footer .links{display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;}
+  @media (max-width:640px){
+    .lang-switch{top:10px; right:10px; gap:5px;}
+    .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
+    .vs-mark{width:44px; height:44px; font-size:1.1rem;}
+    .fighter .f-name{font-size:1rem;}
+    .cmp-val{font-size:.92rem;}
+    .arena{padding:14px 12px 16px;}
+  }
+</style>
+</head>
+<body>
+<nav class="lang-switch" aria-label="Language">%%LANG_SWITCH%%</nav>
+<div class="topbar"><a class="logo" href="%%TOP_HREF%%">WORLD CREATURE ZUKAN</a></div>
+<main>
+  <h1>%%V_TITLE%%</h1>
+  <p class="pick">%%V_PICK%%</p>
+  <div class="pickers">
+    <div class="picker"><select id="selA" aria-label="Creature A"></select></div>
+    <div class="vs-mark">VS</div>
+    <div class="picker"><select id="selB" aria-label="Creature B"></select></div>
+  </div>
+  <div class="random-row"><button type="button" class="gacha-btn" id="randomBtn">%%V_RANDOM%%</button></div>
+  <div class="arena" id="arena"></div>
+  <nav class="nav"><a href="%%TOP_HREF%%">%%BACK%%</a></nav>
+</main>
+<footer>
+  <div class="links">
+    <a href="%%TOP_HREF%%">%%SITE_NAME%%</a>
+    <a href="https://www.youtube.com/@world_creature_zukan" target="_blank" rel="noopener">%%FOOT_YT%%</a>
+    <a href="privacy.html">%%FOOT_PRIVACY%%</a>
+  </div>
+  <div>© %%SITE_NAME%%</div>
+</footer>
+<script>
+const VS_DATA = %%VS_DATA%%;
+const V = %%V_STRINGS%%;
+const DETAIL_SUFFIX = "%%DETAIL_SUFFIX%%";
+function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function ytId(url){ return url ? url.split("/").pop() : ""; }
+function trimNum(x){ return String(Math.round(x * 100) / 100); }
+function fmtLength(m){
+  if (m >= 1) return trimNum(m) + "m";
+  if (m >= 0.01) return trimNum(m * 100) + "cm";
+  return trimNum(m * 1000) + "mm";
+}
+function fmtWeight(kg){
+  if (kg >= 1000) return trimNum(kg / 1000) + "t";
+  if (kg >= 1) return trimNum(kg) + "kg";
+  if (kg >= 0.001) return trimNum(kg * 1000) + "g";
+  return trimNum(kg * 1e6) + "mg";
+}
+function relPct(va, vb, scale){
+  const xa = scale ? Math.log10(va * scale + 1) : va;
+  const xb = scale ? Math.log10(vb * scale + 1) : vb;
+  const m = Math.max(xa, xb) || 1;
+  return [Math.max(4, Math.round(100 * xa / m)), Math.max(4, Math.round(100 * xb / m))];
+}
+const BY_NO = {};
+VS_DATA.forEach(c => { BY_NO[c.no] = c; });
+const selA = document.getElementById("selA");
+const selB = document.getElementById("selB");
+VS_DATA.forEach(c => {
+  const label = "No." + String(c.no).padStart(3, "0") + " " + c.name;
+  selA.add(new Option(label, c.no));
+  selB.add(new Option(label, c.no));
+});
+function fighterHtml(c){
+  let h = '<div class="fighter">';
+  h += '<img class="f-thumb" loading="lazy" src="https://i.ytimg.com/vi/' + ytId(c.youtube_url) + '/hqdefault.jpg" alt="' + esc(c.name) + '">';
+  h += '<span class="f-no">No.' + String(c.no).padStart(3, "0") + '</span>';
+  h += '<div class="f-name">' + esc(c.name) + '</div>';
+  h += '<span class="f-cat">' + esc(c.category) + '</span>';
+  if (c.region) h += '<div class="f-region">📍 ' + esc(V.region) + '：' + esc(c.region) + '</div>';
+  h += '<a class="f-link" href="creature/' + String(c.no).padStart(3, "0") + DETAIL_SUFFIX + '.html">' + esc(V.detail) + '</a>';
+  h += '</div>';
+  return h;
+}
+function cmpRow(label, a, b, fmt, scale){
+  const p = relPct(a, b, scale);
+  const wa = a > b, wb = b > a;
+  let h = '<div class="cmp-row"><div class="cmp-head">';
+  h += '<span class="cmp-val a' + (wa ? " win" : "") + '">' + (wa ? '<span class="win-tag">' + esc(V.win) + '</span>' : "") + esc(fmt(a)) + '</span>';
+  h += '<span class="cmp-lbl">' + esc(label) + '</span>';
+  h += '<span class="cmp-val b' + (wb ? " win" : "") + '">' + esc(fmt(b)) + (wb ? '<span class="win-tag">' + esc(V.win) + '</span>' : "") + '</span>';
+  h += '</div><div class="cmp-bars">';
+  h += '<div class="cmp-bar a"><div class="cmp-fill a' + (wa ? " win" : "") + '" style="width:' + p[0] + '%"></div></div>';
+  h += '<div class="cmp-bar"><div class="cmp-fill b' + (wb ? " win" : "") + '" style="width:' + p[1] + '%"></div></div>';
+  h += '</div></div>';
+  return h;
+}
+function renderVs(){
+  const a = BY_NO[selA.value], b = BY_NO[selB.value];
+  const box = document.getElementById("arena");
+  if (!a || !b){ box.innerHTML = ""; return; }
+  let h = '<div class="fighters">' + fighterHtml(a) + fighterHtml(b) + '</div>';
+  h += '<div class="cmp">';
+  h += cmpRow(V.length, a.length_m, b.length_m, fmtLength, 1000);
+  h += cmpRow(V.weight, a.weight_kg, b.weight_kg, fmtWeight, 1e6);
+  h += cmpRow(V.danger, a.danger, b.danger, v => v + " / 100", 0);
+  h += '</div>';
+  box.innerHTML = h;
+}
+selA.addEventListener("change", renderVs);
+selB.addEventListener("change", renderVs);
+document.getElementById("randomBtn").addEventListener("click", () => {
+  if (VS_DATA.length < 2) return;
+  let i = Math.floor(Math.random() * VS_DATA.length);
+  let j = i;
+  while (j === i) j = Math.floor(Math.random() * VS_DATA.length);
+  selA.value = VS_DATA[i].no;
+  selB.value = VS_DATA[j].no;
+  renderVs();
+});
+if (VS_DATA.length >= 2){
+  selA.value = VS_DATA[0].no;
+  selB.value = VS_DATA[1].no;
+}
+renderVs();
+</script>
+</body>
+</html>
+"""
+
+
+def vs_data(episodes, lang, today):
+    """VS用データ。公開中（生成時点）の個別ページ対象のみに絞り、
+    未公開の名前・スペック・地域は一切含めない。"""
+    out = []
+    for e in detail_targets(episodes):
+        if not is_live(e, today) or not e.get("stats"):
+            continue
+        st = e["stats"]
+        out.append({
+            "no": e["no"],
+            "name": name_of(e, lang),
+            "category": translate_category(e["category"], lang),
+            "region": region_of(e, lang),
+            "youtube_url": e.get("youtube_url"),
+            "length_m": st["length_m"],
+            "weight_kg": st["weight_kg"],
+            "danger": st["danger"],
+        })
+    return out
+
+
+def build_vs_page(episodes, lang, today):
+    L = LANGS[lang]
+    V = VS_STRINGS[lang]
+    esc = lambda s: html_lib.escape(str(s or ""), quote=True)
+    hreflang = "\n".join(
+        f'<link rel="alternate" hreflang="{l}" href="{vs_url(l)}">' for l in LANG_ORDER)
+    hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{vs_url("ja")}">'
+    switcher = "".join(
+        f'<a href="{vs_filename(l)}" hreflang="{l}"' +
+        (' class="on"' if l == lang else "") + f'>{LANG_LABEL[l]}</a>'
+        for l in LANG_ORDER)
+    jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": f"{V['title']} | {L['site_name']}",
+        "url": vs_url(lang),
+        "inLanguage": lang,
+        "isPartOf": {"@type": "WebSite", "name": L["site_name"], "url": page_url(lang)},
+    }, ensure_ascii=False, indent=1)
+    html = VS_TEMPLATE
+    repl = {
+        "%%GA_TAG%%": GA_SNIPPET,
+        "%%HTML_LANG%%": lang,
+        "%%TITLE%%": esc(f"{V['title']} | {L['site_name']}"),
+        "%%DESC%%": esc(L["desc"]),
+        "%%CANONICAL%%": vs_url(lang),
+        "%%HREFLANG%%": hreflang,
+        "%%OG_LOCALE%%": OG_LOCALE[lang],
+        "%%OG_IMAGE%%": OG_IMAGE,
+        "%%SITE_NAME%%": esc(L["site_name"]),
+        "%%JSONLD%%": jsonld,
+        "%%LANG_SWITCH%%": switcher,
+        "%%TOP_HREF%%": LANG_FILE[lang],
+        "%%V_TITLE%%": esc(V["title"]),
+        "%%V_PICK%%": esc(V["pick"]),
+        "%%V_RANDOM%%": esc(V["random"]),
+        "%%BACK%%": esc(DETAIL_STRINGS[lang]["back"]),
+        "%%FOOT_YT%%": esc(L["foot_yt"]),
+        "%%FOOT_PRIVACY%%": esc(L["foot_privacy"]),
+        "%%DETAIL_SUFFIX%%": DETAIL_SUFFIX[lang],
+        "%%VS_DATA%%": json.dumps(vs_data(episodes, lang, today), ensure_ascii=False),
+        "%%V_STRINGS%%": json.dumps(V, ensure_ascii=False),
+    }
+    for k, v in repl.items():
+        html = html.replace(k, v)
+    return html
+
+
 def build_sitemap(episodes, today):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -1248,6 +1847,11 @@ def build_sitemap(episodes, today):
         for l in LANG_ORDER:
             lines.append(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{page_url(l)}"/>')
         lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ja")}"/>')
+        lines.append(f"    <lastmod>{today}</lastmod>")
+        lines.append("  </url>")
+    for lang in LANG_ORDER:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{vs_url(lang)}</loc>")
         lines.append(f"    <lastmod>{today}</lastmod>")
         lines.append("  </url>")
     # 個別ページ分は hreflang を各ページ側の <link> で宣言しているため、
@@ -1281,6 +1885,12 @@ def main():
             f.write(html)
         print(f"generated {out} ({len(html)} bytes, lang={lang})")
     build_detail_pages(episodes, today)
+    for lang in LANG_ORDER:
+        html = build_vs_page(episodes, lang, today)
+        out = os.path.join(HERE, vs_filename(lang))
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(html)
+        print(f"generated {out} ({len(html)} bytes, lang={lang}, vs)")
     for name, content in [("sitemap.xml", build_sitemap(episodes, today)),
                           ("robots.txt", build_robots())]:
         out = os.path.join(HERE, name)

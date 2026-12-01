@@ -18,7 +18,13 @@
   "region_ko": "오가사와라 제도 앞바다",
   "region_zh": "小笠原群岛近海",
   "lat": 27.0,
-  "lng": 142.2
+  "lng": 142.2,
+  "stats": {
+   "length_m": 12,
+   "weight_kg": 275,
+   "danger": 15,
+   "status": "extant"
+  }
  },
  {
   "no": 2,
@@ -39,7 +45,13 @@
   "region_ko": "북미 태평양 북서부",
   "region_zh": "北美太平洋西北部",
   "lat": 47.4,
-  "lng": -121.7
+  "lng": -121.7,
+  "stats": {
+   "length_m": 2.4,
+   "weight_kg": 227,
+   "danger": 30,
+   "status": "unconfirmed"
+  }
  },
  {
   "no": 3,
@@ -60,7 +72,13 @@
   "region_ko": "미국 플로리다 앞바다",
   "region_zh": "美国佛罗里达近海",
   "lat": 26.5,
-  "lng": -81.7
+  "lng": -81.7,
+  "stats": {
+   "length_m": 16.5,
+   "weight_kg": 94000,
+   "danger": 95,
+   "status": "extinct"
+  }
  },
  {
   "no": 4,
@@ -81,7 +99,13 @@
   "region_ko": "홋카이도",
   "region_zh": "北海道",
   "lat": 43.5,
-  "lng": 142.0
+  "lng": 142.0,
+  "stats": {
+   "length_m": 2.8,
+   "weight_kg": 680,
+   "danger": 85,
+   "status": "extant"
+  }
  },
  {
   "no": 5,
@@ -102,7 +126,13 @@
   "region_ko": "스코틀랜드 네스호",
   "region_zh": "苏格兰尼斯湖",
   "lat": 57.3,
-  "lng": -4.45
+  "lng": -4.45,
+  "stats": {
+   "length_m": 7.5,
+   "weight_kg": 2000,
+   "danger": 20,
+   "status": "unconfirmed"
+  }
  },
  {
   "no": 6,
@@ -123,7 +153,13 @@
   "region_ko": "스루가만",
   "region_zh": "骏河湾",
   "lat": 34.9,
-  "lng": 138.9
+  "lng": 138.9,
+  "stats": {
+   "length_m": 8,
+   "weight_kg": 272,
+   "danger": 5,
+   "status": "extant"
+  }
  },
  {
   "no": 7,
@@ -144,7 +180,13 @@
   "region_ko": "일본 혼슈",
   "region_zh": "日本本州",
   "lat": 36.2,
-  "lng": 138.25
+  "lng": 138.25,
+  "stats": {
+   "length_m": 0.055,
+   "weight_kg": 0.002,
+   "danger": 80,
+   "status": "extant"
+  }
  },
  {
   "no": 8,
@@ -165,7 +207,13 @@
   "region_ko": "네덜란드 마스트리히트",
   "region_zh": "荷兰马斯特里赫特",
   "lat": 50.85,
-  "lng": 5.7
+  "lng": 5.7,
+  "stats": {
+   "length_m": 12,
+   "weight_kg": 14000,
+   "danger": 90,
+   "status": "extinct"
+  }
  },
  {
   "no": 9,
@@ -186,7 +234,13 @@
   "region_ko": "남아프리카 폴스베이",
   "region_zh": "南非福尔斯湾",
   "lat": -34.2,
-  "lng": 18.6
+  "lng": 18.6,
+  "stats": {
+   "length_m": 6.1,
+   "weight_kg": 1900,
+   "danger": 88,
+   "status": "endangered"
+  }
  },
  {
   "no": 10,
@@ -207,7 +261,13 @@
   "region_ko": "웨일스",
   "region_zh": "威尔士",
   "lat": 52.4,
-  "lng": -3.7
+  "lng": -3.7,
+  "stats": {
+   "length_m": 15,
+   "weight_kg": 5000,
+   "danger": 95,
+   "status": "legend"
+  }
  },
  {
   "no": 11,
@@ -228,7 +288,13 @@
   "region_ko": "남극해",
   "region_zh": "南极海",
   "lat": -65.0,
-  "lng": 60.0
+  "lng": 60.0,
+  "stats": {
+   "length_m": 25,
+   "weight_kg": 30000,
+   "danger": 25,
+   "status": "unconfirmed"
+  }
  },
  {
   "no": 12,
@@ -249,7 +315,13 @@
   "region_ko": "아마존 분지",
   "region_zh": "亚马逊流域",
   "lat": -3.1,
-  "lng": -60.0
+  "lng": -60.0,
+  "stats": {
+   "length_m": 5.21,
+   "weight_kg": 97.5,
+   "danger": 55,
+   "status": "extant"
+  }
  },
  {
   "no": 13,
@@ -270,7 +342,13 @@
   "region_ko": "히말라야산맥",
   "region_zh": "喜马拉雅山脉",
   "lat": 28.0,
-  "lng": 84.7
+  "lng": 84.7,
+  "stats": {
+   "length_m": 1.8,
+   "weight_kg": 70,
+   "danger": 30,
+   "status": "unconfirmed"
+  }
  },
  {
   "no": 14,
@@ -291,7 +369,13 @@
   "region_ko": "푸에르토리코",
   "region_zh": "波多黎各",
   "lat": 18.2,
-  "lng": -66.45
+  "lng": -66.45,
+  "stats": {
+   "length_m": 1.2,
+   "weight_kg": 40,
+   "danger": 45,
+   "status": "unconfirmed"
+  }
  },
  {
   "no": 15,
@@ -312,7 +396,13 @@
   "region_ko": "미국 플로리다 에버글레이즈",
   "region_zh": "美国佛罗里达大沼泽地",
   "lat": 25.9,
-  "lng": -80.9
+  "lng": -80.9,
+  "stats": {
+   "length_m": 4.5,
+   "weight_kg": 458,
+   "danger": 70,
+   "status": "extant"
+  }
  },
  {
   "no": 16,
@@ -333,7 +423,13 @@
   "region_ko": "콜롬비아 세레혼",
   "region_zh": "哥伦比亚塞雷洪",
   "lat": 11.1,
-  "lng": -72.6
+  "lng": -72.6,
+  "stats": {
+   "length_m": 12.8,
+   "weight_kg": 1135,
+   "danger": 75,
+   "status": "extinct"
+  }
  },
  {
   "no": 17,
@@ -354,7 +450,13 @@
   "region_ko": "미국 웨스트버지니아 포인트플레전트",
   "region_zh": "美国西弗吉尼亚州波因特普莱森特",
   "lat": 38.85,
-  "lng": -82.14
+  "lng": -82.14,
+  "stats": {
+   "length_m": 2.0,
+   "weight_kg": 50,
+   "danger": 35,
+   "status": "unconfirmed"
+  }
  },
  {
   "no": 18,
@@ -375,7 +477,13 @@
   "region_ko": "홋카이도 굿샤로호",
   "region_zh": "北海道屈斜路湖",
   "lat": 43.6,
-  "lng": 144.35
+  "lng": 144.35,
+  "stats": {
+   "length_m": 10,
+   "weight_kg": 5000,
+   "danger": 30,
+   "status": "unconfirmed"
+  }
  },
  {
   "no": 19,
@@ -396,7 +504,13 @@
   "region_ko": "코모로 제도 앞바다",
   "region_zh": "科摩罗群岛近海",
   "lat": -11.9,
-  "lng": 43.7
+  "lng": 43.7,
+  "stats": {
+   "length_m": 2,
+   "weight_kg": 90,
+   "danger": 5,
+   "status": "endangered"
+  }
  },
  {
   "no": 20,
@@ -417,7 +531,13 @@
   "region_ko": "덴마크 코펜하겐",
   "region_zh": "丹麦哥本哈根",
   "lat": 55.7,
-  "lng": 12.6
+  "lng": 12.6,
+  "stats": {
+   "length_m": 1.7,
+   "weight_kg": 60,
+   "danger": 20,
+   "status": "legend"
+  }
  },
  {
   "no": 21,
@@ -438,7 +558,13 @@
   "region_ko": "아프리카 열대 지역",
   "region_zh": "非洲热带地区",
   "lat": 0.5,
-  "lng": 22.0
+  "lng": 22.0,
+  "stats": {
+   "length_m": 0.005,
+   "weight_kg": 2e-06,
+   "danger": 100,
+   "status": "extant"
+  }
  },
  {
   "no": 22,
@@ -459,7 +585,13 @@
   "region_ko": "미국 뉴멕시코주",
   "region_zh": "美国新墨西哥州",
   "lat": 33.0,
-  "lng": -106.3
+  "lng": -106.3,
+  "stats": {
+   "length_m": 1,
+   "weight_kg": 1,
+   "danger": 5,
+   "status": "unconfirmed"
+  }
  },
  {
   "no": 23,
@@ -480,7 +612,13 @@
   "region_ko": "고비 사막",
   "region_zh": "戈壁沙漠",
   "lat": 42.6,
-  "lng": 103.4
+  "lng": 103.4,
+  "stats": {
+   "length_m": 1,
+   "weight_kg": 3,
+   "danger": 60,
+   "status": "unconfirmed"
+  }
  },
  {
   "no": 24,
@@ -501,7 +639,13 @@
   "region_ko": "미국 텍사스 빅벤드",
   "region_zh": "美国得克萨斯州大弯曲",
   "lat": 29.25,
-  "lng": -103.25
+  "lng": -103.25,
+  "stats": {
+   "length_m": 10.5,
+   "weight_kg": 225,
+   "danger": 40,
+   "status": "extinct"
+  }
  },
  {
   "no": 25,
@@ -522,7 +666,13 @@
   "region_ko": "호주 퀸즐랜드 연안",
   "region_zh": "澳大利亚昆士兰沿岸",
   "lat": -19.25,
-  "lng": 146.8
+  "lng": 146.8,
+  "stats": {
+   "length_m": 3,
+   "weight_kg": 2,
+   "danger": 100,
+   "status": "extant"
+  }
  },
  {
   "no": 26,
@@ -543,7 +693,13 @@
   "region_ko": "아마존강",
   "region_zh": "亚马逊河",
   "lat": -3.5,
-  "lng": -62.2
+  "lng": -62.2,
+  "stats": {
+   "length_m": 2,
+   "weight_kg": 200,
+   "danger": 15,
+   "status": "extant"
+  }
  },
  {
   "no": 27,
@@ -564,7 +720,13 @@
   "region_ko": "미국 몬태나 헬크릭",
   "region_zh": "美国蒙大拿州地狱溪",
   "lat": 47.5,
-  "lng": -106.9
+  "lng": -106.9,
+  "stats": {
+   "length_m": 13,
+   "weight_kg": 8870,
+   "danger": 92,
+   "status": "extinct"
+  }
  },
  {
   "no": 28,
@@ -585,7 +747,13 @@
   "region_ko": "산후안 제도 앞바다",
   "region_zh": "圣胡安群岛近海",
   "lat": 48.5,
-  "lng": -123.0
+  "lng": -123.0,
+  "stats": {
+   "length_m": 9.8,
+   "weight_kg": 10000,
+   "danger": 65,
+   "status": "extant"
+  }
  },
  {
   "no": 29,
@@ -606,7 +774,13 @@
   "region_ko": "시베리아 브란겔섬",
   "region_zh": "西伯利亚弗兰格尔岛",
   "lat": 71.2,
-  "lng": -179.4
+  "lng": -179.4,
+  "stats": {
+   "length_m": 3.4,
+   "weight_kg": 6000,
+   "danger": 45,
+   "status": "extinct"
+  }
  },
  {
   "no": 30,
@@ -627,7 +801,13 @@
   "region_ko": "스코틀랜드",
   "region_zh": "苏格兰",
   "lat": 57.1,
-  "lng": -4.7
+  "lng": -4.7,
+  "stats": {
+   "length_m": 2.5,
+   "weight_kg": 700,
+   "danger": 30,
+   "status": "legend"
+  }
  },
  {
   "no": 31,
@@ -648,7 +828,13 @@
   "region_ko": "케냐 마사이마라",
   "region_zh": "肯尼亚马赛马拉",
   "lat": -1.5,
-  "lng": 35.1
+  "lng": 35.1,
+  "stats": {
+   "length_m": 5.5,
+   "weight_kg": 1900,
+   "danger": 35,
+   "status": "endangered"
+  }
  },
  {
   "no": 32,
@@ -669,7 +855,13 @@
   "region_ko": "몽골 고비 사막",
   "region_zh": "蒙古戈壁沙漠",
   "lat": 44.14,
-  "lng": 103.73
+  "lng": 103.73,
+  "stats": {
+   "length_m": 2.1,
+   "weight_kg": 18,
+   "danger": 40,
+   "status": "extinct"
+  }
  },
  {
   "no": 33,
@@ -690,7 +882,13 @@
   "region_ko": "보츠와나 오카방고 델타",
   "region_zh": "博茨瓦纳奥卡万戈三角洲",
   "lat": -19.3,
-  "lng": 23.1
+  "lng": 23.1,
+  "stats": {
+   "length_m": 5,
+   "weight_kg": 3000,
+   "danger": 90,
+   "status": "endangered"
+  }
  },
  {
   "no": 34,
@@ -711,7 +909,13 @@
   "region_ko": "캐나다 버지스 셰일",
   "region_zh": "加拿大伯吉斯页岩",
   "lat": 51.43,
-  "lng": -116.48
+  "lng": -116.48,
+  "stats": {
+   "length_m": 0.38,
+   "weight_kg": 1,
+   "danger": 10,
+   "status": "extinct"
+  }
  },
  {
   "no": 35,
@@ -732,7 +936,13 @@
   "region_ko": "호주 닝갈루 해안",
   "region_zh": "澳大利亚宁加洛海岸",
   "lat": -21.9,
-  "lng": 113.95
+  "lng": 113.95,
+  "stats": {
+   "length_m": 18.8,
+   "weight_kg": 20000,
+   "danger": 5,
+   "status": "endangered"
+  }
  },
  {
   "no": 36,
@@ -753,7 +963,13 @@
   "region_ko": "미국 로스앤젤레스 라브레아",
   "region_zh": "美国洛杉矶拉布雷亚",
   "lat": 34.06,
-  "lng": -118.36
+  "lng": -118.36,
+  "stats": {
+   "length_m": 2.5,
+   "weight_kg": 400,
+   "danger": 80,
+   "status": "extinct"
+  }
  },
  {
   "no": 37,
@@ -774,7 +990,13 @@
   "region_ko": "아마존강 하류",
   "region_zh": "亚马逊河下游",
   "lat": -1.7,
-  "lng": -52.5
+  "lng": -52.5,
+  "stats": {
+   "length_m": 0.3,
+   "weight_kg": 0.5,
+   "danger": 45,
+   "status": "extant"
+  }
  },
  {
   "no": 38,
@@ -795,7 +1017,13 @@
   "region_ko": "미국 캔자스주",
   "region_zh": "美国堪萨斯州",
   "lat": 38.9,
-  "lng": -99.3
+  "lng": -99.3,
+  "stats": {
+   "length_m": 7.25,
+   "weight_kg": 35,
+   "danger": 25,
+   "status": "extinct"
+  }
  },
  {
   "no": 39,
@@ -816,7 +1044,13 @@
   "region_ko": "아조레스 제도 앞바다",
   "region_zh": "亚速尔群岛近海",
   "lat": 38.6,
-  "lng": -28.0
+  "lng": -28.0,
+  "stats": {
+   "length_m": 16,
+   "weight_kg": 57000,
+   "danger": 20,
+   "status": "endangered"
+  }
  },
  {
   "no": 40,
@@ -837,7 +1071,13 @@
   "region_ko": "중앙아시아 초원",
   "region_zh": "中亚草原",
   "lat": 47.0,
-  "lng": 67.0
+  "lng": 67.0,
+  "stats": {
+   "length_m": 3,
+   "weight_kg": 500,
+   "danger": 70,
+   "status": "legend"
+  }
  },
  {
   "no": 41,
@@ -858,7 +1098,13 @@
   "region_ko": "사르가소해",
   "region_zh": "马尾藻海",
   "lat": 28.0,
-  "lng": -66.0
+  "lng": -66.0,
+  "stats": {
+   "length_m": 1,
+   "weight_kg": 1,
+   "danger": 10,
+   "status": "endangered"
+  }
  },
  {
   "no": 42,
@@ -876,7 +1122,13 @@
   "region_ko": "미국 사우스다코타주",
   "region_zh": "美国南达科他州",
   "lat": 44.4,
-  "lng": -100.3
+  "lng": -100.3,
+  "stats": {
+   "length_m": 8.5,
+   "weight_kg": 9000,
+   "danger": 55,
+   "status": "extinct"
+  }
  },
  {
   "no": 43,
@@ -897,7 +1149,13 @@
   "region_ko": "일본 근해 심해",
   "region_zh": "日本近海深海",
   "lat": 33.0,
-  "lng": 140.0
+  "lng": 140.0,
+  "stats": {
+   "length_m": 21,
+   "weight_kg": 65000,
+   "danger": 60,
+   "status": "original"
+  }
  },
  {
   "no": 44,
@@ -915,7 +1173,13 @@
   "region_ko": "미국 콜로라도주",
   "region_zh": "美国科罗拉多州",
   "lat": 39.7,
-  "lng": -105.2
+  "lng": -105.2,
+  "stats": {
+   "length_m": 9,
+   "weight_kg": 4200,
+   "danger": 40,
+   "status": "extinct"
+  }
  },
  {
   "no": 45,
@@ -936,7 +1200,13 @@
   "region_ko": "하와이 앞바다",
   "region_zh": "夏威夷近海",
   "lat": 20.9,
-  "lng": -156.4
+  "lng": -156.4,
+  "stats": {
+   "length_m": 3,
+   "weight_kg": 650,
+   "danger": 10,
+   "status": "extant"
+  }
  },
  {
   "no": 46,
@@ -957,7 +1227,13 @@
   "region_ko": "모리셔스",
   "region_zh": "毛里求斯",
   "lat": -20.16,
-  "lng": 57.49
+  "lng": 57.49,
+  "stats": {
+   "length_m": 1,
+   "weight_kg": 10,
+   "danger": 2,
+   "status": "extinct"
+  }
  },
  {
   "no": 47,
@@ -975,7 +1251,13 @@
   "region_ko": "탄자니아 세렝게티",
   "region_zh": "坦桑尼亚塞伦盖蒂",
   "lat": -2.33,
-  "lng": 34.83
+  "lng": 34.83,
+  "stats": {
+   "length_m": 2.5,
+   "weight_kg": 250,
+   "danger": 82,
+   "status": "endangered"
+  }
  },
  {
   "no": 48,
@@ -993,7 +1275,13 @@
   "region_ko": "탄자니아 텐다구루",
   "region_zh": "坦桑尼亚滕达古鲁",
   "lat": -10.05,
-  "lng": 39.12
+  "lng": 39.12,
+  "stats": {
+   "length_m": 22,
+   "weight_kg": 35000,
+   "danger": 15,
+   "status": "extinct"
+  }
  },
  {
   "no": 49,
@@ -1014,7 +1302,13 @@
   "region_ko": "코스타리카",
   "region_zh": "哥斯达黎加",
   "lat": 9.7,
-  "lng": -84.0
+  "lng": -84.0,
+  "stats": {
+   "length_m": 0.6,
+   "weight_kg": 4,
+   "danger": 3,
+   "status": "extant"
+  }
  },
  {
   "no": 50,
@@ -1035,7 +1329,13 @@
   "region_ko": "이집트 헬리오폴리스",
   "region_zh": "埃及赫利奥波利斯",
   "lat": 30.13,
-  "lng": 31.3
+  "lng": 31.3,
+  "stats": {
+   "length_m": 1.5,
+   "weight_kg": 10,
+   "danger": 25,
+   "status": "legend"
+  }
  },
  {
   "no": 51,
@@ -1056,7 +1356,13 @@
   "region_ko": "르완다 비룽가 산지",
   "region_zh": "卢旺达维龙加山脉",
   "lat": -1.43,
-  "lng": 29.6
+  "lng": 29.6,
+  "stats": {
+   "length_m": 1.8,
+   "weight_kg": 227,
+   "danger": 50,
+   "status": "endangered"
+  }
  },
  {
   "no": 52,
@@ -1077,7 +1383,13 @@
   "region_ko": "독일 졸른호펜",
   "region_zh": "德国索伦霍芬",
   "lat": 48.9,
-  "lng": 11.0
+  "lng": 11.0,
+  "stats": {
+   "length_m": 0.5,
+   "weight_kg": 0.75,
+   "danger": 2,
+   "status": "extinct"
+  }
  },
  {
   "no": 53,
@@ -1098,7 +1410,13 @@
   "region_ko": "사가미만",
   "region_zh": "相模湾",
   "lat": 35.1,
-  "lng": 139.35
+  "lng": 139.35,
+  "stats": {
+   "length_m": 3,
+   "weight_kg": 50,
+   "danger": 8,
+   "status": "extant"
+  }
  },
  {
   "no": 54,
@@ -1119,7 +1437,13 @@
   "region_ko": "인도 란탐보르",
   "region_zh": "印度伦滕波尔",
   "lat": 26.0,
-  "lng": 76.5
+  "lng": 76.5,
+  "stats": {
+   "length_m": 3.37,
+   "weight_kg": 389,
+   "danger": 85,
+   "status": "endangered"
+  }
  },
  {
   "no": 55,
@@ -1140,7 +1464,13 @@
   "region_ko": "인도네시아 플로레스섬",
   "region_zh": "印度尼西亚弗洛勒斯岛",
   "lat": -8.65,
-  "lng": 121.0
+  "lng": 121.0,
+  "stats": {
+   "length_m": 1.06,
+   "weight_kg": 30,
+   "danger": 10,
+   "status": "extinct"
+  }
  },
  {
   "no": 56,
@@ -1158,7 +1488,13 @@
   "region_ko": "호주 동해안",
   "region_zh": "澳大利亚东海岸",
   "lat": -27.5,
-  "lng": 153.0
+  "lng": 153.0,
+  "stats": {
+   "length_m": 0.72,
+   "weight_kg": 10,
+   "danger": 12,
+   "status": "endangered"
+  }
  },
  {
   "no": 57,
@@ -5517,7 +5853,13 @@
   "region_ko": "자메이카",
   "region_zh": "牙买加",
   "lat": 18.4,
-  "lng": -77.6
+  "lng": -77.6,
+  "stats": {
+   "length_m": 1.96,
+   "weight_kg": 94,
+   "danger": 5,
+   "status": "extant"
+  }
  },
  {
   "no": 299,

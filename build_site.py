@@ -1,39 +1,201 @@
 #!/usr/bin/env python3
-"""episodes.json から index.html を生成する。
+"""episodes.json から多言語サイト一式を生成する。
 
 使い方: python3 build_site.py
-- episodes.json を編集したら、このスクリプトを実行すると index.html が再生成される。
+生成物: index.html（日本語）/ en.html / ko.html / zh.html / sitemap.xml / robots.txt
+- episodes.json を編集したら、このスクリプトを実行すると全ページが再生成される。
 - 公開中／公開予定の表示判定は、閲覧者のブラウザ側で「閲覧日」と各話の公開日を
   比較して行うため、予約分は公開日を過ぎると自動でリンク表示に切り替わる。
 
-ネタバレ防止（2026-12-01 追加仕様・範囲明確化済み）:
+ネタバレ防止（2026-12-01 追加仕様・範囲明確化済み。全言語で適用）:
 - 原則は「公開中（eff() が live）だけ本名表示、それ以外は全てマスク」。
   公開予定・制作中・制作予定・日付未定を含め、未公開は一律マスク側に倒す。
-- マスク中は名前を「？？？」にし、フック文はティーザー文に差し替え、
+- マスク中は名前を「？？？」にし、フック文は各言語のティーザー文に差し替え、
   サムネイル枠も「？？？」表示にする。No.・公開日・バッジ・分類は表示する。
 - マスク判定は閲覧日ベース（公開日を過ぎれば自動で本名＋サムネ＋リンク表示）。
 - 検索は公開中以外の名前を対象外にする（本名で検索してもヒットしない）。
+  各言語ページでは、その言語の名前だけが検索対象になる。
+
+多言語対応（2026-12-01 追加）:
+- 言語別ページ生成: index.html=日本語 / en.html=英語 / ko.html=韓国語 / zh.html=中国語（簡体字）。
+- 各ページ右上に言語スイッチャー（JA/EN/KO/ZH）。
+- クリーチャー名は episodes.json の name_en / name_ko / name_zh を使用。
+  フック文は hook_en / hook_ko / hook_zh（公開済み・予約済み・制作中分のみ整備。
+  制作予定分は常時マスク表示のため未整備でよい）。
+
+SEO（2026-12-01 追加）:
+- 各言語ページに canonical（自己参照）と hreflang（ja/en/ko/zh + x-default）を相互設定。
+- OGP / Twitterカードを各言語で設定。og:image は No.001 の YouTube サムネイル。
+- JSON-LD（WebSite + ItemList、公開中のみ）を各言語ページに埋め込む。
+- sitemap.xml（4言語 + privacy）と robots.txt（sitemap 明記）を生成する。
 
 デザイン（2026-12-01 リニューアル）:
   80年代アメリカ映画ポスター×アメコミ。深海の紺黒に黄・赤・シアンのポップ3色、
   ロゴ風タイトル（金属グラデーション＋太い縁取り＋ハードシャドウ）、
   サンバースト＋ハーフトーン、太枠＋ベタ影のカード、傾けたステッカー風No.バッジ。
 """
+import datetime
 import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = "https://world-creature-zukan.github.io"
+CHANNEL_URL = "https://www.youtube.com/@world_creature_zukan"
+PLAYLIST_URL = "https://www.youtube.com/playlist?list=PLOZLUPs_fgis"
+OG_IMAGE = "https://i.ytimg.com/vi/74kCrlILI5k/hqdefault.jpg"
+
+LANG_ORDER = ["ja", "en", "ko", "zh"]
+LANG_FILE = {"ja": "index.html", "en": "en.html", "ko": "ko.html", "zh": "zh.html"}
+LANG_LABEL = {"ja": "JA", "en": "EN", "ko": "KO", "zh": "ZH"}
+OG_LOCALE = {"ja": "ja_JP", "en": "en_US", "ko": "ko_KR", "zh": "zh_CN"}
+
+# 分類コンポーネント（「・」区切りの各要素）の翻訳
+CAT_MAP = {
+    "実在": {"en": "Real", "ko": "실존", "zh": "真实"},
+    "古代": {"en": "Ancient", "ko": "고대", "zh": "古代"},
+    "深海": {"en": "Deep Sea", "ko": "심해", "zh": "深海"},
+    "危険": {"en": "Dangerous", "ko": "위험", "zh": "危险"},
+    "身近な危険": {"en": "Everyday Danger", "ko": "일상의 위험", "zh": "身边的危险"},
+    "身近": {"en": "Familiar", "ko": "친근한", "zh": "常见"},
+    "UMA": {"en": "UMA", "ko": "UMA", "zh": "UMA"},
+    "伝説": {"en": "Legend", "ko": "전설", "zh": "传说"},
+    "オリジナル": {"en": "Original", "ko": "오리지널", "zh": "原创"},
+    "偉人": {"en": "Great Humans", "ko": "위인", "zh": "伟人"},
+    "絶滅": {"en": "Extinct", "ko": "멸종", "zh": "灭绝"},
+    "特例": {"en": "Special", "ko": "특례", "zh": "特例"},
+    "陸": {"en": "Land", "ko": "육지", "zh": "陆地"},
+    "海": {"en": "Sea", "ko": "바다", "zh": "海洋"},
+    "鳥": {"en": "Birds", "ko": "새", "zh": "鸟类"},
+    "人類": {"en": "Hominins", "ko": "인류", "zh": "人类"},
+    "空": {"en": "Sky", "ko": "하늘", "zh": "空中"},
+}
+CAT_NOTE = {"（ヘビ代表）": {"en": " (Snake Pick)", "ko": " (뱀 대표)", "zh": "（蛇类代表）"}}
+
+CHIP_KEYS = ["実在", "古代", "深海", "危険", "身近な危険", "身近", "UMA", "伝説", "オリジナル", "偉人", "絶滅", "特例"]
+CHIP_LABEL = {k: {"ja": k, **CAT_MAP[k]} for k in CHIP_KEYS}
+
+LANGS = {
+    "ja": {
+        "site_name": "世界クリーチャー図鑑",
+        "title": "世界クリーチャー図鑑｜本当にいる生き物300体！深海・古代・危険・UMAを毎日動画で紹介",
+        "desc": "YouTubeチャンネル「世界クリーチャー図鑑」の公式サイト。深海・古代・危険・UMA・伝説・オリジナルまで、本当にいる（かもしれない）生き物300体を毎日1本ずつ動画で解き明かします。全300体の図鑑データと公開スケジュールを掲載。",
+        "catch": '本当にいる生き物、<span class="n300">300体</span>。',
+        "sub": "深海・古代・危険・UMA・伝説――名前は知っているのに、実像は知らない生き物たちを、毎日1本ずつ動画で解き明かす図鑑チャンネルの公式サイトです。",
+        "btn_sub": "▶ チャンネル登録",
+        "btn_list": "本編プレイリスト",
+        "lbl_live": "公開中", "lbl_soon": "公開予定", "lbl_all": "全クリーチャー",
+        "unit": "体",
+        "search_ph": "名前で検索（例：メガロドン、トラ、クラーケン）",
+        "search_aria": "名前で検索",
+        "foot_yt": "YouTubeチャンネル", "foot_privacy": "プライバシーポリシー",
+        "itemlist_name": "公開中のクリーチャー一覧",
+        "js": {
+            "all": "すべて",
+            "teaser": "その正体は、公開日の18:00に明かされる――乞うご期待！",
+            "empty": "見つかりませんでした。別の名前や分類で探してみてください。",
+            "badge_live": "公開中", "badge_planned": "制作予定", "badge_making": "制作中",
+            "badge_early": "先行公開",
+            "soon_fmt": "{d} 18:00公開予定", "making_suffix": "・{d}公開予定",
+            "date_fmt": "{m}月{d}日",
+        },
+    },
+    "en": {
+        "site_name": "World Creature Zukan",
+        "title": "World Creature Zukan | 300 Creatures That Really Exist — Deep-Sea, Ancient, Dangerous & Cryptid Videos, One Every Day",
+        "desc": "Official site of the World Creature Zukan YouTube channel. 300 creatures that really exist (or just might) — deep-sea, ancient, dangerous, cryptids, legends and originals — revealed one video a day. Browse all 300 entries and the release schedule.",
+        "catch": 'Creatures that really exist — <span class="n300">300</span> of them.',
+        "sub": "Deep sea, ancient, dangerous, cryptids and legends — creatures whose names you know but whose true forms you don't, revealed one video a day. The official site of the World Creature Zukan channel.",
+        "btn_sub": "▶ Subscribe",
+        "btn_list": "Episode Playlist",
+        "lbl_live": "Published", "lbl_soon": "Coming Soon", "lbl_all": "All Creatures",
+        "unit": "",
+        "search_ph": "Search by name (e.g. Megalodon, Tiger, Kraken)",
+        "search_aria": "Search by name",
+        "foot_yt": "YouTube Channel", "foot_privacy": "Privacy Policy",
+        "itemlist_name": "Published Creatures",
+        "js": {
+            "all": "All",
+            "teaser": "Its identity will be revealed at 18:00 on release day — stay tuned!",
+            "empty": "No matches found. Try another name or category.",
+            "badge_live": "Published", "badge_planned": "Planned", "badge_making": "In Production",
+            "badge_early": "Early Release",
+            "soon_fmt": "Coming {d} at 18:00", "making_suffix": " · out {d}",
+            "date_fmt": "{mon} {d}",
+        },
+    },
+    "ko": {
+        "site_name": "세계 크리처 도감",
+        "title": "세계 크리처 도감 | 진짜로 존재하는 생물 300종! 심해·고대·위험·UMA를 매일 영상으로 소개",
+        "desc": "유튜브 채널 '세계 크리처 도감' 공식 사이트. 심해·고대·위험·UMA·전설·오리지널까지, 진짜로 존재하는 (어쩌면 존재할지도 모르는) 생물 300종을 매일 1편씩 영상으로 파헤칩니다. 전 300종의 도감 데이터와 공개 일정을 게재.",
+        "catch": '진짜로 존재하는 생물, <span class="n300">300종</span>.',
+        "sub": "심해·고대·위험·UMA·전설―― 이름은 알지만 실체는 모르는 생물들을 매일 1편씩 영상으로 파헤치는 도감 채널의 공식 사이트입니다.",
+        "btn_sub": "▶ 채널 구독",
+        "btn_list": "본편 재생목록",
+        "lbl_live": "공개 중", "lbl_soon": "공개 예정", "lbl_all": "전체 크리처",
+        "unit": "종",
+        "search_ph": "이름으로 검색 (예: 메갈로돈, 호랑이, 크라켄)",
+        "search_aria": "이름으로 검색",
+        "foot_yt": "YouTube 채널", "foot_privacy": "개인정보 처리방침",
+        "itemlist_name": "공개 중인 크리처 목록",
+        "js": {
+            "all": "전체",
+            "teaser": "그 정체는 공개일 18:00에 밝혀진다―― 기대하시라!",
+            "empty": "찾을 수 없습니다. 다른 이름이나 분류로 검색해 보세요.",
+            "badge_live": "공개 중", "badge_planned": "제작 예정", "badge_making": "제작 중",
+            "badge_early": "선공개",
+            "soon_fmt": "{d} 18:00 공개 예정", "making_suffix": " · {d} 공개 예정",
+            "date_fmt": "{m}월 {d}일",
+        },
+    },
+    "zh": {
+        "site_name": "世界生物图鉴",
+        "title": "世界生物图鉴 | 真实存在的300种生物！深海·古代·危险·UMA每日视频介绍",
+        "desc": "YouTube频道「世界生物图鉴」官方网站。从深海、古代、危险、UMA、传说到原创，真实存在（也许存在）的300种生物，每天1支视频逐一揭秘。收录全部300种图鉴数据与发布时间表。",
+        "catch": '真实存在的生物，<span class="n300">300种</span>。',
+        "sub": "深海、古代、危险、UMA、传说——那些只闻其名、不见真容的生物，每天1支视频逐一揭秘。这里是图鉴频道的官方网站。",
+        "btn_sub": "▶ 订阅频道",
+        "btn_list": "正片播放列表",
+        "lbl_live": "已发布", "lbl_soon": "即将发布", "lbl_all": "全部生物",
+        "unit": "种",
+        "search_ph": "按名称搜索（例如：巨齿鲨、虎、克拉肯）",
+        "search_aria": "按名称搜索",
+        "foot_yt": "YouTube频道", "foot_privacy": "隐私政策",
+        "itemlist_name": "已发布生物列表",
+        "js": {
+            "all": "全部",
+            "teaser": "它的真面目将在发布日18:00揭晓——敬请期待！",
+            "empty": "没有找到。请换个名称或分类试试。",
+            "badge_live": "已发布", "badge_planned": "计划中", "badge_making": "制作中",
+            "badge_early": "提前发布",
+            "soon_fmt": "{d} 18:00发布", "making_suffix": " · {d}发布",
+            "date_fmt": "{m}月{d}日",
+        },
+    },
+}
 
 TEMPLATE = r"""<!DOCTYPE html>
-<html lang="ja">
+<html lang="%%HTML_LANG%%">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>世界クリーチャー図鑑 | 全300体のクリーチャー図鑑</title>
-<meta name="description" content="YouTubeチャンネル「世界クリーチャー図鑑」の公式サイト。深海・古代・危険・UMA・伝説・オリジナルまで、本当にいる（かもしれない）生き物300体を毎日1本ずつ動画で紹介しています。">
-<meta property="og:title" content="世界クリーチャー図鑑 | 全300体のクリーチャー図鑑">
-<meta property="og:description" content="本当にいる生き物、300体。深海・古代・危険・UMA・伝説のクリーチャーを動画で紹介する図鑑サイト。">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESC%%">
+<link rel="canonical" href="%%CANONICAL%%">
+%%HREFLANG%%
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="%%DESC%%">
 <meta property="og:type" content="website">
+<meta property="og:url" content="%%CANONICAL%%">
+<meta property="og:site_name" content="%%SITE_NAME%%">
+<meta property="og:locale" content="%%OG_LOCALE%%">
+<meta property="og:image" content="%%OG_IMAGE%%">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%%TITLE%%">
+<meta name="twitter:description" content="%%DESC%%">
+<meta name="twitter:image" content="%%OG_IMAGE%%">
+<script type="application/ld+json">
+%%JSONLD%%
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
@@ -58,6 +220,14 @@ TEMPLATE = r"""<!DOCTYPE html>
   a{color:inherit;}
   ::selection{background:var(--yellow); color:#191100;}
 
+  /* ===== 言語スイッチャー ===== */
+  .lang-switch{position:absolute; top:14px; right:14px; z-index:5; display:flex; gap:6px;}
+  .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
+    padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
+    color:var(--muted); box-shadow:3px 3px 0 #000; text-decoration:none;}
+  .lang-switch a:hover{color:var(--text); transform:translateY(-1px);}
+  .lang-switch a.on{background:var(--yellow); color:#191100;}
+
   /* ===== ヒーロー：映画ポスター ===== */
   header{position:relative; overflow:hidden; padding:54px 20px 40px; text-align:center;
     background:
@@ -78,6 +248,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     -webkit-background-clip:text; background-clip:text; color:transparent;
     -webkit-text-stroke:2px #140a00;
     filter:drop-shadow(4px 4px 0 rgba(0,0,0,.92)) drop-shadow(11px 11px 0 rgba(255,65,54,.38));}
+  html[lang="en"] h1{font-size:clamp(21px,6.2vw,60px); letter-spacing:.01em;}
   .catch{font-family:var(--display); font-size:clamp(1.05rem,3.4vw,1.55rem); font-weight:900;
     letter-spacing:.05em; color:#fff; -webkit-text-stroke:1.2px rgba(0,0,0,.9);
     text-shadow:3px 3px 0 #000;}
@@ -178,6 +349,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   @media (max-width:640px){
     header{padding:40px 16px 30px;}
+    .lang-switch{top:10px; right:10px; gap:5px;}
+    .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
     .logo{font-size:.72rem; letter-spacing:.22em; padding:5px 12px 5px 15px;}
     h1{font-size:clamp(25px,8.4vw,72px); -webkit-text-stroke:1.5px #140a00;
       filter:drop-shadow(3px 3px 0 rgba(0,0,0,.92)) drop-shadow(7px 7px 0 rgba(255,65,54,.38));}
@@ -206,41 +379,44 @@ TEMPLATE = r"""<!DOCTYPE html>
 </head>
 <body>
 <header>
+  <nav class="lang-switch" aria-label="Language">%%LANG_SWITCH%%</nav>
   <div class="logo">WORLD CREATURE ZUKAN</div>
-  <h1>世界クリーチャー図鑑</h1>
-  <p class="catch">本当にいる生き物、<span class="n300">300体</span>。</p>
-  <p class="sub">深海・古代・危険・UMA・伝説――名前は知っているのに、実像は知らない生き物たちを、毎日1本ずつ動画で解き明かす図鑑チャンネルの公式サイトです。</p>
+  <h1>%%H1%%</h1>
+  <p class="catch">%%CATCH%%</p>
+  <p class="sub">%%SUB%%</p>
   <div class="cta">
-    <a class="btn btn-sub" href="https://www.youtube.com/@world_creature_zukan?sub_confirmation=1" target="_blank" rel="noopener">▶ チャンネル登録</a>
-    <a class="btn btn-list" href="https://www.youtube.com/playlist?list=PLOZLUPs_fgis" target="_blank" rel="noopener">本編プレイリスト</a>
+    <a class="btn btn-sub" href="https://www.youtube.com/@world_creature_zukan?sub_confirmation=1" target="_blank" rel="noopener">%%BTN_SUB%%</a>
+    <a class="btn btn-list" href="https://www.youtube.com/playlist?list=PLOZLUPs_fgis" target="_blank" rel="noopener">%%BTN_LIST%%</a>
   </div>
   <div class="stats">
-    <div class="stat live"><div class="num" id="stLive">-</div><div class="lbl">公開中</div></div>
-    <div class="stat soon"><div class="num" id="stSoon">-</div><div class="lbl">公開予定</div></div>
-    <div class="stat all"><div class="num" id="stAll">300</div><div class="lbl">全クリーチャー</div></div>
+    <div class="stat live"><div class="num" id="stLive">-</div><div class="lbl">%%LBL_LIVE%%</div></div>
+    <div class="stat soon"><div class="num" id="stSoon">-</div><div class="lbl">%%LBL_SOON%%</div></div>
+    <div class="stat all"><div class="num" id="stAll">300</div><div class="lbl">%%LBL_ALL%%</div></div>
   </div>
 </header>
 <main>
   <div class="controls">
-    <input class="search" id="q" type="search" placeholder="名前で検索（例：メガロドン、トラ、クラーケン）" aria-label="名前で検索">
+    <input class="search" id="q" type="search" placeholder="%%SEARCH_PH%%" aria-label="%%SEARCH_ARIA%%">
     <div class="chips" id="chips"></div>
   </div>
   <div class="grid" id="grid"></div>
 </main>
 <footer>
   <div class="links">
-    <a href="https://www.youtube.com/@world_creature_zukan" target="_blank" rel="noopener">YouTubeチャンネル</a>
-    <a href="https://www.youtube.com/playlist?list=PLOZLUPs_fgis" target="_blank" rel="noopener">本編プレイリスト</a>
-    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="https://www.youtube.com/@world_creature_zukan" target="_blank" rel="noopener">%%FOOT_YT%%</a>
+    <a href="https://www.youtube.com/playlist?list=PLOZLUPs_fgis" target="_blank" rel="noopener">%%BTN_LIST%%</a>
+    <a href="privacy.html">%%FOOT_PRIVACY%%</a>
   </div>
-  <div>© 世界クリーチャー図鑑</div>
+  <div>© %%SITE_NAME%%</div>
 </footer>
 <script>
-const EPISODES = __DATA__;
-const CHIP_KEYS = ["実在","古代","深海","危険","身近な危険","身近","UMA","伝説","オリジナル","偉人","絶滅","特例"];
+const EPISODES = %%DATA%%;
+const S = %%STRINGS%%;
+const CHIP_DEFS = %%CHIPS%%;
 const pad = n => String(n).padStart(2, "0");
 const now = new Date();
 const todayStr = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 function eff(e){
   if (e.youtube_url && (e.status === "published" || (e.date && e.date <= todayStr))) return "live";
@@ -248,22 +424,21 @@ function eff(e){
   if (e.status === "scheduled") return "soon";
   return "planned";
 }
-function catKeys(cat){ return CHIP_KEYS.filter(k => cat === k || cat.startsWith(k + "・") || cat.includes("・" + k)); }
-function fmtDate(d){ if(!d) return ""; const p = d.split("-"); return Number(p[1]) + "月" + Number(p[2]) + "日"; }
+function fmtDate(d){ if(!d) return ""; const p = d.split("-"); return S.date_fmt.replace("{m}", Number(p[1])).replace("{d}", Number(p[2])).replace("{mon}", MONTHS[Number(p[1]) - 1]); }
 function ytId(url){ return url ? url.split("/").pop() : ""; }
 function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-let curChip = "すべて";
+let curChip = "__all__";
 let curQuery = "";
 
 function renderChips(){
   const wrap = document.getElementById("chips");
-  const keys = CHIP_KEYS.filter(k => EPISODES.some(e => catKeys(e.category).includes(k)));
+  const defs = [["__all__", S.all], ...CHIP_DEFS.filter(([k]) => EPISODES.some(e => e.catk.includes(k)))];
   wrap.innerHTML = "";
-  ["すべて", ...keys].forEach(k => {
+  defs.forEach(([k, label]) => {
     const el = document.createElement("span");
     el.className = "chip" + (k === curChip ? " on" : "");
-    el.textContent = k;
+    el.textContent = label;
     el.onclick = () => { curChip = k; renderChips(); render(); };
     wrap.appendChild(el);
   });
@@ -272,31 +447,31 @@ function renderChips(){
 function render(){
   const grid = document.getElementById("grid");
   const list = EPISODES.filter(e => {
-    if (!(curChip === "すべて" || catKeys(e.category).includes(curChip))) return false;
+    if (!(curChip === "__all__" || e.catk.includes(curChip))) return false;
     if (!curQuery) return true;
     const s = eff(e);
     if (s !== "live") return false; /* 公開中以外はネタバレ防止のため名前を検索対象外にする */
-    return e.name.includes(curQuery);
+    return e.name.toLowerCase().includes(curQuery.toLowerCase());
   });
   if (!list.length){
-    grid.innerHTML = '<div class="empty">見つかりませんでした。別の名前や分類で探してみてください。</div>';
+    grid.innerHTML = '<div class="empty">' + esc(S.empty) + '</div>';
     return;
   }
   grid.innerHTML = list.map(e => {
     const st = eff(e);
     const no = "No." + String(e.no).padStart(3, "0");
     let badge = "";
-    if (st === "live") badge = '<span class="badge b-live">公開中</span>';
-    else if (st === "soon") badge = '<span class="badge b-soon">' + fmtDate(e.date) + ' 18:00公開予定</span>';
-    else if (st === "making") badge = '<span class="badge b-making">制作中' + (e.date ? "・" + fmtDate(e.date) + "公開予定" : "") + '</span>';
-    else badge = '<span class="badge b-planned">制作予定</span>';
-    if (e.no === 298) badge += '<span class="badge b-early">先行公開</span>';
+    if (st === "live") badge = '<span class="badge b-live">' + esc(S.badge_live) + '</span>';
+    else if (st === "soon") badge = '<span class="badge b-soon">' + esc(S.soon_fmt.replace("{d}", fmtDate(e.date))) + '</span>';
+    else if (st === "making") badge = '<span class="badge b-making">' + esc(S.badge_making + (e.date ? S.making_suffix.replace("{d}", fmtDate(e.date)) : "")) + '</span>';
+    else badge = '<span class="badge b-planned">' + esc(S.badge_planned) + '</span>';
+    if (e.no === 298) badge += '<span class="badge b-early">' + esc(S.badge_early) + '</span>';
     const masked = (st !== "live"); /* 公開中以外は全てネタバレ防止マスク（デフォルトはマスク側） */
     const media = st === "live"
       ? '<img class="thumb" loading="lazy" src="https://i.ytimg.com/vi/' + ytId(e.youtube_url) + '/hqdefault.jpg" alt="' + esc(e.name) + '">'
       : '<div class="thumb-ph' + (masked ? ' q' : '') + '">' + (masked ? '？？？' : String(e.no).padStart(3, "0")) + '</div>';
     const dispName = masked ? '？？？' : esc(e.name);
-    const dispHook = masked ? 'その正体は、公開日の18:00に明かされる――乞うご期待！' : (e.hook ? esc(e.hook) : '');
+    const dispHook = masked ? esc(S.teaser) : (e.hook ? esc(e.hook) : '');
     const inner = '<div class="media">' + media + '<div class="sticker">' + no + '</div></div>' +
       '<div class="body">' +
       '<div class="name">' + dispName + '</div>' +
@@ -312,9 +487,9 @@ function render(){
 function renderStats(){
   let live = 0, soon = 0;
   EPISODES.forEach(e => { const s = eff(e); if (s === "live") live++; else if (s === "soon" || s === "making") soon++; });
-  document.getElementById("stLive").textContent = live + "体";
-  document.getElementById("stSoon").textContent = soon + "体";
-  document.getElementById("stAll").textContent = EPISODES.length + "体";
+  document.getElementById("stLive").textContent = live + S.unit;
+  document.getElementById("stSoon").textContent = soon + S.unit;
+  document.getElementById("stAll").textContent = EPISODES.length + S.unit;
 }
 
 document.getElementById("q").addEventListener("input", ev => { curQuery = ev.target.value.trim(); render(); });
@@ -325,14 +500,181 @@ renderChips(); renderStats(); render();
 """
 
 
+H1_TEXT = {"ja": "世界クリーチャー図鑑", "en": "World Creature Zukan",
+           "ko": "세계 크리처 도감", "zh": "世界生物图鉴"}
+
+
+def page_url(lang):
+    return SITE + "/" if lang == "ja" else f"{SITE}/{LANG_FILE[lang]}"
+
+
+def cat_keys(cat):
+    """分類文字列がマッチするチップキー一覧（従来の JS catKeys と同じ判定）。"""
+    return [k for k in CHIP_KEYS if cat == k or cat.startswith(k + "・") or ("・" + k) in cat]
+
+
+def translate_category(cat, lang):
+    if lang == "ja":
+        return cat
+    parts = []
+    for tok in cat.split("・"):
+        note_out = ""
+        for note, tr in CAT_NOTE.items():
+            if tok.endswith(note):
+                tok = tok[: -len(note)]
+                note_out = tr[lang]
+                break
+        parts.append(CAT_MAP.get(tok, {}).get(lang, tok) + note_out)
+    return "・".join(parts) if lang in ("ja", "zh") else " · ".join(parts)
+
+
+def name_of(e, lang):
+    if lang == "ja":
+        return e["name"]
+    return e.get(f"name_{lang}") or e["name"]
+
+
+def hook_of(e, lang):
+    if lang == "ja":
+        return e.get("hook") or ""
+    return e.get(f"hook_{lang}") or ""
+
+
+def episode_view(e, lang):
+    return {
+        "no": e["no"],
+        "name": name_of(e, lang),
+        "category": translate_category(e["category"], lang),
+        "catk": cat_keys(e["category"]),
+        "hook": hook_of(e, lang),
+        "status": e["status"],
+        "date": e.get("date"),
+        "youtube_url": e.get("youtube_url"),
+    }
+
+
+def is_live(e, today):
+    return bool(e.get("youtube_url")) and (
+        e["status"] == "published" or (e.get("date") and e["date"] <= today))
+
+
+def build_jsonld(episodes, lang, today):
+    L = LANGS[lang]
+    items = []
+    for e in episodes:
+        if is_live(e, today):
+            items.append({
+                "@type": "ListItem",
+                "position": len(items) + 1,
+                "name": name_of(e, lang),
+                "url": e["youtube_url"],
+            })
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": L["site_name"],
+                "url": page_url(lang),
+                "inLanguage": lang,
+                "description": L["desc"],
+                "sameAs": [CHANNEL_URL],
+            },
+            {
+                "@type": "ItemList",
+                "name": L["itemlist_name"],
+                "numberOfItems": len(items),
+                "itemListElement": items,
+            },
+        ],
+    }
+    return json.dumps(data, ensure_ascii=False, indent=1)
+
+
+def build_page(episodes, lang, today):
+    L = LANGS[lang]
+    hreflang = "\n".join(
+        f'<link rel="alternate" hreflang="{l}" href="{page_url(l)}">' for l in LANG_ORDER)
+    hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{page_url("ja")}">'
+    switcher = "".join(
+        f'<a href="{LANG_FILE[l]}" hreflang="{l}"' + (' class="on"' if l == lang else "") +
+        f'>{LANG_LABEL[l]}</a>' for l in LANG_ORDER)
+    chips = [[k, CHIP_LABEL[k][lang]] for k in CHIP_KEYS]
+    strings = dict(L["js"])
+    strings["unit"] = L["unit"]
+    html = TEMPLATE
+    repl = {
+        "%%HTML_LANG%%": lang,
+        "%%TITLE%%": L["title"],
+        "%%DESC%%": L["desc"],
+        "%%CANONICAL%%": page_url(lang),
+        "%%HREFLANG%%": hreflang,
+        "%%OG_LOCALE%%": OG_LOCALE[lang],
+        "%%OG_IMAGE%%": OG_IMAGE,
+        "%%SITE_NAME%%": L["site_name"],
+        "%%JSONLD%%": build_jsonld(episodes, lang, today),
+        "%%LANG_SWITCH%%": switcher,
+        "%%H1%%": H1_TEXT[lang],
+        "%%CATCH%%": L["catch"],
+        "%%SUB%%": L["sub"],
+        "%%BTN_SUB%%": L["btn_sub"],
+        "%%BTN_LIST%%": L["btn_list"],
+        "%%LBL_LIVE%%": L["lbl_live"],
+        "%%LBL_SOON%%": L["lbl_soon"],
+        "%%LBL_ALL%%": L["lbl_all"],
+        "%%SEARCH_PH%%": L["search_ph"],
+        "%%SEARCH_ARIA%%": L["search_aria"],
+        "%%FOOT_YT%%": L["foot_yt"],
+        "%%FOOT_PRIVACY%%": L["foot_privacy"],
+        "%%DATA%%": json.dumps([episode_view(e, lang) for e in episodes], ensure_ascii=False),
+        "%%STRINGS%%": json.dumps(strings, ensure_ascii=False),
+        "%%CHIPS%%": json.dumps(chips, ensure_ascii=False),
+    }
+    for k, v in repl.items():
+        html = html.replace(k, v)
+    return html
+
+
+def build_sitemap(today):
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+             'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for lang in LANG_ORDER:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{page_url(lang)}</loc>")
+        for l in LANG_ORDER:
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{page_url(l)}"/>')
+        lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ja")}"/>')
+        lines.append(f"    <lastmod>{today}</lastmod>")
+        lines.append("  </url>")
+    lines.append("  <url>")
+    lines.append(f"    <loc>{SITE}/privacy.html</loc>")
+    lines.append(f"    <lastmod>{today}</lastmod>")
+    lines.append("  </url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def build_robots():
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+
+
 def main():
     with open(os.path.join(HERE, "episodes.json"), encoding="utf-8") as f:
         episodes = json.load(f)
-    html = TEMPLATE.replace("__DATA__", json.dumps(episodes, ensure_ascii=False))
-    out = os.path.join(HERE, "index.html")
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(html)
-    print(f"generated {out} ({len(html)} bytes, {len(episodes)} episodes)")
+    today = datetime.date.today().isoformat()
+    for lang in LANG_ORDER:
+        html = build_page(episodes, lang, today)
+        out = os.path.join(HERE, LANG_FILE[lang])
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(html)
+        print(f"generated {out} ({len(html)} bytes, lang={lang})")
+    for name, content in [("sitemap.xml", build_sitemap(today)),
+                          ("robots.txt", build_robots())]:
+        out = os.path.join(HERE, name)
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(content)
+        print(f"generated {out} ({len(content)} bytes)")
 
 
 if __name__ == "__main__":

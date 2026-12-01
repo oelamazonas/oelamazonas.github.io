@@ -42,3 +42,12 @@ YouTubeチャンネル「世界クリーチャー図鑑」（https://www.youtube
 - [ ] `index.html` と `privacy.html` が同じ階層に置かれていること（フッターからリンク）
 - [ ] AdSense審査に出す場合は `privacy.html` が公開URLで開けること
 - [ ] 本編プレイリスト：https://www.youtube.com/playlist?list=PLOZLUPs_fgis
+
+## 多言語対応（2026-12-01追加）
+
+- `build_site.py` は4言語ページを生成する：`index.html`（日本語）／`en.html`（英語）／`ko.html`（韓国語）／`zh.html`（中国語・簡体字）。あわせて `sitemap.xml` と `robots.txt` も生成する。
+- 各ページ右上に言語スイッチャー（JA/EN/KO/ZH）があり、canonical・hreflang（ja/en/ko/zh＋x-default）・OGP・JSON-LDも言語ごとに設定される。
+- `episodes.json` の追加フィールド：
+  - `name_en` / `name_ko` / `name_zh`：各言語のクリーチャー名（全300件整備済み）
+  - `hook_en` / `hook_ko` / `hook_zh`：フックの翻訳（公開済み・予約済み・制作中分のみ。制作予定分は常時マスク表示のため不要）
+- ネタバレ防止マスク（公開中のみ本名表示、それ以外は「？？？」）は全言語で適用される。検索も各言語の公開中タイトルだけが対象。

@@ -53,9 +53,9 @@ SEO（2026-12-01 追加）:
 - VS比較モード: vs[-lang].html を生成。VS_DATA は生成時点で公開中の話だけに
   絞り、未公開の名前・スペック・地域を含めない。2体選ぶと比較バー＋勝敗表示、
   ランダム対決ボタン付き。公開が増えれば再生成で自動的に増える。
-- 今日の一体＋ガチャ: トップの「今日の一体」は閲覧日（YYYYMMDD）から決定的に
-  公開中の1体を選ぶ。ガチャは公開中からランダム表示。どちらも実行時 eff() で
-  公開中のみに限定。
+- ガチャ: 「今日の一体」セクションはオーナー判断で撤去（トップの主役は
+  図鑑グリッド）。最上部バーのガチャボタンは公開中からランダムで1体を選び、
+  その個別ページへ直接遷移する（結果をページ内には表示しない）。
 - シェアボタン: 公開中の個別ページと各言語トップに X / Threads / LINE を設置。
 
 デザイン（2026-12-01 リニューアル）:
@@ -346,19 +346,21 @@ TEMPLATE = r"""<!DOCTYPE html>
   /* ===== 左上コントロール（言語＋モード切替＋VS＋ガチャを1行に統一） ===== */
   .top-controls{position:absolute; top:14px; left:14px; z-index:20; display:flex;
     flex-direction:row; flex-wrap:nowrap; align-items:center; gap:8px;}
-  .bar-btn{display:inline-flex; align-items:center; justify-content:center;
+  .bar-btn{display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
     font-family:var(--pop); font-weight:800; font-size:.85rem; letter-spacing:.03em;
-    padding:8px 14px; min-height:40px; border:3px solid #000; border-radius:10px;
+    padding:0 14px; height:40px; line-height:1; border:3px solid #000; border-radius:10px;
     box-shadow:4px 4px 0 #000; text-decoration:none; cursor:pointer; white-space:nowrap;}
   .bar-btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000;}
   .bar-vs{background:var(--yellow); color:#191100;}
   .bar-gacha{background:linear-gradient(180deg,#ff5a3c,#e8232a); color:#fff;}
-  .lang-switch{display:flex; gap:6px;}
-  .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
-    padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
-    color:var(--muted); box-shadow:3px 3px 0 #000; text-decoration:none;}
-  .lang-switch a:hover{color:var(--text); transform:translateY(-1px);}
-  .lang-switch a.on{background:var(--yellow); color:#191100;}
+  .lang-dd{position:relative; display:inline-flex; flex:0 0 auto;}
+  .lang-dd select{appearance:none; -webkit-appearance:none; font-family:var(--pop);
+    font-weight:800; font-size:.85rem; letter-spacing:.06em; height:40px; line-height:1;
+    padding:0 30px 0 12px; border:3px solid #000; border-radius:10px;
+    background:var(--yellow); color:#191100; box-shadow:4px 4px 0 #000; cursor:pointer;}
+  .lang-dd::after{content:"\25BE"; position:absolute; right:11px; top:50%;
+    transform:translateY(-52%); font-size:.78rem; font-weight:900; color:#191100;
+    pointer-events:none;}
 
   /* ===== ヒーロー：映画ポスター ===== */
   header{position:relative; overflow:hidden; padding:96px 20px 40px; text-align:center;
@@ -399,30 +401,6 @@ TEMPLATE = r"""<!DOCTYPE html>
   .btn-list:hover{color:#fff;}
   .btn-vs{background:var(--yellow); color:#191100; transform:rotate(1.2deg);}
   .btn-vs:hover{transform:rotate(0deg) translateY(-2px);}
-
-  /* ===== 今日の一体＋ガチャ ===== */
-  .today{margin-top:22px; background:linear-gradient(180deg,var(--panel),var(--panel2));
-    border:3px solid #000; border-top:9px solid var(--red); border-radius:12px;
-    box-shadow:8px 8px 0 rgba(0,0,0,.55); padding:16px 18px 18px;}
-  .today-head{display:flex; align-items:center; justify-content:space-between; gap:12px;
-    flex-wrap:wrap; margin-bottom:13px;}
-  .today-title{font-family:var(--display); font-size:1.25rem; font-weight:900;
-    letter-spacing:.06em; color:var(--yellow); text-shadow:2px 2px 0 #000;}
-  .gacha-btn{font-family:var(--pop); font-weight:800; font-size:.9rem; padding:9px 18px;
-    min-height:44px; border-radius:10px; border:3px solid #000; cursor:pointer;
-    background:linear-gradient(180deg,#ff5a3c,#e8232a); color:#fff;
-    box-shadow:4px 4px 0 #000; transition:transform .12s, box-shadow .12s;}
-  .gacha-btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000;}
-  .today-card{display:flex; gap:18px; align-items:stretch;}
-  .today-card .t-media{flex:0 0 46%; position:relative;}
-  .today-card .t-thumb{display:block; width:100%; height:100%; aspect-ratio:16/9;
-    object-fit:cover; border-radius:9px; border:2.5px solid #000; background:#05070f;}
-  .today-card .t-body{flex:1; display:flex; flex-direction:column; gap:7px; min-width:0;}
-  .today-card .t-name{font-size:1.45rem; font-weight:900; line-height:1.3;}
-  .today-card .t-hook{font-size:.92rem; color:var(--muted); flex:1;}
-  .today-card .t-btns{display:flex; gap:9px; flex-wrap:wrap;}
-  @keyframes gachaPop{0%{transform:scale(.96) rotate(-.6deg);}55%{transform:scale(1.015) rotate(.4deg);}100%{transform:scale(1) rotate(0);}}
-  .gacha-pop{animation:gachaPop .38s ease-out;}
 
   /* ===== シェアボタン ===== */
   .share-row{display:flex; gap:9px; align-items:center; flex-wrap:wrap; margin-top:16px;}
@@ -514,11 +492,13 @@ TEMPLATE = r"""<!DOCTYPE html>
   .empty{grid-column:1/-1; text-align:center; color:var(--muted); padding:44px 0;}
 
   /* ===== モード切替トグル ===== */
-  .mode-toggle{display:flex; border:3px solid #000; border-radius:10px; overflow:hidden;
+  .mode-toggle{display:flex; align-items:stretch; height:40px; flex:0 0 auto;
+    border:3px solid #000; border-radius:10px; overflow:hidden;
     box-shadow:4px 4px 0 #000; background:var(--panel2);}
-  .mt-btn{font-family:var(--pop); font-weight:800; font-size:.88rem; letter-spacing:.05em;
-    padding:8px 18px; background:transparent; color:var(--muted); border:0; cursor:pointer;
-    min-height:40px;}
+  .mt-btn{display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+    font-family:var(--pop); font-weight:800; font-size:.88rem; letter-spacing:.05em;
+    white-space:nowrap; line-height:1;
+    padding:0 18px; background:transparent; color:var(--muted); border:0; cursor:pointer;}
   .mt-btn + .mt-btn{border-left:3px solid #000;}
   .mt-btn.on{background:var(--yellow); color:#191100;}
 
@@ -576,11 +556,14 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   @media (max-width:640px){
     header{padding:108px 16px 30px;}
-    .top-controls{top:10px; left:10px; gap:5px;}
-    .lang-switch{gap:4px;}
-    .lang-switch a{font-size:.66rem; padding:3px 6px; border-width:2px; box-shadow:2px 2px 0 #000;}
-    .mt-btn{font-size:.74rem; padding:5px 8px; min-height:34px;}
-    .bar-btn{font-size:.74rem; padding:5px 8px; min-height:34px; border-width:2.5px;
+    .top-controls{top:10px; left:10px; right:10px; gap:6px;}
+    .lang-dd select{height:34px; font-size:.72rem; padding:0 23px 0 9px;
+      border-width:2.5px; border-radius:9px; box-shadow:2.5px 2.5px 0 #000;}
+    .lang-dd::after{right:8px; font-size:.68rem;}
+    .mode-toggle{height:34px; border-width:2.5px; border-radius:9px;
+      box-shadow:2.5px 2.5px 0 #000;}
+    .mt-btn{font-size:.76rem; padding:0 10px;}
+    .bar-btn{font-size:.76rem; padding:0 10px; height:34px; border-width:2.5px;
       box-shadow:2.5px 2.5px 0 #000;}
     .logo{font-size:.72rem; letter-spacing:.22em; padding:5px 12px 5px 15px;}
     h1{font-size:clamp(25px,8.4vw,72px); -webkit-text-stroke:1.5px #140a00;
@@ -606,18 +589,21 @@ TEMPLATE = r"""<!DOCTYPE html>
     .hook{font-size:.78rem;}
     .badge{font-size:.66rem; padding:2px 8px;}
     #map{height:70vh; min-height:460px;}
-    .today{padding:13px 13px 15px;}
-    .today-card{flex-direction:column; gap:12px;}
-    .today-card .t-media{flex:none;}
-    .today-card .t-name{font-size:1.2rem;}
     .cz-popup .leaflet-popup-content{margin:11px 12px;}
+  }
+  @media (max-width:400px){
+    .top-controls{gap:5px;}
+    .lang-dd select{height:34px; font-size:.7rem; padding:0 21px 0 8px;}
+    .lang-dd::after{right:7px;}
+    .mt-btn{font-size:.72rem; padding:0 8px;}
+    .bar-btn{font-size:.72rem; padding:0 8px; height:34px;}
   }
 </style>
 </head>
 <body>
 <header>
   <div class="top-controls">
-    <nav class="lang-switch" aria-label="Language">%%LANG_SWITCH%%</nav>
+    %%LANG_SWITCH%%
     <div class="mode-toggle" role="group" aria-label="View mode">
       <button type="button" class="mt-btn on" id="modeZukan">▦ %%MODE_ZUKAN%%</button>
       <button type="button" class="mt-btn" id="modeMap">📍 %%MODE_MAP%%</button>
@@ -640,13 +626,6 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
 </header>
 <main>
-  <section class="today" id="todaySec">
-    <div class="today-head">
-      <span class="today-title">%%TODAY_TITLE%%</span>
-      <button type="button" class="gacha-btn" id="gachaBtn">%%GACHA_BTN%%</button>
-    </div>
-    <div id="todayCard"></div>
-  </section>
   <div class="controls" id="controls">
     <input class="search" id="q" type="search" placeholder="%%SEARCH_PH%%" aria-label="%%SEARCH_ARIA%%">
     <div class="chips" id="chips"></div>
@@ -756,43 +735,20 @@ function renderStats(){
 document.getElementById("q").addEventListener("input", ev => { curQuery = ev.target.value.trim(); render(); });
 renderChips(); renderStats(); render();
 
-/* ===== 今日の一体＋ランダムガチャ（対象は公開中のみ） =====
-   日替わりは閲覧日（YYYYMMDD）から決定的に1体を選ぶ。サーバー不要。 */
-function liveList(){ return EPISODES.filter(e => eff(e) === "live"); }
-function todayCardHtml(e){
-  const no = "No." + String(e.no).padStart(3, "0");
-  let h = '<div class="today-card">';
-  h += '<div class="t-media"><img class="t-thumb" loading="lazy" src="https://i.ytimg.com/vi/' + ytId(e.youtube_url) + '/hqdefault.jpg" alt="' + esc(e.name) + '"><div class="sticker">' + no + '</div></div>';
-  h += '<div class="t-body"><div class="t-name">' + esc(e.name) + '</div>';
-  h += '<span class="cat">' + esc(e.category) + '</span>';
-  if (e.hook) h += '<p class="t-hook">' + esc(e.hook) + '</p>';
-  h += '<div class="t-btns">';
-  if (e.detail) h += '<a class="pop-btn detail" href="creature/' + String(e.no).padStart(3, "0") + DETAIL_SUFFIX + '.html">' + esc(S.map_detail) + '</a>';
-  h += '<a class="pop-btn watch" href="' + e.youtube_url + '" target="_blank" rel="noopener">' + esc(S.map_watch) + '</a>';
-  h += '</div></div></div>';
-  return h;
-}
+/* ===== ランダムガチャ（最上部バーのボタン） =====
+   公開中からランダムで1体を選び、その個別ページへ直接遷移する。
+   結果をページ内に表示はしない（トップの主役は図鑑グリッド）。 */
 function drawGacha(){
-  const l2 = liveList();
-  if (!l2.length) return;
-  const box = document.getElementById("todayCard");
-  box.innerHTML = todayCardHtml(l2[Math.floor(Math.random() * l2.length)]);
-  box.classList.remove("gacha-pop");
-  void box.offsetWidth;
-  box.classList.add("gacha-pop");
+  const pool = EPISODES.filter(e => eff(e) === "live" && e.detail);
+  if (pool.length){
+    const e = pool[Math.floor(Math.random() * pool.length)];
+    location.href = "creature/" + String(e.no).padStart(3, "0") + DETAIL_SUFFIX + ".html";
+    return;
+  }
+  const live = EPISODES.filter(e => eff(e) === "live" && e.youtube_url);
+  if (live.length) location.href = live[Math.floor(Math.random() * live.length)].youtube_url;
 }
-(function initToday(){
-  const live = liveList();
-  const sec = document.getElementById("todaySec");
-  if (!live.length){ sec.style.display = "none"; return; }
-  const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
-  document.getElementById("todayCard").innerHTML = todayCardHtml(live[seed % live.length]);
-  document.getElementById("gachaBtn").addEventListener("click", drawGacha);
-  document.getElementById("gachaBtnTop").addEventListener("click", () => {
-    drawGacha();
-    sec.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-})();
+document.getElementById("gachaBtnTop").addEventListener("click", drawGacha);
 
 /* ===== マップモード（世界クリーチャーマップ） =====
    MAP_DATA は {no, lat, lng} のみ（+公開中のみ region）。
@@ -1047,6 +1003,17 @@ def vs_url(lang):
     return f"{SITE}/{vs_filename(lang)}"
 
 
+def lang_select_html(current, url_for):
+    """言語切替プルダウン。[JA ▾] の単一セレクトで、選ぶとその言語ページへ遷移する。
+    url_for は言語コード→そのページでの相対URLを返す関数。"""
+    opts = "".join(
+        f'<option value="{url_for(l)}"' + (' selected' if l == current else "") +
+        f'>{LANG_LABEL[l]}</option>' for l in LANG_ORDER)
+    return ('<span class="lang-dd"><select class="lang-select" aria-label="Language" '
+            'onchange="if(this.value)location.href=this.value">'
+            f'{opts}</select></span>')
+
+
 def share_row_html(text, url, label):
     """X / Threads / LINE のシェアボタン行（公開ページ専用）。"""
     from urllib.parse import quote
@@ -1066,9 +1033,7 @@ def build_page(episodes, lang, today):
     hreflang = "\n".join(
         f'<link rel="alternate" hreflang="{l}" href="{page_url(l)}">' for l in LANG_ORDER)
     hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{page_url("ja")}">'
-    switcher = "".join(
-        f'<a href="{LANG_FILE[l]}" hreflang="{l}"' + (' class="on"' if l == lang else "") +
-        f'>{LANG_LABEL[l]}</a>' for l in LANG_ORDER)
+    switcher = lang_select_html(lang, lambda l: LANG_FILE[l])
     chips = [[k, CHIP_LABEL[k][lang]] for k in CHIP_KEYS]
     strings = dict(L["js"])
     strings["unit"] = L["unit"]
@@ -1166,12 +1131,14 @@ DETAIL_TEMPLATE = r"""<!DOCTYPE html>
     overflow-x:hidden;}
   a{color:inherit;}
   ::selection{background:var(--yellow); color:#191100;}
-  .lang-switch{position:absolute; top:14px; right:14px; z-index:5; display:flex; gap:6px;}
-  .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
-    padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
-    color:var(--muted); box-shadow:3px 3px 0 #000; text-decoration:none;}
-  .lang-switch a:hover{color:var(--text); transform:translateY(-1px);}
-  .lang-switch a.on{background:var(--yellow); color:#191100;}
+  .lang-dd{position:absolute; top:14px; right:14px; z-index:5; display:inline-block;}
+  .lang-dd select{appearance:none; -webkit-appearance:none; font-family:var(--pop);
+    font-weight:800; font-size:.82rem; letter-spacing:.06em; height:38px; line-height:1;
+    padding:0 29px 0 12px; border:3px solid #000; border-radius:9px;
+    background:var(--yellow); color:#191100; box-shadow:3px 3px 0 #000; cursor:pointer;}
+  .lang-dd::after{content:"\25BE"; position:absolute; right:10px; top:50%;
+    transform:translateY(-52%); font-size:.75rem; font-weight:900; color:#191100;
+    pointer-events:none;}
   .topbar{position:relative; max-width:880px; margin:0 auto; padding:20px 16px 4px;}
   .logo{display:inline-block; font-family:var(--pop); font-size:.78rem; font-weight:800;
     letter-spacing:.28em; color:#fff; background:linear-gradient(180deg,#ff5a3c,#e8232a);
@@ -1260,8 +1227,10 @@ DETAIL_TEMPLATE = r"""<!DOCTYPE html>
   footer a{color:var(--cyan); text-decoration:none; font-weight:700;}
   footer .links{display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;}
   @media (max-width:640px){
-    .lang-switch{top:10px; right:10px; gap:5px;}
-    .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
+    .lang-dd{top:10px; right:10px;}
+    .lang-dd select{height:34px; font-size:.72rem; padding:0 23px 0 9px;
+      border-width:2.5px; box-shadow:2.5px 2.5px 0 #000;}
+    .lang-dd::after{right:8px; font-size:.68rem;}
     .thumb-ph{font-size:2.2rem; -webkit-text-stroke:1.5px var(--yellow);}
     .body{padding:16px 15px 20px;}
     .nav a,.nav .spacer{min-width:110px;}
@@ -1269,7 +1238,7 @@ DETAIL_TEMPLATE = r"""<!DOCTYPE html>
 </style>
 </head>
 <body>
-<nav class="lang-switch" aria-label="Language">%%LANG_SWITCH%%</nav>
+%%LANG_SWITCH%%
 <div class="topbar"><a class="logo" href="%%TOP_HREF%%">WORLD CREATURE ZUKAN</a></div>
 <main>
   <article class="panel">
@@ -1467,10 +1436,7 @@ def build_detail_page(e, lang, today, prev_e, next_e):
         for l in LANG_ORDER)
     hreflang += (f'\n<link rel="alternate" hreflang="x-default" '
                  f'href="{detail_url(e["no"], "ja")}">')
-    switcher = "".join(
-        f'<a href="{detail_filename(e["no"], l)}" hreflang="{l}"' +
-        (' class="on"' if l == lang else "") + f'>{LANG_LABEL[l]}</a>'
-        for l in LANG_ORDER)
+    switcher = lang_select_html(lang, lambda l: detail_filename(e["no"], l))
 
     def nav_link(target, label):
         if target is None:
@@ -1602,12 +1568,14 @@ VS_TEMPLATE = r"""<!DOCTYPE html>
     overflow-x:hidden;}
   a{color:inherit;}
   ::selection{background:var(--yellow); color:#191100;}
-  .lang-switch{position:absolute; top:14px; right:14px; z-index:5; display:flex; gap:6px;}
-  .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
-    padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
-    color:var(--muted); box-shadow:3px 3px 0 #000; text-decoration:none;}
-  .lang-switch a:hover{color:var(--text); transform:translateY(-1px);}
-  .lang-switch a.on{background:var(--yellow); color:#191100;}
+  .lang-dd{position:absolute; top:14px; right:14px; z-index:5; display:inline-block;}
+  .lang-dd select{appearance:none; -webkit-appearance:none; font-family:var(--pop);
+    font-weight:800; font-size:.82rem; letter-spacing:.06em; height:38px; line-height:1;
+    padding:0 29px 0 12px; border:3px solid #000; border-radius:9px;
+    background:var(--yellow); color:#191100; box-shadow:3px 3px 0 #000; cursor:pointer;}
+  .lang-dd::after{content:"\25BE"; position:absolute; right:10px; top:50%;
+    transform:translateY(-52%); font-size:.75rem; font-weight:900; color:#191100;
+    pointer-events:none;}
   .topbar{position:relative; max-width:880px; margin:0 auto; padding:20px 16px 4px;}
   .logo{display:inline-block; font-family:var(--pop); font-size:.78rem; font-weight:800;
     letter-spacing:.28em; color:#fff; background:linear-gradient(180deg,#ff5a3c,#e8232a);
@@ -1686,8 +1654,10 @@ VS_TEMPLATE = r"""<!DOCTYPE html>
   footer a{color:var(--cyan); text-decoration:none; font-weight:700;}
   footer .links{display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;}
   @media (max-width:640px){
-    .lang-switch{top:10px; right:10px; gap:5px;}
-    .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
+    .lang-dd{top:10px; right:10px;}
+    .lang-dd select{height:34px; font-size:.72rem; padding:0 23px 0 9px;
+      border-width:2.5px; box-shadow:2.5px 2.5px 0 #000;}
+    .lang-dd::after{right:8px; font-size:.68rem;}
     .vs-mark{width:44px; height:44px; font-size:1.1rem;}
     .fighter .f-name{font-size:1rem;}
     .cmp-val{font-size:.92rem;}
@@ -1696,7 +1666,7 @@ VS_TEMPLATE = r"""<!DOCTYPE html>
 </style>
 </head>
 <body>
-<nav class="lang-switch" aria-label="Language">%%LANG_SWITCH%%</nav>
+%%LANG_SWITCH%%
 <div class="topbar"><a class="logo" href="%%TOP_HREF%%">WORLD CREATURE ZUKAN</a></div>
 <main>
   <h1>%%V_TITLE%%</h1>
@@ -1837,10 +1807,7 @@ def build_vs_page(episodes, lang, today):
     hreflang = "\n".join(
         f'<link rel="alternate" hreflang="{l}" href="{vs_url(l)}">' for l in LANG_ORDER)
     hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{vs_url("ja")}">'
-    switcher = "".join(
-        f'<a href="{vs_filename(l)}" hreflang="{l}"' +
-        (' class="on"' if l == lang else "") + f'>{LANG_LABEL[l]}</a>'
-        for l in LANG_ORDER)
+    switcher = lang_select_html(lang, vs_filename)
     jsonld = json.dumps({
         "@context": "https://schema.org",
         "@type": "WebPage",

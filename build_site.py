@@ -6,12 +6,13 @@
 - 公開中／公開予定の表示判定は、閲覧者のブラウザ側で「閲覧日」と各話の公開日を
   比較して行うため、予約分は公開日を過ぎると自動でリンク表示に切り替わる。
 
-ネタバレ防止（2026-12-01 追加仕様）:
-- 公開予定（eff() が soon / making）の話は、名前を「？？？」にマスクし、
-  フック文はティーザー文に差し替え、サムネイル枠も「？？？」表示にする。
-  No.・公開日・バッジ・分類はヒントとして表示する。
+ネタバレ防止（2026-12-01 追加仕様・範囲明確化済み）:
+- 原則は「公開中（eff() が live）だけ本名表示、それ以外は全てマスク」。
+  公開予定・制作中・制作予定・日付未定を含め、未公開は一律マスク側に倒す。
+- マスク中は名前を「？？？」にし、フック文はティーザー文に差し替え、
+  サムネイル枠も「？？？」表示にする。No.・公開日・バッジ・分類は表示する。
 - マスク判定は閲覧日ベース（公開日を過ぎれば自動で本名＋サムネ＋リンク表示）。
-- 検索はマスク対象の名前を対象外にする（本名で検索してもヒットしない）。
+- 検索は公開中以外の名前を対象外にする（本名で検索してもヒットしない）。
 
 デザイン（2026-12-01 リニューアル）:
   80年代アメリカ映画ポスター×アメコミ。深海の紺黒に黄・赤・シアンのポップ3色、
@@ -274,7 +275,7 @@ function render(){
     if (!(curChip === "すべて" || catKeys(e.category).includes(curChip))) return false;
     if (!curQuery) return true;
     const s = eff(e);
-    if (s === "soon" || s === "making") return false; /* 公開予定はネタバレ防止のため名前を検索対象外にする */
+    if (s !== "live") return false; /* 公開中以外はネタバレ防止のため名前を検索対象外にする */
     return e.name.includes(curQuery);
   });
   if (!list.length){
@@ -290,7 +291,7 @@ function render(){
     else if (st === "making") badge = '<span class="badge b-making">制作中' + (e.date ? "・" + fmtDate(e.date) + "公開予定" : "") + '</span>';
     else badge = '<span class="badge b-planned">制作予定</span>';
     if (e.no === 298) badge += '<span class="badge b-early">先行公開</span>';
-    const masked = (st === "soon" || st === "making"); /* 公開予定はネタバレ防止マスク */
+    const masked = (st !== "live"); /* 公開中以外は全てネタバレ防止マスク（デフォルトはマスク側） */
     const media = st === "live"
       ? '<img class="thumb" loading="lazy" src="https://i.ytimg.com/vi/' + ytId(e.youtube_url) + '/hqdefault.jpg" alt="' + esc(e.name) + '">'
       : '<div class="thumb-ph' + (masked ? ' q' : '') + '">' + (masked ? '？？？' : String(e.no).padStart(3, "0")) + '</div>';

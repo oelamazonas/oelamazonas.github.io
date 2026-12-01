@@ -1025,13 +1025,12 @@ def build_sitemap(episodes, today):
         lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ja")}"/>')
         lines.append(f"    <lastmod>{today}</lastmod>")
         lines.append("  </url>")
+    # 個別ページ分は hreflang を各ページ側の <link> で宣言しているため、
+    # sitemap 側は <loc> のみにする（ファイルサイズ抑制）。
     for e in detail_targets(episodes):
         for lang in LANG_ORDER:
             lines.append("  <url>")
             lines.append(f"    <loc>{detail_url(e['no'], lang)}</loc>")
-            for l in LANG_ORDER:
-                lines.append(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{detail_url(e["no"], l)}"/>')
-            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{detail_url(e["no"], "ja")}"/>')
             lines.append(f"    <lastmod>{today}</lastmod>")
             lines.append("  </url>")
     lines.append("  <url>")

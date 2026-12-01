@@ -130,6 +130,7 @@ LANGS = {
         "itemlist_name": "公開中のクリーチャー一覧",
         "mode_zukan": "図鑑", "mode_map": "マップ",
         "vs_btn": "⚔ VS対決", "today_title": "今日の一体", "gacha_btn": "🎲 ランダムガチャ",
+        "vs_short": "⚔ VS", "gacha_short": "🎲 ガチャ",
         "share_lbl": "シェア",
         "js": {
             "map_detail": "図鑑ページへ", "map_watch": "▶ 動画を見る",
@@ -158,6 +159,7 @@ LANGS = {
         "itemlist_name": "Published Creatures",
         "mode_zukan": "Zukan", "mode_map": "Map",
         "vs_btn": "⚔ VS Battle", "today_title": "Creature of the Day", "gacha_btn": "🎲 Random Draw",
+        "vs_short": "⚔ VS", "gacha_short": "🎲 Gacha",
         "share_lbl": "Share",
         "js": {
             "map_detail": "View entry", "map_watch": "▶ Watch video",
@@ -186,6 +188,7 @@ LANGS = {
         "itemlist_name": "공개 중인 크리처 목록",
         "mode_zukan": "도감", "mode_map": "지도",
         "vs_btn": "⚔ VS 대결", "today_title": "오늘의 크리처", "gacha_btn": "🎲 랜덤 뽑기",
+        "vs_short": "⚔ VS", "gacha_short": "🎲 뽑기",
         "share_lbl": "공유",
         "js": {
             "map_detail": "도감 페이지로", "map_watch": "▶ 영상 보기",
@@ -214,6 +217,7 @@ LANGS = {
         "itemlist_name": "已发布生物列表",
         "mode_zukan": "图鉴", "mode_map": "地图",
         "vs_btn": "⚔ VS对决", "today_title": "今日生物", "gacha_btn": "🎲 随机抽取",
+        "vs_short": "⚔ VS", "gacha_short": "🎲 抽取",
         "share_lbl": "分享",
         "js": {
             "map_detail": "查看图鉴页", "map_watch": "▶ 观看视频",
@@ -339,9 +343,16 @@ TEMPLATE = r"""<!DOCTYPE html>
   a{color:inherit;}
   ::selection{background:var(--yellow); color:#191100;}
 
-  /* ===== 左上コントロール（言語＋モード切替） ===== */
+  /* ===== 左上コントロール（言語＋モード切替＋VS＋ガチャを1行に統一） ===== */
   .top-controls{position:absolute; top:14px; left:14px; z-index:20; display:flex;
-    flex-direction:column; align-items:flex-start; gap:8px;}
+    flex-direction:row; flex-wrap:nowrap; align-items:center; gap:8px;}
+  .bar-btn{display:inline-flex; align-items:center; justify-content:center;
+    font-family:var(--pop); font-weight:800; font-size:.85rem; letter-spacing:.03em;
+    padding:8px 14px; min-height:40px; border:3px solid #000; border-radius:10px;
+    box-shadow:4px 4px 0 #000; text-decoration:none; cursor:pointer; white-space:nowrap;}
+  .bar-btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000;}
+  .bar-vs{background:var(--yellow); color:#191100;}
+  .bar-gacha{background:linear-gradient(180deg,#ff5a3c,#e8232a); color:#fff;}
   .lang-switch{display:flex; gap:6px;}
   .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
     padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
@@ -565,10 +576,12 @@ TEMPLATE = r"""<!DOCTYPE html>
 
   @media (max-width:640px){
     header{padding:108px 16px 30px;}
-    .top-controls{top:10px; left:10px; gap:6px;}
-    .lang-switch{gap:5px;}
-    .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
-    .mt-btn{font-size:.8rem; padding:6px 13px; min-height:36px;}
+    .top-controls{top:10px; left:10px; gap:5px;}
+    .lang-switch{gap:4px;}
+    .lang-switch a{font-size:.66rem; padding:3px 6px; border-width:2px; box-shadow:2px 2px 0 #000;}
+    .mt-btn{font-size:.74rem; padding:5px 8px; min-height:34px;}
+    .bar-btn{font-size:.74rem; padding:5px 8px; min-height:34px; border-width:2.5px;
+      box-shadow:2.5px 2.5px 0 #000;}
     .logo{font-size:.72rem; letter-spacing:.22em; padding:5px 12px 5px 15px;}
     h1{font-size:clamp(25px,8.4vw,72px); -webkit-text-stroke:1.5px #140a00;
       filter:drop-shadow(3px 3px 0 rgba(0,0,0,.92)) drop-shadow(7px 7px 0 rgba(255,65,54,.38));}
@@ -609,6 +622,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button type="button" class="mt-btn on" id="modeZukan">▦ %%MODE_ZUKAN%%</button>
       <button type="button" class="mt-btn" id="modeMap">📍 %%MODE_MAP%%</button>
     </div>
+    <a class="bar-btn bar-vs" href="%%VS_FILE%%">%%VS_SHORT%%</a>
+    <button type="button" class="bar-btn bar-gacha" id="gachaBtnTop">%%GACHA_SHORT%%</button>
   </div>
   <div class="logo">WORLD CREATURE ZUKAN</div>
   <h1>%%H1%%</h1>
@@ -617,7 +632,6 @@ TEMPLATE = r"""<!DOCTYPE html>
   <div class="cta">
     <a class="btn btn-sub" href="https://www.youtube.com/@world_creature_zukan?sub_confirmation=1" target="_blank" rel="noopener">%%BTN_SUB%%</a>
     <a class="btn btn-list" href="https://www.youtube.com/playlist?list=PLOZLUPs_fgis" target="_blank" rel="noopener">%%BTN_LIST%%</a>
-    <a class="btn btn-vs" href="%%VS_FILE%%">%%VS_BTN%%</a>
   </div>
   <div class="stats">
     <div class="stat live"><div class="num" id="stLive">-</div><div class="lbl">%%LBL_LIVE%%</div></div>
@@ -758,20 +772,25 @@ function todayCardHtml(e){
   h += '</div></div></div>';
   return h;
 }
+function drawGacha(){
+  const l2 = liveList();
+  if (!l2.length) return;
+  const box = document.getElementById("todayCard");
+  box.innerHTML = todayCardHtml(l2[Math.floor(Math.random() * l2.length)]);
+  box.classList.remove("gacha-pop");
+  void box.offsetWidth;
+  box.classList.add("gacha-pop");
+}
 (function initToday(){
   const live = liveList();
   const sec = document.getElementById("todaySec");
   if (!live.length){ sec.style.display = "none"; return; }
   const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
   document.getElementById("todayCard").innerHTML = todayCardHtml(live[seed % live.length]);
-  document.getElementById("gachaBtn").addEventListener("click", () => {
-    const l2 = liveList();
-    if (!l2.length) return;
-    const box = document.getElementById("todayCard");
-    box.innerHTML = todayCardHtml(l2[Math.floor(Math.random() * l2.length)]);
-    box.classList.remove("gacha-pop");
-    void box.offsetWidth;
-    box.classList.add("gacha-pop");
+  document.getElementById("gachaBtn").addEventListener("click", drawGacha);
+  document.getElementById("gachaBtnTop").addEventListener("click", () => {
+    drawGacha();
+    sec.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 })();
 
@@ -1084,6 +1103,8 @@ def build_page(episodes, lang, today):
         "%%MODE_MAP%%": L["mode_map"],
         "%%VS_FILE%%": vs_filename(lang),
         "%%VS_BTN%%": L["vs_btn"],
+        "%%VS_SHORT%%": L["vs_short"],
+        "%%GACHA_SHORT%%": L["gacha_short"],
         "%%TODAY_TITLE%%": L["today_title"],
         "%%GACHA_BTN%%": L["gacha_btn"],
         "%%SHARE_ROW%%": share_row_html(L["title"], page_url(lang), L["share_lbl"]),

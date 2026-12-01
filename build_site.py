@@ -1631,10 +1631,11 @@ VS_TEMPLATE = r"""<!DOCTYPE html>
   .cmp-val{flex:1 1 0; font-family:var(--display); font-weight:900; font-size:1.05rem; min-width:0;}
   .cmp-val.b{text-align:right;}
   .cmp-val.win{color:var(--yellow); text-shadow:2px 2px 0 #000;}
-  .win-tag{display:inline-block; font-family:var(--pop); font-size:.66rem; font-weight:800;
-    color:#191100; background:var(--yellow); border:2px solid #000; border-radius:5px;
-    box-shadow:2px 2px 0 #000; padding:1px 7px; transform:rotate(-4deg); margin:0 4px;
-    vertical-align:middle;}
+  .win-tag{display:inline-block; font-family:var(--pop); font-size:.74rem; font-weight:800;
+    letter-spacing:.08em; color:#191100; background:var(--yellow); border:2px solid #000;
+    border-radius:5px; box-shadow:2px 2px 0 #000; padding:2px 8px; transform:rotate(-4deg);
+    margin:0 4px; vertical-align:middle; text-shadow:none; -webkit-text-stroke:0;
+    -webkit-text-stroke-width:0; line-height:1.25; white-space:nowrap;}
   .cmp-lbl{flex:0 0 auto; font-family:var(--pop); font-weight:800; font-size:.85rem;
     color:var(--muted); letter-spacing:.08em;}
   .cmp-bars{display:flex; gap:8px; margin-top:6px;}

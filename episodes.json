@@ -12,7 +12,13 @@
   "hook_zh": "击沉船只的克拉肯传说，其真身竟然真实存在",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/74kCrlILI5k"
+  "youtube_url": "https://youtu.be/74kCrlILI5k",
+  "region_ja": "小笠原諸島沖",
+  "region_en": "Ogasawara Islands",
+  "region_ko": "오가사와라 제도 앞바다",
+  "region_zh": "小笠原群岛近海",
+  "lat": 27.0,
+  "lng": 142.2
  },
  {
   "no": 2,
@@ -27,7 +33,13 @@
   "hook_zh": "潜伏在北美森林中的世界最大级未确认生物",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/lJxziUR6Q5I"
+  "youtube_url": "https://youtu.be/lJxziUR6Q5I",
+  "region_ja": "北米・太平洋岸北西部",
+  "region_en": "Pacific Northwest, USA",
+  "region_ko": "북미 태평양 북서부",
+  "region_zh": "北美太平洋西北部",
+  "lat": 47.4,
+  "lng": -121.7
  },
  {
   "no": 3,
@@ -42,7 +54,13 @@
   "hook_zh": "体长超过15米，史上最大级鲨鱼",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/ry_gwYEPl74"
+  "youtube_url": "https://youtu.be/ry_gwYEPl74",
+  "region_ja": "米・フロリダ沖",
+  "region_en": "Off Florida, USA",
+  "region_ko": "미국 플로리다 앞바다",
+  "region_zh": "美国佛罗里达近海",
+  "lat": 26.5,
+  "lng": -81.7
  },
  {
   "no": 4,
@@ -57,7 +75,13 @@
   "hook_zh": "北海道「身边的危险」的代表",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/1mWR2MP0GHo"
+  "youtube_url": "https://youtu.be/1mWR2MP0GHo",
+  "region_ja": "北海道",
+  "region_en": "Hokkaido, Japan",
+  "region_ko": "홋카이도",
+  "region_zh": "北海道",
+  "lat": 43.5,
+  "lng": 142.0
  },
  {
   "no": 5,
@@ -72,7 +96,13 @@
   "hook_zh": "知名度享誉世界，目击历史悠久",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/Txp2myzR6I4"
+  "youtube_url": "https://youtu.be/Txp2myzR6I4",
+  "region_ja": "スコットランド・ネス湖",
+  "region_en": "Loch Ness, Scotland",
+  "region_ko": "스코틀랜드 네스호",
+  "region_zh": "苏格兰尼斯湖",
+  "lat": 57.3,
+  "lng": -4.45
  },
  {
   "no": 6,
@@ -87,7 +117,13 @@
   "hook_zh": "被称为「地震前兆」的深海来使",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/opNR4YbdGqE"
+  "youtube_url": "https://youtu.be/opNR4YbdGqE",
+  "region_ja": "駿河湾",
+  "region_en": "Suruga Bay, Japan",
+  "region_ko": "스루가만",
+  "region_zh": "骏河湾",
+  "lat": 34.9,
+  "lng": 138.9
  },
  {
   "no": 7,
@@ -102,7 +138,13 @@
   "hook_zh": "世界最大的胡蜂，既常见又具攻击性",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/zNZvB_8GfUc"
+  "youtube_url": "https://youtu.be/zNZvB_8GfUc",
+  "region_ja": "日本・本州",
+  "region_en": "Honshu, Japan",
+  "region_ko": "일본 혼슈",
+  "region_zh": "日本本州",
+  "lat": 36.2,
+  "lng": 138.25
  },
  {
   "no": 8,
@@ -117,7 +159,13 @@
   "hook_zh": "因电影而闻名世界的海洋之王",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/XcNJKje83DM"
+  "youtube_url": "https://youtu.be/XcNJKje83DM",
+  "region_ja": "オランダ・マーストリヒト",
+  "region_en": "Maastricht, Netherlands",
+  "region_ko": "네덜란드 마스트리히트",
+  "region_zh": "荷兰马斯特里赫特",
+  "lat": 50.85,
+  "lng": 5.7
  },
  {
   "no": 9,
@@ -132,7 +180,13 @@
   "hook_zh": "电影《大白鲨》的原型，海中顶级掠食者",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/eL30QdgvfNM"
+  "youtube_url": "https://youtu.be/eL30QdgvfNM",
+  "region_ja": "南アフリカ・フォールス湾",
+  "region_en": "False Bay, South Africa",
+  "region_ko": "남아프리카 폴스베이",
+  "region_zh": "南非福尔斯湾",
+  "lat": -34.2,
+  "lng": 18.6
  },
  {
   "no": 10,
@@ -147,7 +201,13 @@
   "hook_zh": "与恐龙化石的关联，以及真实存在的「龙」——科莫多巨蜥",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/9Paa6fNozCM"
+  "youtube_url": "https://youtu.be/9Paa6fNozCM",
+  "region_ja": "ウェールズ",
+  "region_en": "Wales, UK",
+  "region_ko": "웨일스",
+  "region_zh": "威尔士",
+  "lat": 52.4,
+  "lng": -3.7
  },
  {
   "no": 11,
@@ -162,7 +222,13 @@
   "hook_zh": "南极白色巨人的目击传闻",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/J6D-EKajCZw"
+  "youtube_url": "https://youtu.be/J6D-EKajCZw",
+  "region_ja": "南極海",
+  "region_en": "Antarctic Ocean",
+  "region_ko": "남극해",
+  "region_zh": "南极海",
+  "lat": -65.0,
+  "lng": 60.0
  },
  {
   "no": 12,
@@ -177,7 +243,13 @@
   "hook_zh": "世界最重的蛇，亚马逊水域之王",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/XKpy7J4S6_A"
+  "youtube_url": "https://youtu.be/XKpy7J4S6_A",
+  "region_ja": "アマゾン川流域",
+  "region_en": "Amazon Basin",
+  "region_ko": "아마존 분지",
+  "region_zh": "亚马逊流域",
+  "lat": -3.1,
+  "lng": -60.0
  },
  {
   "no": 13,
@@ -192,7 +264,13 @@
   "hook_zh": "喜马拉雅雪人，其真身是熊吗",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/dCeLyaSd5FE"
+  "youtube_url": "https://youtu.be/dCeLyaSd5FE",
+  "region_ja": "ヒマラヤ山脈",
+  "region_en": "Himalayas",
+  "region_ko": "히말라야산맥",
+  "region_zh": "喜马拉雅山脉",
+  "lat": 28.0,
+  "lng": 84.7
  },
  {
   "no": 14,
@@ -207,7 +285,13 @@
   "hook_zh": "南北美洲目击众多，身份验证的典型案例",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/BE5cI1MKfiM"
+  "youtube_url": "https://youtu.be/BE5cI1MKfiM",
+  "region_ja": "プエルトリコ",
+  "region_en": "Puerto Rico",
+  "region_ko": "푸에르토리코",
+  "region_zh": "波多黎各",
+  "lat": 18.2,
+  "lng": -66.45
  },
  {
   "no": 15,
@@ -222,7 +306,13 @@
   "hook_zh": "恐龙时代的幸存者，佛罗里达身边的危险",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/RzVWyfFWjCM"
+  "youtube_url": "https://youtu.be/RzVWyfFWjCM",
+  "region_ja": "米・フロリダ州エバーグレーズ",
+  "region_en": "Florida Everglades, USA",
+  "region_ko": "미국 플로리다 에버글레이즈",
+  "region_zh": "美国佛罗里达大沼泽地",
+  "lat": 25.9,
+  "lng": -80.9
  },
  {
   "no": 16,
@@ -237,7 +327,13 @@
   "hook_zh": "体长13米，史上最大级蛇类",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/ciwnMCAQUm0"
+  "youtube_url": "https://youtu.be/ciwnMCAQUm0",
+  "region_ja": "コロンビア・セレホン",
+  "region_en": "Cerrejón, Colombia",
+  "region_ko": "콜롬비아 세레혼",
+  "region_zh": "哥伦比亚塞雷洪",
+  "lat": 11.1,
+  "lng": -72.6
  },
  {
   "no": 17,
@@ -252,7 +348,13 @@
   "hook_zh": "美国著名的目击传说",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/mOuivu_-VBU"
+  "youtube_url": "https://youtu.be/mOuivu_-VBU",
+  "region_ja": "米・ウェストバージニア州ポイントプレザント",
+  "region_en": "Point Pleasant, West Virginia, USA",
+  "region_ko": "미국 웨스트버지니아 포인트플레전트",
+  "region_zh": "美国西弗吉尼亚州波因特普莱森特",
+  "lat": 38.85,
+  "lng": -82.14
  },
  {
   "no": 18,
@@ -267,7 +369,13 @@
   "hook_zh": "日本渔船打捞上来的神秘尸体真相",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/8pEqZR331T8"
+  "youtube_url": "https://youtu.be/8pEqZR331T8",
+  "region_ja": "北海道・屈斜路湖",
+  "region_en": "Lake Kussharo, Hokkaido",
+  "region_ko": "홋카이도 굿샤로호",
+  "region_zh": "北海道屈斜路湖",
+  "lat": 43.6,
+  "lng": 144.35
  },
  {
   "no": 19,
@@ -282,7 +390,13 @@
   "hook_zh": "曾经只存在于化石中的「活化石」",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/HQnWMSzvoOY"
+  "youtube_url": "https://youtu.be/HQnWMSzvoOY",
+  "region_ja": "コモロ諸島沖",
+  "region_en": "Comoros Islands",
+  "region_ko": "코모로 제도 앞바다",
+  "region_zh": "科摩罗群岛近海",
+  "lat": -11.9,
+  "lng": 43.7
  },
  {
   "no": 20,
@@ -297,7 +411,13 @@
   "hook_zh": "与儒艮和海牛的目击记录有关",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/pCgbcrxdB5A"
+  "youtube_url": "https://youtu.be/pCgbcrxdB5A",
+  "region_ja": "デンマーク・コペンハーゲン",
+  "region_en": "Copenhagen, Denmark",
+  "region_ko": "덴마크 코펜하겐",
+  "region_zh": "丹麦哥本哈根",
+  "lat": 55.7,
+  "lng": 12.6
  },
  {
   "no": 21,
@@ -312,7 +432,13 @@
   "hook_zh": "杀死人类最多的生物，常见程度与致死人数反差最大",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/Mjg68QX0740"
+  "youtube_url": "https://youtu.be/Mjg68QX0740",
+  "region_ja": "アフリカ熱帯域",
+  "region_en": "Tropical Africa",
+  "region_ko": "아프리카 열대 지역",
+  "region_zh": "非洲热带地区",
+  "lat": 0.5,
+  "lng": 22.0
  },
  {
   "no": 22,
@@ -327,7 +453,13 @@
   "hook_zh": "快到肉眼看不见的空中未确认生物",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/4pF8ifJUB0k"
+  "youtube_url": "https://youtu.be/4pF8ifJUB0k",
+  "region_ja": "米・ニューメキシコ州",
+  "region_en": "New Mexico, USA",
+  "region_ko": "미국 뉴멕시코주",
+  "region_zh": "美国新墨西哥州",
+  "lat": 33.0,
+  "lng": -106.3
  },
  {
   "no": 23,
@@ -342,7 +474,13 @@
   "hook_zh": "传说戈壁沙漠中潜伏着会喷毒的红色巨型蠕虫",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/mTR1VGbL-48"
+  "youtube_url": "https://youtu.be/mTR1VGbL-48",
+  "region_ja": "ゴビ砂漠",
+  "region_en": "Gobi Desert",
+  "region_ko": "고비 사막",
+  "region_zh": "戈壁沙漠",
+  "lat": 42.6,
+  "lng": 103.4
  },
  {
   "no": 24,
@@ -357,7 +495,13 @@
   "hook_zh": "史上最大级飞行动物，以长颈鹿般的身高飞翔",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/FHAsuNrcK0Q"
+  "youtube_url": "https://youtu.be/FHAsuNrcK0Q",
+  "region_ja": "米・テキサス州ビッグベンド",
+  "region_en": "Big Bend, Texas, USA",
+  "region_ko": "미국 텍사스 빅벤드",
+  "region_zh": "美国得克萨斯州大弯曲",
+  "lat": 29.25,
+  "lng": -103.25
  },
  {
   "no": 25,
@@ -372,7 +516,13 @@
   "hook_zh": "没有大脑却有24只眼睛，拥有世界顶级毒性的水母",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/rLUCRTXGvyI"
+  "youtube_url": "https://youtu.be/rLUCRTXGvyI",
+  "region_ja": "オーストラリア・クイーンズランド沿岸",
+  "region_en": "Queensland Coast, Australia",
+  "region_ko": "호주 퀸즐랜드 연안",
+  "region_zh": "澳大利亚昆士兰沿岸",
+  "lat": -19.25,
+  "lng": 146.8
  },
  {
   "no": 26,
@@ -387,7 +537,13 @@
   "hook_zh": "明明是鱼，不到水面呼吸却会溺死的大型鱼",
   "status": "published",
   "date": null,
-  "youtube_url": "https://youtu.be/GgOdHUTH0Ig"
+  "youtube_url": "https://youtu.be/GgOdHUTH0Ig",
+  "region_ja": "アマゾン川",
+  "region_en": "Amazon River",
+  "region_ko": "아마존강",
+  "region_zh": "亚马逊河",
+  "lat": -3.5,
+  "lng": -62.2
  },
  {
   "no": 27,
@@ -402,7 +558,13 @@
   "hook_zh": "最高时速19公里，一跑腿骨就会断的王者",
   "status": "published",
   "date": "2026-12-01",
-  "youtube_url": "https://youtu.be/Yv0SvVW8lRo"
+  "youtube_url": "https://youtu.be/Yv0SvVW8lRo",
+  "region_ja": "米・モンタナ州ヘルクリーク",
+  "region_en": "Hell Creek, Montana, USA",
+  "region_ko": "미국 몬태나 헬크릭",
+  "region_zh": "美国蒙大拿州地狱溪",
+  "lat": 47.5,
+  "lng": -106.9
  },
  {
   "no": 28,
@@ -417,7 +579,13 @@
   "hook_zh": "从不袭击人类却被视为最可怕，只吃大白鲨的肝脏",
   "status": "scheduled",
   "date": "2026-12-02",
-  "youtube_url": "https://youtu.be/I-d7EFYl5jM"
+  "youtube_url": "https://youtu.be/I-d7EFYl5jM",
+  "region_ja": "北米・サンフアン諸島沖",
+  "region_en": "San Juan Islands, USA",
+  "region_ko": "산후안 제도 앞바다",
+  "region_zh": "圣胡安群岛近海",
+  "lat": 48.5,
+  "lng": -123.0
  },
  {
   "no": 29,
@@ -432,7 +600,13 @@
   "hook_zh": "一直存活到金字塔建造的时代",
   "status": "scheduled",
   "date": "2026-12-03",
-  "youtube_url": "https://youtu.be/rkQMBymZn8o"
+  "youtube_url": "https://youtu.be/rkQMBymZn8o",
+  "region_ja": "シベリア・ウランゲリ島",
+  "region_en": "Wrangel Island, Siberia",
+  "region_ko": "시베리아 브란겔섬",
+  "region_zh": "西伯利亚弗兰格尔岛",
+  "lat": 71.2,
+  "lng": -179.4
  },
  {
   "no": 30,
@@ -447,7 +621,13 @@
   "hook_zh": "曾标价黄金10倍的3米长角，竟然是真的",
   "status": "scheduled",
   "date": "2026-12-05",
-  "youtube_url": "https://youtu.be/P2GiOp6kxVs"
+  "youtube_url": "https://youtu.be/P2GiOp6kxVs",
+  "region_ja": "スコットランド",
+  "region_en": "Scotland, UK",
+  "region_ko": "스코틀랜드",
+  "region_zh": "苏格兰",
+  "lat": 57.1,
+  "lng": -4.7
  },
  {
   "no": 31,
@@ -462,7 +642,13 @@
   "hook_zh": "血压是人类的2倍，心脏重11公斤",
   "status": "scheduled",
   "date": "2026-12-06",
-  "youtube_url": "https://youtu.be/yrGGozVsRv0"
+  "youtube_url": "https://youtu.be/yrGGozVsRv0",
+  "region_ja": "ケニア・マサイマラ",
+  "region_en": "Masai Mara, Kenya",
+  "region_ko": "케냐 마사이마라",
+  "region_zh": "肯尼亚马赛马拉",
+  "lat": -1.5,
+  "lng": 35.1
  },
  {
   "no": 32,
@@ -477,7 +663,13 @@
   "hook_zh": "真身只有火鸡大小，还长着羽毛",
   "status": "scheduled",
   "date": "2026-12-07",
-  "youtube_url": "https://youtu.be/RE4MxxXsa_4"
+  "youtube_url": "https://youtu.be/RE4MxxXsa_4",
+  "region_ja": "モンゴル・ゴビ砂漠",
+  "region_en": "Gobi Desert, Mongolia",
+  "region_ko": "몽골 고비 사막",
+  "region_zh": "蒙古戈壁沙漠",
+  "lat": 44.14,
+  "lng": 103.73
  },
  {
   "no": 33,
@@ -492,7 +684,13 @@
   "hook_zh": "其实不会游泳，是在河底行走",
   "status": "scheduled",
   "date": "2026-12-08",
-  "youtube_url": "https://youtu.be/3puSVpwXrf0"
+  "youtube_url": "https://youtu.be/3puSVpwXrf0",
+  "region_ja": "ボツワナ・オカバンゴデルタ",
+  "region_en": "Okavango Delta, Botswana",
+  "region_ko": "보츠와나 오카방고 델타",
+  "region_zh": "博茨瓦纳奥卡万戈三角洲",
+  "lat": -19.3,
+  "lng": 23.1
  },
  {
   "no": 34,
@@ -507,7 +705,13 @@
   "hook_zh": "寒武纪最强掠食者的真面目",
   "status": "scheduled",
   "date": "2026-12-09",
-  "youtube_url": "https://youtu.be/Fa0s6Mx11rk"
+  "youtube_url": "https://youtu.be/Fa0s6Mx11rk",
+  "region_ja": "カナダ・バージェス頁岩",
+  "region_en": "Burgess Shale, Canada",
+  "region_ko": "캐나다 버지스 셰일",
+  "region_zh": "加拿大伯吉斯页岩",
+  "lat": 51.43,
+  "lng": -116.48
  },
  {
   "no": 35,
@@ -522,7 +726,13 @@
   "hook_zh": "眼睛表面覆盖着牙齿（2020年发现）",
   "status": "scheduled",
   "date": "2026-12-10",
-  "youtube_url": "https://youtu.be/Tvi4Q4JvlOs"
+  "youtube_url": "https://youtu.be/Tvi4Q4JvlOs",
+  "region_ja": "オーストラリア・ニンガルー海岸",
+  "region_en": "Ningaloo Coast, Australia",
+  "region_ko": "호주 닝갈루 해안",
+  "region_zh": "澳大利亚宁加洛海岸",
+  "lat": -21.9,
+  "lng": 113.95
  },
  {
   "no": 36,
@@ -537,7 +747,13 @@
   "hook_zh": "那对著名的獠牙其实很脆弱",
   "status": "scheduled",
   "date": "2026-12-11",
-  "youtube_url": "https://youtu.be/W8w1QrHm_nA"
+  "youtube_url": "https://youtu.be/W8w1QrHm_nA",
+  "region_ja": "米・ロサンゼルス ラ・ブレア",
+  "region_en": "La Brea, Los Angeles, USA",
+  "region_ko": "미국 로스앤젤레스 라브레아",
+  "region_zh": "美国洛杉矶拉布雷亚",
+  "lat": 34.06,
+  "lng": -118.36
  },
  {
   "no": 37,
@@ -552,7 +768,13 @@
   "hook_zh": "食人的名声是为总统表演而制造出来的",
   "status": "scheduled",
   "date": "2026-12-12",
-  "youtube_url": "https://youtu.be/bL-9ML8jAgE"
+  "youtube_url": "https://youtu.be/bL-9ML8jAgE",
+  "region_ja": "アマゾン川下流",
+  "region_en": "Lower Amazon River",
+  "region_ko": "아마존강 하류",
+  "region_zh": "亚马逊河下游",
+  "lat": -1.7,
+  "lng": -52.5
  },
  {
   "no": 38,
@@ -567,7 +789,13 @@
   "hook_zh": "名字的意思是「没有牙齿的翅膀」",
   "status": "scheduled",
   "date": "2026-12-13",
-  "youtube_url": "https://youtu.be/LooJd1DYppk"
+  "youtube_url": "https://youtu.be/LooJd1DYppk",
+  "region_ja": "米・カンザス州",
+  "region_en": "Kansas, USA",
+  "region_ko": "미국 캔자스주",
+  "region_zh": "美国堪萨斯州",
+  "lat": 38.9,
+  "lng": -99.3
  },
  {
   "no": 39,
@@ -582,7 +810,13 @@
   "hook_zh": "竖着站立睡觉，声音是地球最强级别",
   "status": "scheduled",
   "date": "2026-12-14",
-  "youtube_url": "https://youtu.be/_nLpRNDWWM8"
+  "youtube_url": "https://youtu.be/_nLpRNDWWM8",
+  "region_ja": "アソーレス諸島沖",
+  "region_en": "Azores, Atlantic Ocean",
+  "region_ko": "아조레스 제도 앞바다",
+  "region_zh": "亚速尔群岛近海",
+  "lat": 38.6,
+  "lng": -28.0
  },
  {
   "no": 40,
@@ -597,7 +831,13 @@
   "hook_zh": "黄金守护者的真身是恐龙化石吗？",
   "status": "scheduled",
   "date": "2026-12-15",
-  "youtube_url": "https://youtu.be/EvTBZneAtUM"
+  "youtube_url": "https://youtu.be/EvTBZneAtUM",
+  "region_ja": "中央アジアの草原",
+  "region_en": "Central Asian Steppe",
+  "region_ko": "중앙아시아 초원",
+  "region_zh": "中亚草原",
+  "lat": 47.0,
+  "lng": 67.0
  },
  {
   "no": 41,
@@ -612,7 +852,13 @@
   "hook_zh": "餐桌上的主角，产卵地却长期成谜",
   "status": "scheduled",
   "date": "2026-12-16",
-  "youtube_url": "https://youtu.be/QzXcdOR70Qs"
+  "youtube_url": "https://youtu.be/QzXcdOR70Qs",
+  "region_ja": "サルガッソ海",
+  "region_en": "Sargasso Sea",
+  "region_ko": "사르가소해",
+  "region_zh": "马尾藻海",
+  "lat": 28.0,
+  "lng": -66.0
  },
  {
   "no": 42,
@@ -624,7 +870,13 @@
   "hook": "",
   "status": "scheduled",
   "date": "2026-12-17",
-  "youtube_url": "https://youtu.be/J5MGTbhqEaM"
+  "youtube_url": "https://youtu.be/J5MGTbhqEaM",
+  "region_ja": "米・サウスダコタ州",
+  "region_en": "South Dakota, USA",
+  "region_ko": "미국 사우스다코타주",
+  "region_zh": "美国南达科他州",
+  "lat": 44.4,
+  "lng": -100.3
  },
  {
   "no": 43,
@@ -639,7 +891,13 @@
   "hook_zh": "只在夜晚发光浮现的巨型鲸，白天的海里不存在（原创第1号·招牌）",
   "status": "scheduled",
   "date": "2026-12-18",
-  "youtube_url": "https://youtu.be/BKe9_zW31sQ"
+  "youtube_url": "https://youtu.be/BKe9_zW31sQ",
+  "region_ja": "日本近海の深海",
+  "region_en": "Deep Sea off Japan",
+  "region_ko": "일본 근해 심해",
+  "region_zh": "日本近海深海",
+  "lat": 33.0,
+  "lng": 140.0
  },
  {
   "no": 44,
@@ -651,7 +909,13 @@
   "hook": "",
   "status": "scheduled",
   "date": "2026-12-19",
-  "youtube_url": "https://youtu.be/o7UFkqIbhMU"
+  "youtube_url": "https://youtu.be/o7UFkqIbhMU",
+  "region_ja": "米・コロラド州",
+  "region_en": "Colorado, USA",
+  "region_ko": "미국 콜로라도주",
+  "region_zh": "美国科罗拉多州",
+  "lat": 39.7,
+  "lng": -105.2
  },
  {
   "no": 45,
@@ -666,7 +930,13 @@
   "hook_zh": "大脑轮流半侧睡眠，每只个体都有自己的「名字」口哨",
   "status": "scheduled",
   "date": "2026-12-20",
-  "youtube_url": "https://youtu.be/cGoiCmkGXmA"
+  "youtube_url": "https://youtu.be/cGoiCmkGXmA",
+  "region_ja": "ハワイ沖",
+  "region_en": "Off Hawaii, USA",
+  "region_ko": "하와이 앞바다",
+  "region_zh": "夏威夷近海",
+  "lat": 20.9,
+  "lng": -156.4
  },
  {
   "no": 46,
@@ -681,7 +951,13 @@
   "hook_zh": "肥胖的形象其实来自圈养个体",
   "status": "scheduled",
   "date": "2026-12-21",
-  "youtube_url": "https://youtu.be/1Q9VLymL2qM"
+  "youtube_url": "https://youtu.be/1Q9VLymL2qM",
+  "region_ja": "モーリシャス島",
+  "region_en": "Mauritius",
+  "region_ko": "모리셔스",
+  "region_zh": "毛里求斯",
+  "lat": -20.16,
+  "lng": 57.49
  },
  {
   "no": 47,
@@ -693,7 +969,13 @@
   "hook": "",
   "status": "scheduled",
   "date": "2026-12-22",
-  "youtube_url": "https://youtu.be/TYlimlaG_oE"
+  "youtube_url": "https://youtu.be/TYlimlaG_oE",
+  "region_ja": "タンザニア・セレンゲティ",
+  "region_en": "Serengeti, Tanzania",
+  "region_ko": "탄자니아 세렝게티",
+  "region_zh": "坦桑尼亚塞伦盖蒂",
+  "lat": -2.33,
+  "lng": 34.83
  },
  {
   "no": 48,
@@ -705,7 +987,13 @@
   "hook": "",
   "status": "scheduled",
   "date": "2026-12-23",
-  "youtube_url": "https://youtu.be/xTqC7fx_u1s"
+  "youtube_url": "https://youtu.be/xTqC7fx_u1s",
+  "region_ja": "タンザニア・テンダグル",
+  "region_en": "Tendaguru, Tanzania",
+  "region_ko": "탄자니아 텐다구루",
+  "region_zh": "坦桑尼亚滕达古鲁",
+  "lat": -10.05,
+  "lng": 39.12
  },
  {
   "no": 49,
@@ -720,7 +1008,13 @@
   "hook_zh": "身上养着藻类和蛾类构成的生态系统",
   "status": "scheduled",
   "date": "2026-12-24",
-  "youtube_url": "https://youtu.be/4xVOIrr9iv8"
+  "youtube_url": "https://youtu.be/4xVOIrr9iv8",
+  "region_ja": "コスタリカ",
+  "region_en": "Costa Rica",
+  "region_ko": "코스타리카",
+  "region_zh": "哥斯达黎加",
+  "lat": 9.7,
+  "lng": -84.0
  },
  {
   "no": 50,
@@ -735,7 +1029,13 @@
   "hook_zh": "起源是埃及的贝努鸟",
   "status": "scheduled",
   "date": "2026-12-25",
-  "youtube_url": "https://youtu.be/Twnp-wDQYWk"
+  "youtube_url": "https://youtu.be/Twnp-wDQYWk",
+  "region_ja": "エジプト・ヘリオポリス",
+  "region_en": "Heliopolis, Egypt",
+  "region_ko": "이집트 헬리오폴리스",
+  "region_zh": "埃及赫利奥波利斯",
+  "lat": 30.13,
+  "lng": 31.3
  },
  {
   "no": 51,
@@ -750,7 +1050,13 @@
   "hook_zh": "「力气是人类10倍」的说法，其实从未有人真正测量过",
   "status": "scheduled",
   "date": "2026-12-26",
-  "youtube_url": "https://youtu.be/1yqTC6JDBn0"
+  "youtube_url": "https://youtu.be/1yqTC6JDBn0",
+  "region_ja": "ルワンダ・ビルンガ山地",
+  "region_en": "Virunga Mountains, Rwanda",
+  "region_ko": "르완다 비룽가 산지",
+  "region_zh": "卢旺达维龙加山脉",
+  "lat": -1.43,
+  "lng": 29.6
  },
  {
   "no": 52,
@@ -765,7 +1071,13 @@
   "hook_zh": "发现150年后，这块化石失去了「第一只鸟」的王座",
   "status": "scheduled",
   "date": "2026-12-27",
-  "youtube_url": "https://youtu.be/OZY6Czn3Jbk"
+  "youtube_url": "https://youtu.be/OZY6Czn3Jbk",
+  "region_ja": "ドイツ・ゾルンホーフェン",
+  "region_en": "Solnhofen, Germany",
+  "region_ko": "독일 졸른호펜",
+  "region_zh": "德国索伦霍芬",
+  "lat": 48.9,
+  "lng": 11.0
  },
  {
   "no": 53,
@@ -780,7 +1092,13 @@
   "hook_zh": "三分之二的神经细胞不在头部，而在腕足里",
   "status": "scheduled",
   "date": "2026-12-28",
-  "youtube_url": "https://youtu.be/Ykdk2QSnSqU"
+  "youtube_url": "https://youtu.be/Ykdk2QSnSqU",
+  "region_ja": "相模湾",
+  "region_en": "Sagami Bay, Japan",
+  "region_ko": "사가미만",
+  "region_zh": "相模湾",
+  "lat": 35.1,
+  "lng": 139.35
  },
  {
   "no": 54,
@@ -795,7 +1113,13 @@
   "hook_zh": "最大纪录389公斤，是在吃饱的状态下称出来的",
   "status": "scheduled",
   "date": "2026-12-29",
-  "youtube_url": "https://youtu.be/NNl5WeROh3E"
+  "youtube_url": "https://youtu.be/NNl5WeROh3E",
+  "region_ja": "インド・ランタンボール",
+  "region_en": "Ranthambore, India",
+  "region_ko": "인도 란탐보르",
+  "region_zh": "印度伦滕波尔",
+  "lat": 26.0,
+  "lng": 76.5
  },
  {
   "no": 55,
@@ -810,7 +1134,13 @@
   "hook_zh": "身高106厘米，大脑只有三分之一，曾被称为「生病的现代人」的小型人类",
   "status": "scheduled",
   "date": "2026-12-30",
-  "youtube_url": "https://youtu.be/4dPAxZU_vq8"
+  "youtube_url": "https://youtu.be/4dPAxZU_vq8",
+  "region_ja": "インドネシア・フローレス島",
+  "region_en": "Flores Island, Indonesia",
+  "region_ko": "인도네시아 플로레스섬",
+  "region_zh": "印度尼西亚弗洛勒斯岛",
+  "lat": -8.65,
+  "lng": 121.0
  },
  {
   "no": 56,
@@ -822,7 +1152,13 @@
   "hook": "",
   "status": "in_production",
   "date": "2026-12-31",
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "オーストラリア東海岸",
+  "region_en": "East Coast, Australia",
+  "region_ko": "호주 동해안",
+  "region_zh": "澳大利亚东海岸",
+  "lat": -27.5,
+  "lng": 153.0
  },
  {
   "no": 57,
@@ -834,7 +1170,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ザンビア・バングウェウル湿地",
+  "region_en": "Bangweulu Wetlands, Zambia",
+  "region_ko": "잠비아 방웨울루 습지",
+  "region_zh": "赞比亚班韦乌卢湿地",
+  "lat": -11.3,
+  "lng": 30.2
  },
  {
   "no": 58,
@@ -846,7 +1188,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "コンゴ・テレ湖",
+  "region_en": "Lake Télé, Congo",
+  "region_ko": "콩고 텔레호",
+  "region_zh": "刚果泰莱湖",
+  "lat": 1.2,
+  "lng": 17.15
  },
  {
   "no": 59,
@@ -858,7 +1206,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "タスマニア島",
+  "region_en": "Tasmania, Australia",
+  "region_ko": "태즈메이니아",
+  "region_zh": "塔斯马尼亚",
+  "lat": -41.0,
+  "lng": 145.5
  },
  {
   "no": 60,
@@ -870,7 +1224,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ルーマニア・トランシルヴァニア",
+  "region_en": "Transylvania, Romania",
+  "region_ko": "루마니아 트란실바니아",
+  "region_zh": "罗马尼亚特兰西瓦尼亚",
+  "lat": 46.0,
+  "lng": 25.0
  },
  {
   "no": 61,
@@ -882,7 +1242,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カナダ・チャーチル",
+  "region_en": "Churchill, Canada",
+  "region_ko": "캐나다 처칠",
+  "region_zh": "加拿大丘吉尔",
+  "lat": 58.77,
+  "lng": -94.17
  },
  {
   "no": 62,
@@ -894,7 +1260,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "広島県・比婆山",
+  "region_en": "Mt. Hiba, Hiroshima, Japan",
+  "region_ko": "히로시마현 히바산",
+  "region_zh": "广岛县比婆山",
+  "lat": 34.85,
+  "lng": 133.05
  },
  {
   "no": 63,
@@ -906,7 +1278,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ボツワナ・チョベ",
+  "region_en": "Chobe, Botswana",
+  "region_ko": "보츠와나 초베",
+  "region_zh": "博茨瓦纳乔贝",
+  "lat": -18.0,
+  "lng": 24.8
  },
  {
   "no": 64,
@@ -918,7 +1296,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "相模湾",
+  "region_en": "Sagami Bay, Japan",
+  "region_ko": "사가미만",
+  "region_zh": "相模湾",
+  "lat": 34.6,
+  "lng": 139.6
  },
  {
   "no": 65,
@@ -930,7 +1314,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "インド中部",
+  "region_en": "Central India",
+  "region_ko": "인도 중부",
+  "region_zh": "印度中部",
+  "lat": 21.5,
+  "lng": 78.9
  },
  {
   "no": 66,
@@ -942,7 +1332,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カナダ・オカナガン湖",
+  "region_en": "Okanagan Lake, Canada",
+  "region_ko": "캐나다 오카나간호",
+  "region_zh": "加拿大奥卡纳根湖",
+  "lat": 49.9,
+  "lng": -119.5
  },
  {
   "no": 67,
@@ -954,7 +1350,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "沖縄県",
+  "region_en": "Okinawa, Japan",
+  "region_ko": "오키나와현",
+  "region_zh": "冲绳县",
+  "lat": 26.3,
+  "lng": 127.8
  },
  {
   "no": 68,
@@ -966,7 +1368,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・マサチューセッツ州ドーバー",
+  "region_en": "Dover, Massachusetts, USA",
+  "region_ko": "미국 매사추세츠 도버",
+  "region_zh": "美国马萨诸塞州多佛",
+  "lat": 42.25,
+  "lng": -71.28
  },
  {
   "no": 69,
@@ -978,7 +1386,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ボルネオ島の熱帯雨林",
+  "region_en": "Borneo Rainforest",
+  "region_ko": "보르네오 열대우림",
+  "region_zh": "婆罗洲热带雨林",
+  "lat": 0.9,
+  "lng": 113.9
  },
  {
   "no": 70,
@@ -990,7 +1404,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "島根県・出雲",
+  "region_en": "Izumo, Shimane, Japan",
+  "region_ko": "시마네현 이즈모",
+  "region_zh": "岛根县出云",
+  "lat": 35.35,
+  "lng": 132.9
  },
  {
   "no": 71,
@@ -1002,7 +1422,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ニカラグア湖",
+  "region_en": "Lake Nicaragua",
+  "region_ko": "니카라과호",
+  "region_zh": "尼加拉瓜湖",
+  "lat": 11.6,
+  "lng": -85.35
  },
  {
   "no": 72,
@@ -1014,7 +1440,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "伊豆・小笠原海溝",
+  "region_en": "Izu-Ogasawara Trench",
+  "region_ko": "이즈·오가사와라 해구",
+  "region_zh": "伊豆·小笠原海沟",
+  "lat": 30.5,
+  "lng": 142.5
  },
  {
   "no": 73,
@@ -1026,7 +1458,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ニュージーランド沖",
+  "region_en": "Off New Zealand",
+  "region_ko": "뉴질랜드 앞바다",
+  "region_zh": "新西兰近海",
+  "lat": -43.6,
+  "lng": 172.7
  },
  {
   "no": 74,
@@ -1038,7 +1476,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "北太平洋",
+  "region_en": "North Pacific Ocean",
+  "region_ko": "북태평양",
+  "region_zh": "北太平洋",
+  "lat": 45.0,
+  "lng": 165.0
  },
  {
   "no": 75,
@@ -1050,7 +1494,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ジンバブエ・フワンゲ",
+  "region_en": "Hwange, Zimbabwe",
+  "region_ko": "짐바브웨 황게",
+  "region_zh": "津巴布韦万盖",
+  "lat": -18.6,
+  "lng": 26.5
  },
  {
   "no": 76,
@@ -1062,7 +1512,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本海",
+  "region_en": "Sea of Japan",
+  "region_ko": "동해",
+  "region_zh": "日本海",
+  "lat": 38.0,
+  "lng": 135.0
  },
  {
   "no": 77,
@@ -1074,7 +1530,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "佐賀県・有明海",
+  "region_en": "Ariake Sea, Japan",
+  "region_ko": "아리아케해",
+  "region_zh": "有明海",
+  "lat": 33.0,
+  "lng": 130.4
  },
  {
   "no": 78,
@@ -1086,7 +1548,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "南極半島",
+  "region_en": "Antarctic Peninsula",
+  "region_ko": "남극 반도",
+  "region_zh": "南极半岛",
+  "lat": -64.0,
+  "lng": -62.0
  },
  {
   "no": 79,
@@ -1098,7 +1566,13 @@
   "hook": "",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "エクアドル・雲霧林",
+  "region_en": "Ecuador Cloud Forest",
+  "region_ko": "에콰도르 운무림",
+  "region_zh": "厄瓜多尔云雾林",
+  "lat": -0.7,
+  "lng": -77.8
  },
  {
   "no": 80,
@@ -1110,7 +1584,13 @@
   "hook": "接点：実在の飛翔生物（コウモリ・翼竜）と翼の面積を比べ「翼馬は飛べるか」を検証する",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ギリシャ・ヘリコン山",
+  "region_en": "Mt. Helicon, Greece",
+  "region_ko": "그리스 헬리콘산",
+  "region_zh": "希腊赫利孔山",
+  "lat": 38.35,
+  "lng": 22.83
  },
  {
   "no": 81,
@@ -1122,7 +1602,13 @@
   "hook": "最大の肉食恐竜は、実は川で泳ぐ半水棲ハンターだった",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "モロッコ・ケムケム",
+  "region_en": "Kem Kem, Morocco",
+  "region_ko": "모로코 켐켐",
+  "region_zh": "摩洛哥凯姆凯姆",
+  "lat": 31.1,
+  "lng": -5.0
  },
  {
   "no": 82,
@@ -1134,7 +1620,13 @@
   "hook": "毒と鋭い歯の二段攻撃。血の匂いを数km先から追い続ける",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "インドネシア・コモド島",
+  "region_en": "Komodo Island, Indonesia",
+  "region_ko": "인도네시아 코모도섬",
+  "region_zh": "印度尼西亚科莫多岛",
+  "lat": -8.55,
+  "lng": 119.45
  },
  {
   "no": 83,
@@ -1146,7 +1638,13 @@
   "hook": "歌うクジラ。その歌は毎年アレンジされる「流行歌」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "トンガ沖",
+  "region_en": "Off Tonga",
+  "region_ko": "통가 앞바다",
+  "region_zh": "汤加近海",
+  "lat": -21.1,
+  "lng": -175.2
  },
  {
   "no": 84,
@@ -1158,7 +1656,13 @@
   "hook": "歯の代わりに骨の刃。顎の開閉は0.02秒",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・オハイオ州クリーブランド",
+  "region_en": "Cleveland, Ohio, USA",
+  "region_ko": "미국 오하이오 클리블랜드",
+  "region_zh": "美国俄亥俄州克利夫兰",
+  "lat": 41.5,
+  "lng": -81.7
  },
  {
   "no": 85,
@@ -1170,7 +1674,13 @@
   "hook": "最速の陸上動物なのに狩りの成功率は約半分。しかもほとんど鳴けない",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ナミビア",
+  "region_en": "Namibia",
+  "region_ko": "나미비아",
+  "region_zh": "纳米比亚",
+  "lat": -22.6,
+  "lng": 17.1
  },
  {
   "no": 86,
@@ -1182,7 +1692,13 @@
   "hook": "ダイオウイカより重い。眼球は生物最大級",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ロス海",
+  "region_en": "Ross Sea, Antarctica",
+  "region_ko": "로스해",
+  "region_zh": "罗斯海",
+  "lat": -73.0,
+  "lng": 175.0
  },
  {
   "no": 87,
@@ -1194,7 +1710,13 @@
   "hook": "発見からわずか27年で絶滅した「海の牛」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ベーリング島",
+  "region_en": "Bering Island, Russia",
+  "region_ko": "베링섬",
+  "region_zh": "白令岛",
+  "lat": 55.2,
+  "lng": 166.25
  },
  {
   "no": 88,
@@ -1206,7 +1728,13 @@
   "hook": "目玉は脳より大きい。キック一発でライオンも倒す",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "南アフリカ・オウツフルン",
+  "region_en": "Oudtshoorn, South Africa",
+  "region_ko": "남아프리카 오우츠호른",
+  "region_zh": "南非奥茨胡恩",
+  "lat": -33.6,
+  "lng": 22.2
  },
  {
   "no": 89,
@@ -1218,7 +1746,13 @@
   "hook": "名前の由来は「口の中が真っ黒」。アフリカ最恐の毒ヘビ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "東アフリカ",
+  "region_en": "East Africa",
+  "region_ko": "동아프리카",
+  "region_zh": "东非",
+  "lat": -3.0,
+  "lng": 37.0
  },
  {
   "no": 90,
@@ -1230,7 +1764,13 @@
   "hook": "接点：ライオンの体を持つ実在の巨像。ギリシャ版は翼と女性の姿で「謎かけ」をする怪物",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "エジプト・ギザ",
+  "region_en": "Giza, Egypt",
+  "region_ko": "이집트 기자",
+  "region_zh": "埃及吉萨",
+  "lat": 29.98,
+  "lng": 31.13
  },
  {
   "no": 91,
@@ -1242,7 +1782,13 @@
   "hook": "ティラノサウルスの前にいた頂点捕食者。巨大竜脚類に群れで挑んだ？",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・ユタ州",
+  "region_en": "Utah, USA",
+  "region_ko": "미국 유타주",
+  "region_zh": "美国犹他州",
+  "lat": 39.32,
+  "lng": -110.68
  },
  {
   "no": 92,
@@ -1254,7 +1800,13 @@
   "hook": "「角」は実は左の犬歯。神経が通う感覚器官でもある",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "グリーンランド近海",
+  "region_en": "Off Greenland",
+  "region_ko": "그린란드 근해",
+  "region_zh": "格陵兰近海",
+  "lat": 72.0,
+  "lng": -40.0
  },
  {
   "no": 93,
@@ -1266,7 +1818,13 @@
   "hook": "世界最長の毒ヘビ。ヘビで唯一、巣を作って卵を守る",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "タイ",
+  "region_en": "Thailand",
+  "region_ko": "태국",
+  "region_zh": "泰国",
+  "lat": 15.87,
+  "lng": 100.99
  },
  {
   "no": 94,
@@ -1278,7 +1836,13 @@
   "hook": "消化器官は肉食仕様のまま。1日の大半を食べ続ける",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "中国・四川省臥龍",
+  "region_en": "Wolong, Sichuan, China",
+  "region_ko": "중국 쓰촨 워룽",
+  "region_zh": "中国四川卧龙",
+  "lat": 31.05,
+  "lng": 103.17
  },
  {
   "no": 95,
@@ -1290,7 +1854,13 @@
   "hook": "首が全長の半分。あの長い首は水中でどう使った？",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・カンザス州",
+  "region_en": "Kansas, USA",
+  "region_ko": "미국 캔자스주",
+  "region_zh": "美国堪萨斯州",
+  "lat": 39.3,
+  "lng": -97.5
  },
  {
   "no": 96,
@@ -1302,7 +1872,13 @@
   "hook": "オスはメスに融合して消える。暗闇の究極の繁殖戦略",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "大西洋の深海",
+  "region_en": "Deep Atlantic Ocean",
+  "region_ko": "대서양 심해",
+  "region_zh": "大西洋深海",
+  "lat": 30.0,
+  "lng": -40.0
  },
  {
   "no": 97,
@@ -1314,7 +1890,13 @@
   "hook": "急降下は時速390km超。目は人間よりはるかに高性能",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "北海道・知床",
+  "region_en": "Shiretoko, Hokkaido",
+  "region_ko": "홋카이도 시레토코",
+  "region_zh": "北海道知床",
+  "lat": 44.1,
+  "lng": 145.2
  },
  {
   "no": 98,
@@ -1326,7 +1908,13 @@
   "hook": "イヌに似て実は有袋類。最後の1頭は動物園で死んだ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "タスマニア島",
+  "region_en": "Tasmania, Australia",
+  "region_ko": "태즈메이니아섬",
+  "region_zh": "塔斯马尼亚岛",
+  "lat": -42.9,
+  "lng": 147.3
  },
  {
   "no": 99,
@@ -1338,7 +1926,13 @@
   "hook": "宇宙空間でも死なない最強生物。でも正体は身近なコケの中の住人",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "南極・マクマード周辺",
+  "region_en": "McMurdo, Antarctica",
+  "region_ko": "남극 맥머도",
+  "region_zh": "南极麦克默多",
+  "lat": -77.8,
+  "lng": 166.7
  },
  {
   "no": 100,
@@ -1350,7 +1944,13 @@
   "hook": "接点：ダイオウイカ（No.001）。船を沈める巨大イカ伝説の「本体」を、伝説側から総ざらいする節目の単独回",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ノルウェー海",
+  "region_en": "Norwegian Sea",
+  "region_ko": "노르웨이해",
+  "region_zh": "挪威海",
+  "lat": 64.0,
+  "lng": 0.0
  },
  {
   "no": 101,
@@ -1362,7 +1962,13 @@
   "hook": "全長は最長クラスでも体重は軽い。首と尾は鞭のように使えた？",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・ワイオミング州",
+  "region_en": "Wyoming, USA",
+  "region_ko": "미국 와이오밍주",
+  "region_zh": "美国怀俄明州",
+  "lat": 41.9,
+  "lng": -106.0
  },
  {
   "no": 102,
@@ -1374,7 +1980,13 @@
   "hook": "実は後ろに進めない。前進しかできない体の設計",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "オーストラリア中部",
+  "region_en": "Central Australia",
+  "region_ko": "호주 중부",
+  "region_zh": "澳大利亚中部",
+  "lat": -25.8,
+  "lng": 133.8
  },
  {
   "no": 103,
@@ -1386,7 +1998,13 @@
   "hook": "頭が透明で、中の筒状の目が回転する",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・カリフォルニア沖モントレー湾",
+  "region_en": "Monterey Bay, USA",
+  "region_ko": "미국 몬터레이만",
+  "region_zh": "美国蒙特雷湾",
+  "lat": 36.6,
+  "lng": -122.0
  },
  {
   "no": 104,
@@ -1398,7 +2016,13 @@
   "hook": "世界最強クラスの毒を持つのに、人を噛んだ記録はほぼない内陸の主",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "オーストラリア・チャネルカントリー",
+  "region_en": "Channel Country, Australia",
+  "region_ko": "호주 채널 컨트리",
+  "region_zh": "澳大利亚海峡地区",
+  "lat": -26.5,
+  "lng": 141.0
  },
  {
   "no": 105,
@@ -1410,7 +2034,13 @@
   "hook": "生まれた時は灰色。ピンクは食べ物で染まる色",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ケニア・ナクル湖",
+  "region_en": "Lake Nakuru, Kenya",
+  "region_ko": "케냐 나쿠루호",
+  "region_zh": "肯尼亚纳库鲁湖",
+  "lat": -0.37,
+  "lng": 36.08
  },
  {
   "no": 106,
@@ -1422,7 +2052,13 @@
   "hook": "2.5m級の古代の海の支配者。サソリと名乗りつつ海にいた",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・ニューヨーク州",
+  "region_en": "New York State, USA",
+  "region_ko": "미국 뉴욕주",
+  "region_zh": "美国纽约州",
+  "lat": 43.0,
+  "lng": -75.0
  },
  {
   "no": 107,
@@ -1434,7 +2070,13 @@
   "hook": "「海のカナリア」。顔の表情を変えられるクジラ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カナダ・セントローレンス川",
+  "region_en": "St. Lawrence River, Canada",
+  "region_ko": "캐나다 세인트로렌스강",
+  "region_zh": "加拿大圣劳伦斯河",
+  "lat": 48.1,
+  "lng": -69.7
  },
  {
   "no": 108,
@@ -1446,7 +2088,13 @@
   "hook": "飛べない巨鳥。人類到達から数百年で姿を消した",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ニュージーランド南島",
+  "region_en": "South Island, New Zealand",
+  "region_ko": "뉴질랜드 남섬",
+  "region_zh": "新西兰南岛",
+  "lat": -43.5,
+  "lng": 170.0
  },
  {
   "no": 109,
@@ -1458,7 +2106,13 @@
   "hook": "最大種は小鳥も食べる。でも毒より怖いのは腹部の「刺激毛」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・アリゾナ州の砂漠",
+  "region_en": "Arizona Desert, USA",
+  "region_ko": "미국 애리조나 사막",
+  "region_zh": "美国亚利桑那沙漠",
+  "lat": 33.7,
+  "lng": -112.0
  },
  {
   "no": 110,
@@ -1470,7 +2124,13 @@
   "hook": "接点：明の時代、実物のキリンが「麒麟」として宮廷に献上された史実",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "中国・山東省曲阜",
+  "region_en": "Qufu, Shandong, China",
+  "region_ko": "중국 산둥 취푸",
+  "region_zh": "中国山东曲阜",
+  "lat": 35.6,
+  "lng": 116.98
  },
  {
   "no": 111,
@@ -1482,7 +2142,13 @@
   "hook": "群れの正体は「家族」。リーダーは親夫婦",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・イエローストーン",
+  "region_en": "Yellowstone, USA",
+  "region_ko": "미국 옐로스톤",
+  "region_zh": "美国黄石",
+  "lat": 44.6,
+  "lng": -110.5
  },
  {
   "no": 112,
@@ -1494,7 +2160,13 @@
   "hook": "魚そっくりの爬虫類。赤ちゃんを産む姿の化石が見つかっている",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "英国・ライムリージス",
+  "region_en": "Lyme Regis, England",
+  "region_ko": "영국 라임리지스",
+  "region_zh": "英国莱姆里季斯",
+  "lat": 50.72,
+  "lng": -2.93
  },
  {
   "no": 113,
@@ -1506,7 +2178,13 @@
   "hook": "マイナス60度のブリザードで卵を守る、鳥類最過酷の子育て",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "南極・アトカ湾",
+  "region_en": "Atka Bay, Antarctica",
+  "region_ko": "남극 아트카만",
+  "region_zh": "南极阿特卡湾",
+  "lat": -70.6,
+  "lng": -7.8
  },
  {
   "no": 114,
@@ -1518,7 +2196,13 @@
   "hook": "世界最長のヘビ。人を丸呑みした記録が実在する",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ミャンマー",
+  "region_en": "Myanmar",
+  "region_ko": "미얀마",
+  "region_zh": "缅甸",
+  "lat": 21.9,
+  "lng": 95.95
  },
  {
   "no": 115,
@@ -1530,7 +2214,13 @@
   "hook": "深海の掃除屋。数年間、何も食べずに生きた記録がある",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "駿河湾の深海",
+  "region_en": "Deep Suruga Bay, Japan",
+  "region_ko": "스루가만 심해",
+  "region_zh": "骏河湾深海",
+  "lat": 34.5,
+  "lng": 138.6
  },
  {
   "no": 116,
@@ -1542,7 +2232,13 @@
   "hook": "道具を使い、群れ同士で「戦争」もする人間の隣人",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "タンザニア・ゴンベ",
+  "region_en": "Gombe, Tanzania",
+  "region_ko": "탄자니아 곰베",
+  "region_zh": "坦桑尼亚贡贝",
+  "lat": -4.7,
+  "lng": 29.63
  },
  {
   "no": 117,
@@ -1554,7 +2250,13 @@
   "hook": "翼を広げると70cm超。酸素濃度が高い世界にいたジャンボトンボ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "フランス・コマントリー",
+  "region_en": "Commentry, France",
+  "region_ko": "프랑스 코망트리",
+  "region_zh": "法国科芒特里",
+  "lat": 46.29,
+  "lng": 2.74
  },
  {
   "no": 118,
@@ -1566,7 +2268,13 @@
   "hook": "体重は最大級の鳥類。卵1個でオムレツ何人前分？",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "マダガスカル島",
+  "region_en": "Madagascar",
+  "region_ko": "마다가스카르",
+  "region_zh": "马达加斯加",
+  "lat": -19.0,
+  "lng": 47.0
  },
  {
   "no": 119,
@@ -1578,7 +2286,13 @@
   "hook": "アンモナイトの生き残り。殻の中身は浮力タンク",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "パラオ沖",
+  "region_en": "Off Palau",
+  "region_ko": "팔라우 앞바다",
+  "region_zh": "帕劳近海",
+  "lat": 7.5,
+  "lng": 134.58
  },
  {
   "no": 120,
@@ -1590,7 +2304,13 @@
   "hook": "接点：実在する多頭症の動物たち（双頭のヘビやカメ）。三つ頭を生物学で検証する",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ギリシャ・マタパン岬",
+  "region_en": "Cape Matapan, Greece",
+  "region_ko": "그리스 마타판 곶",
+  "region_zh": "希腊马塔潘角",
+  "lat": 36.4,
+  "lng": 22.48
  },
  {
   "no": 121,
@@ -1602,7 +2322,13 @@
   "hook": "頭の長いトサカは楽器だった。低音を響かせる共鳴管",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・ニューメキシコ州",
+  "region_en": "New Mexico, USA",
+  "region_ko": "미국 뉴멕시코주",
+  "region_zh": "美国新墨西哥州",
+  "lat": 36.7,
+  "lng": -107.9
  },
  {
   "no": 122,
@@ -1614,7 +2340,13 @@
   "hook": "縞模様は1頭ごとに違う。白地に黒縞か、黒地に白縞か",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ナミビア・エトーシャ",
+  "region_en": "Etosha, Namibia",
+  "region_ko": "나미비아 에토샤",
+  "region_zh": "纳米比亚埃托沙",
+  "lat": -18.85,
+  "lng": 16.33
  },
  {
   "no": 123,
@@ -1626,7 +2358,13 @@
   "hook": "ティラノサウルスを上回るサイズとも言われる最大級の肉食恐竜",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "エジプト・バハリヤ",
+  "region_en": "Bahariya, Egypt",
+  "region_ko": "이집트 바하리야",
+  "region_zh": "埃及拜哈里耶",
+  "lat": 28.35,
+  "lng": 28.95
  },
  {
   "no": 124,
@@ -1638,7 +2376,13 @@
   "hook": "骨しか食べない巨大な鳥。骨を落として割るヒゲワシの実在の生態が土台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本海溝の深海",
+  "region_en": "Japan Trench Deep Sea",
+  "region_ko": "일본 해구 심해",
+  "region_zh": "日本海沟深海",
+  "lat": 34.5,
+  "lng": 141.8
  },
  {
   "no": 125,
@@ -1650,7 +2394,13 @@
   "hook": "3億年近く海を支配した最古の成功者。種類は2万種超",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "モロッコ",
+  "region_en": "Morocco",
+  "region_ko": "모로코",
+  "region_zh": "摩洛哥",
+  "lat": 30.9,
+  "lng": -6.0
  },
  {
   "no": 126,
@@ -1662,7 +2412,13 @@
   "hook": "飛べないオウム。寿命は90年超とも。繁殖は数年に一度",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ニュージーランド・コッドフィッシュ島",
+  "region_en": "Codfish Island, New Zealand",
+  "region_ko": "뉴질랜드 코드피시섬",
+  "region_zh": "新西兰科德菲什岛",
+  "lat": -46.77,
+  "lng": 167.63
  },
  {
   "no": 127,
@@ -1674,7 +2430,13 @@
   "hook": "1976年に偶然見つかった「口だけ巨大」なサメ。新種発見はつい最近の話",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ハワイ沖",
+  "region_en": "Off Hawaii, USA",
+  "region_ko": "하와이 앞바다",
+  "region_zh": "夏威夷近海",
+  "lat": 21.5,
+  "lng": -157.9
  },
  {
   "no": 128,
@@ -1686,7 +2448,13 @@
   "hook": "コブの中身は水ではなく脂肪。水なしで生き抜く体の仕組み",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "サハラ砂漠",
+  "region_en": "Sahara Desert",
+  "region_ko": "사하라 사막",
+  "region_zh": "撒哈拉沙漠",
+  "lat": 23.4,
+  "lng": 12.6
  },
  {
   "no": 129,
@@ -1698,7 +2466,13 @@
   "hook": "モアを狩った史上最大級のワシ。人間をも襲った？",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ニュージーランド南島",
+  "region_en": "South Island, New Zealand",
+  "region_ko": "뉴질랜드 남섬",
+  "region_zh": "新西兰南岛",
+  "lat": -44.0,
+  "lng": 169.5
  },
  {
   "no": 130,
@@ -1710,7 +2484,13 @@
   "hook": "接点：実在の淡水生物ヒドラ（学名そのもの）。切っても再生する不老の体が名前の由来",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ギリシャ・レルナ湖",
+  "region_en": "Lake Lerna, Greece",
+  "region_ko": "그리스 레르나호",
+  "region_zh": "希腊勒拿湖",
+  "lat": 37.55,
+  "lng": 22.72
  },
  {
   "no": 131,
@@ -1722,7 +2502,13 @@
   "hook": "実は鳴く。30年以上生きる日本最大の両生類",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "岐阜県・長良川",
+  "region_en": "Nagara River, Gifu, Japan",
+  "region_ko": "기후현 나가라강",
+  "region_zh": "岐阜县长良川",
+  "lat": 35.4,
+  "lng": 136.9
  },
  {
   "no": 132,
@@ -1734,7 +2520,13 @@
   "hook": "角を持つ肉食恐竜。腕はティラノサウルスよりさらに退化していた",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アルゼンチン・パタゴニア",
+  "region_en": "Patagonia, Argentina",
+  "region_ko": "아르헨티나 파타고니아",
+  "region_zh": "阿根廷巴塔哥尼亚",
+  "lat": -45.6,
+  "lng": -67.5
  },
  {
   "no": 133,
@@ -1746,7 +2538,13 @@
   "hook": "針は毛が変化したもの。その針と毒への耐性で天敵知らず",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "英国",
+  "region_en": "United Kingdom",
+  "region_ko": "영국",
+  "region_zh": "英国",
+  "lat": 52.5,
+  "lng": -1.5
  },
  {
   "no": 134,
@@ -1758,7 +2556,13 @@
   "hook": "ウナギのようなサメ。原始的な姿を残す「生きた化石」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "駿河湾",
+  "region_en": "Suruga Bay, Japan",
+  "region_ko": "스루가만",
+  "region_zh": "骏河湾",
+  "lat": 34.7,
+  "lng": 138.95
  },
  {
   "no": 135,
@@ -1770,7 +2574,13 @@
   "hook": "牙の毒に加え、首の毒腺にヒキガエルから盗んだ毒を貯める二重武装",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・関東",
+  "region_en": "Kanto, Japan",
+  "region_ko": "일본 간토",
+  "region_zh": "日本关东",
+  "lat": 36.0,
+  "lng": 139.9
  },
  {
   "no": 136,
@@ -1782,7 +2592,13 @@
   "hook": "性別は砂の温度で決まる。生まれた浜に戻る航法の謎",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "沖縄・慶良間諸島",
+  "region_en": "Kerama Islands, Okinawa",
+  "region_ko": "오키나와 케라마 제도",
+  "region_zh": "冲绳庆良间群岛",
+  "lat": 26.2,
+  "lng": 127.35
  },
  {
   "no": 137,
@@ -1794,7 +2610,13 @@
   "hook": "2.6mの巨大ヤスデ。史上最大の陸上無脊椎動物",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ドイツ・ザクセン",
+  "region_en": "Saxony, Germany",
+  "region_ko": "독일 작센",
+  "region_zh": "德国萨克森",
+  "lat": 51.1,
+  "lng": 13.7
  },
  {
   "no": 138,
@@ -1806,7 +2628,13 @@
   "hook": "「世界で最も危険な鳥」。恐竜のような足と鋭い爪",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "オーストラリア・クイーンズランド",
+  "region_en": "Queensland, Australia",
+  "region_ko": "호주 퀸즐랜드",
+  "region_zh": "澳大利亚昆士兰",
+  "lat": -17.2,
+  "lng": 145.8
  },
  {
   "no": 139,
@@ -1818,7 +2646,13 @@
   "hook": "50億羽いたのに、わずか数十年で絶滅した鳥",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・オハイオ州シンシナティ",
+  "region_en": "Cincinnati, Ohio, USA",
+  "region_ko": "미국 오하이오 신시내티",
+  "region_zh": "美国俄亥俄州辛辛那提",
+  "lat": 39.1,
+  "lng": -84.5
  },
  {
   "no": 140,
@@ -1830,7 +2664,13 @@
   "hook": "接点：クレタ島の雄牛崇拝とミノア文明の宮殿遺跡。迷宮伝説の実在の舞台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ギリシャ・クレタ島クノッソス",
+  "region_en": "Knossos, Crete, Greece",
+  "region_ko": "그리스 크레타 크노소스",
+  "region_zh": "希腊克里特岛克诺索斯",
+  "lat": 35.3,
+  "lng": 25.16
  },
  {
   "no": 141,
@@ -1842,7 +2682,13 @@
   "hook": "「ラプトル」のモデル。鉤爪の一撃と群れ狩りの証拠",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・モンタナ州",
+  "region_en": "Montana, USA",
+  "region_ko": "미국 몬태나주",
+  "region_zh": "美国蒙大拿州",
+  "lat": 46.5,
+  "lng": -107.5
  },
  {
   "no": 142,
@@ -1854,7 +2700,13 @@
   "hook": "温泉に入るサル。群れには厳格な順位と受け継がれる文化がある",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "長野県・地獄谷",
+  "region_en": "Jigokudani, Nagano, Japan",
+  "region_ko": "나가노현 지고쿠다니",
+  "region_zh": "长野县地狱谷",
+  "lat": 36.73,
+  "lng": 138.46
  },
  {
   "no": 143,
@@ -1866,7 +2718,13 @@
   "hook": "口が体の半分以上開く。自分より大きな獲物も丸呑み",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "北大西洋の深海",
+  "region_en": "Deep North Atlantic",
+  "region_ko": "북대서양 심해",
+  "region_zh": "北大西洋深海",
+  "lat": 20.0,
+  "lng": -38.0
  },
  {
   "no": 144,
@@ -1878,7 +2736,13 @@
   "hook": "体温を保てる魚。泳ぎ続けないと生きられない高速設計",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "地中海",
+  "region_en": "Mediterranean Sea",
+  "region_ko": "지중해",
+  "region_zh": "地中海",
+  "lat": 38.0,
+  "lng": 15.0
  },
  {
   "no": 145,
@@ -1890,7 +2754,13 @@
   "hook": "最大級のワニ。数千年にわたり人間と対峙してきた川の主",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ナイル川",
+  "region_en": "Nile River",
+  "region_ko": "나일강",
+  "region_zh": "尼罗河",
+  "lat": 22.0,
+  "lng": 31.5
  },
  {
   "no": 146,
@@ -1902,7 +2772,13 @@
   "hook": "鳥なのに鼻の穴がくちばしの先端。卵は体の割に最大級",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ニュージーランド北島",
+  "region_en": "North Island, New Zealand",
+  "region_ko": "뉴질랜드 북섬",
+  "region_zh": "新西兰北岛",
+  "lat": -38.5,
+  "lng": 175.5
  },
  {
   "no": 147,
@@ -1914,7 +2790,13 @@
   "hook": "名前は「王トカゲ」だが実は古代のクジラ。小さな後ろ脚が残っていた",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "エジプト・ワディ・アル・ヒタン",
+  "region_en": "Wadi El Hitan, Egypt",
+  "region_ko": "이집트 와디 알 히탄",
+  "region_zh": "埃及鲸鱼谷",
+  "lat": 29.27,
+  "lng": 30.02
  },
  {
   "no": 148,
@@ -1926,7 +2808,13 @@
   "hook": "臭い液は数m先まで届く警告兵器。出す前にダンスで警告する",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・テキサス州",
+  "region_en": "Texas, USA",
+  "region_ko": "미국 텍사스주",
+  "region_zh": "美国得克萨斯州",
+  "lat": 32.5,
+  "lng": -99.0
  },
  {
   "no": 149,
@@ -1938,7 +2826,13 @@
   "hook": "体の前半分だけ縞模様のシマウマの仲間。写真が残る絶滅動物",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "南アフリカ・カルー",
+  "region_en": "Karoo, South Africa",
+  "region_ko": "남아프리카 카루",
+  "region_zh": "南非卡鲁",
+  "lat": -32.3,
+  "lng": 22.6
  },
  {
   "no": 150,
@@ -1950,7 +2844,13 @@
   "hook": "接点：馬を自在に操る騎馬民族の姿が「半人半馬」に見えたという起源説",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ギリシャ・テッサリア",
+  "region_en": "Thessaly, Greece",
+  "region_ko": "그리스 테살리아",
+  "region_zh": "希腊色萨利",
+  "lat": 39.35,
+  "lng": 22.4
  },
  {
   "no": 151,
@@ -1962,7 +2862,13 @@
   "hook": "噛む力はネコ科最強クラス。獲物の頭蓋を噛み砕く狩り",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ブラジル・パンタナル",
+  "region_en": "Pantanal, Brazil",
+  "region_ko": "브라질 판타날",
+  "region_zh": "巴西潘塔纳尔",
+  "lat": -17.6,
+  "lng": -57.6
  },
  {
   "no": 152,
@@ -1974,7 +2880,13 @@
   "hook": "頭のドームは最大10cm厚。本当に頭突き合戦をしたのか論争中",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・モンタナ州ヘルクリーク",
+  "region_en": "Hell Creek, Montana, USA",
+  "region_ko": "미국 몬태나 헬크릭",
+  "region_zh": "美国蒙大拿州地狱溪",
+  "lat": 47.9,
+  "lng": -106.5
  },
  {
   "no": 153,
@@ -1986,7 +2898,13 @@
   "hook": "3m級の巨大ナマズ。歯も鱗もない草食の巨人",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カンボジア・トンレサップ湖",
+  "region_en": "Tonlé Sap, Cambodia",
+  "region_ko": "캄보디아 톤레삽호",
+  "region_zh": "柬埔寨洞里萨湖",
+  "lat": 12.6,
+  "lng": 104.9
  },
  {
   "no": 154,
@@ -1998,7 +2916,13 @@
   "hook": "顎がない古代の魚。大量の粘液で敵のエラを詰まらせる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本近海",
+  "region_en": "Off Japan",
+  "region_ko": "일본 근해",
+  "region_zh": "日本近海",
+  "lat": 34.2,
+  "lng": 138.2
  },
  {
   "no": 155,
@@ -2010,7 +2934,13 @@
   "hook": "真っ白なのはオス。メスには斑点がある",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カナダ・ツンドラ",
+  "region_en": "Canadian Tundra",
+  "region_ko": "캐나다 툰드라",
+  "region_zh": "加拿大苔原",
+  "lat": 62.0,
+  "lng": -110.0
  },
  {
   "no": 156,
@@ -2022,7 +2952,13 @@
   "hook": "目が1つしかないサメ。2011年に実在確認された単眼のサメ胎児が土台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "太平洋の深海",
+  "region_en": "Deep Pacific Ocean",
+  "region_ko": "태평양 심해",
+  "region_zh": "太平洋深海",
+  "lat": 15.0,
+  "lng": 150.0
  },
  {
   "no": 157,
@@ -2034,7 +2970,13 @@
   "hook": "4億年近く繁栄した頭足類。大きさは2m級もいた",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "英国・ドーセット海岸",
+  "region_en": "Dorset Coast, England",
+  "region_ko": "영국 도싯 해안",
+  "region_zh": "英国多塞特海岸",
+  "lat": 50.75,
+  "lng": -2.75
  },
  {
   "no": 158,
@@ -2046,7 +2988,13 @@
   "hook": "「世界一恐れ知らず」と言われるイタチの仲間。毒ヘビもライオンも恐れない",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カラハリ砂漠",
+  "region_en": "Kalahari Desert",
+  "region_ko": "칼라하리 사막",
+  "region_zh": "卡拉哈里沙漠",
+  "lat": -24.0,
+  "lng": 22.0
  },
  {
   "no": 159,
@@ -2058,7 +3006,13 @@
   "hook": "日本の山を支配した最小クラスのオオカミ。最後の記録は1905年",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "奈良県・東吉野村",
+  "region_en": "Higashiyoshino, Nara, Japan",
+  "region_ko": "나라현 히가시요시노",
+  "region_zh": "奈良县东吉野村",
+  "lat": 34.4,
+  "lng": 135.9
  },
  {
   "no": 160,
@@ -2070,7 +3024,13 @@
   "hook": "接点：水上を走る実在のバシリスク（トカゲ）と、鶏冠を持つヘビ像の源になったコブラの姿",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "イタリア・ローマ",
+  "region_en": "Rome, Italy",
+  "region_ko": "이탈리아 로마",
+  "region_zh": "意大利罗马",
+  "lat": 41.9,
+  "lng": 12.5
  },
  {
   "no": 161,
@@ -2082,7 +3042,13 @@
   "hook": "尾のハンマーを持つ「動く要塞」。まぶたまで骨で守られた",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カナダ・アルバータ州",
+  "region_en": "Alberta, Canada",
+  "region_ko": "캐나다 앨버타주",
+  "region_zh": "加拿大艾伯塔省",
+  "lat": 49.0,
+  "lng": -110.7
  },
  {
   "no": 162,
@@ -2094,7 +3060,13 @@
   "hook": "「森の人」。子どもと8年も一緒にいる霊長類最長の子育て",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "マレーシア・ダヌムバレー",
+  "region_en": "Danum Valley, Borneo",
+  "region_ko": "말레이시아 다눔 밸리",
+  "region_zh": "马来西亚丹浓谷",
+  "lat": 4.96,
+  "lng": 117.8
  },
  {
   "no": 163,
@@ -2106,7 +3078,13 @@
   "hook": "耳のようなヒレで泳ぐタコ。墨を持たない",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "土佐湾",
+  "region_en": "Tosa Bay, Japan",
+  "region_ko": "도사만",
+  "region_zh": "土佐湾",
+  "lat": 33.3,
+  "lng": 133.6
  },
  {
   "no": 164,
@@ -2118,7 +3096,13 @@
   "hook": "小さな体の猛毒カエル。その毒は食べたダニ由来",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "コロンビア・チョコ",
+  "region_en": "Chocó, Colombia",
+  "region_ko": "콜롬비아 초코",
+  "region_zh": "哥伦比亚乔科",
+  "lat": 5.7,
+  "lng": -76.6
  },
  {
   "no": 165,
@@ -2130,7 +3114,13 @@
   "hook": "ホバリングと後ろ飛びができる唯一の鳥。心拍数は分速1,000回超",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "コロンビア・アンデス",
+  "region_en": "Colombian Andes",
+  "region_ko": "콜롬비아 안데스",
+  "region_zh": "哥伦比亚安第斯",
+  "lat": 4.6,
+  "lng": -74.1
  },
  {
   "no": 166,
@@ -2142,7 +3132,13 @@
   "hook": "長い角を持つ毛深いサイ。洞窟壁画に描かれた氷河期の巨獣",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "シベリア・ヤクーチア",
+  "region_en": "Yakutia, Siberia",
+  "region_ko": "시베리아 야쿠티아",
+  "region_zh": "西伯利亚雅库特",
+  "lat": 66.8,
+  "lng": 124.7
  },
  {
   "no": 167,
@@ -2154,7 +3150,13 @@
   "hook": "最大860ボルトの発電。実はウナギではなくナマズの仲間",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アマゾン川支流",
+  "region_en": "Amazon Tributaries",
+  "region_ko": "아마존강 지류",
+  "region_zh": "亚马逊河支流",
+  "lat": -4.3,
+  "lng": -63.0
  },
  {
   "no": 168,
@@ -2166,7 +3168,13 @@
   "hook": "大海蛇の目撃史。リュウグウノツカイとダイオウイカで検証する古典UMA",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・マサチューセッツ州グロスター沖",
+  "region_en": "Off Gloucester, Massachusetts, USA",
+  "region_ko": "미국 매사추세츠 글로스터 앞바다",
+  "region_zh": "美国马萨诸塞州格洛斯特近海",
+  "lat": 42.6,
+  "lng": -70.6
  },
  {
   "no": 169,
@@ -2178,7 +3186,13 @@
   "hook": "「パンダ」の名はこっちが先。竹を食べる肉食目の体",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ネパール・ランタン",
+  "region_en": "Langtang, Nepal",
+  "region_ko": "네팔 랑탕",
+  "region_zh": "尼泊尔朗当",
+  "lat": 28.2,
+  "lng": 85.7
  },
  {
   "no": 170,
@@ -2190,7 +3204,13 @@
   "hook": "接点：多毛症（狼男症候群）の実在症例と、人とオオカミの長い共存史",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "フランス・ジェヴォーダン",
+  "region_en": "Gévaudan, France",
+  "region_ko": "프랑스 제보당",
+  "region_zh": "法国热沃当",
+  "lat": 44.75,
+  "lng": 3.6
  },
  {
   "no": 171,
@@ -2202,7 +3222,13 @@
   "hook": "親指の角を鼻に付けられた、復元史の迷子の恐竜",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ベルギー・ベルニサール",
+  "region_en": "Bernissart, Belgium",
+  "region_ko": "벨기에 베르니사르",
+  "region_zh": "比利时贝尔尼萨尔",
+  "lat": 50.47,
+  "lng": 3.65
  },
  {
   "no": 172,
@@ -2214,7 +3240,13 @@
   "hook": "木の上に獲物を引き上げる怪力。黒い個体は「ブラックパンサー」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "スリランカ・ヤーラ",
+  "region_en": "Yala, Sri Lanka",
+  "region_ko": "스리랑카 얄라",
+  "region_zh": "斯里兰卡雅拉",
+  "lat": 6.37,
+  "lng": 81.5
  },
  {
   "no": 173,
@@ -2226,7 +3258,13 @@
   "hook": "恐竜時代からほぼ姿を変えないカメ。陸でも水中でも噛む",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・フロリダ州",
+  "region_en": "Florida, USA",
+  "region_ko": "미국 플로리다주",
+  "region_zh": "美国佛罗里达州",
+  "lat": 28.9,
+  "lng": -82.5
  },
  {
   "no": 174,
@@ -2238,7 +3276,13 @@
   "hook": "一度つがいになると一生連れ添う。復活した日本の鶴",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "北海道・釧路湿原",
+  "region_en": "Kushiro Marsh, Hokkaido",
+  "region_ko": "홋카이도 구시로 습원",
+  "region_zh": "北海道钏路湿原",
+  "lat": 43.2,
+  "lng": 144.4
  },
  {
   "no": 175,
@@ -2250,7 +3294,13 @@
   "hook": "身長3m級とされる史上最大の霊長類。歯と顎の化石しか残っていない",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "中国・広西",
+  "region_en": "Guangxi, China",
+  "region_ko": "중국 광시",
+  "region_zh": "中国广西",
+  "lat": 24.0,
+  "lng": 107.0
  },
  {
   "no": 176,
@@ -2262,7 +3312,13 @@
   "hook": "イカでもタコでもない、第三の道を選んだ頭足類",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・カリフォルニア沖の深海",
+  "region_en": "Deep Sea off California, USA",
+  "region_ko": "미국 캘리포니아 앞바다 심해",
+  "region_zh": "美国加利福尼亚近海深海",
+  "lat": 36.3,
+  "lng": -122.4
  },
  {
   "no": 177,
@@ -2274,7 +3330,13 @@
   "hook": "2m超の古代魚。空気呼吸ができる二重呼吸の持ち主",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・ミシシッピ川",
+  "region_en": "Mississippi River, USA",
+  "region_ko": "미국 미시시피강",
+  "region_zh": "美国密西西比河",
+  "lat": 34.0,
+  "lng": -91.0
  },
  {
   "no": 178,
@@ -2286,7 +3348,13 @@
   "hook": "北半球の「元祖ペンギン」。飛べない海鳥の絶滅史",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カナダ・ファンク島",
+  "region_en": "Funk Island, Canada",
+  "region_ko": "캐나다 펑크섬",
+  "region_zh": "加拿大丰克岛",
+  "lat": 49.75,
+  "lng": -53.18
  },
  {
   "no": 179,
@@ -2298,7 +3366,13 @@
   "hook": "噛む力はライオン級。実はメスが群れのトップ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ザンビア・ルアングワ",
+  "region_en": "Luangwa, Zambia",
+  "region_ko": "잠비아 루앙과",
+  "region_zh": "赞比亚卢安瓜",
+  "lat": -13.1,
+  "lng": 32.0
  },
  {
   "no": 180,
@@ -2310,7 +3384,13 @@
   "hook": "接点：那須の殺生石（実在の毒ガス噴出地）と玉藻前伝説。キツネ信仰の実在の舞台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "栃木県・那須の殺生石",
+  "region_en": "Sessho-seki, Nasu, Japan",
+  "region_ko": "도치기현 나스 셋쇼세키",
+  "region_zh": "栃木县那须杀生石",
+  "lat": 37.1,
+  "lng": 140.0
  },
  {
   "no": 181,
@@ -2322,7 +3402,13 @@
   "hook": "ネッシーのモデルになった首長竜。4枚のヒレで「水中を飛ぶ」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "英国・ライムリージス",
+  "region_en": "Lyme Regis, England",
+  "region_ko": "영국 라임리지스",
+  "region_zh": "英国莱姆里季斯",
+  "lat": 50.7,
+  "lng": -2.96
  },
  {
   "no": 182,
@@ -2334,7 +3420,13 @@
   "hook": "名前は「白」だが、由来は「幅広い（wide）」の聞き違い",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "南アフリカ・クルーガー",
+  "region_en": "Kruger, South Africa",
+  "region_ko": "남아프리카 크루거",
+  "region_zh": "南非克鲁格",
+  "lat": -24.0,
+  "lng": 31.5
  },
  {
   "no": 183,
@@ -2346,7 +3438,13 @@
   "hook": "滝を登って上流に進むサメ。滝登りする魚と川を遡るサメの実在が土台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本南東沖の深海",
+  "region_en": "Deep Sea SE of Japan",
+  "region_ko": "일본 남동쪽 앞바다 심해",
+  "region_zh": "日本东南近海深海",
+  "lat": 31.0,
+  "lng": 141.0
  },
  {
   "no": 184,
@@ -2358,7 +3456,13 @@
   "hook": "羽を広げるのはオスだけ。その飾り羽には200超の目玉模様",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "インド",
+  "region_en": "India",
+  "region_ko": "인도",
+  "region_zh": "印度",
+  "lat": 27.5,
+  "lng": 77.5
  },
  {
   "no": 185,
@@ -2370,7 +3474,13 @@
   "hook": "6m級の巨大ナマケモノ。後ろ脚で立ち上がる草食巨獣",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アルゼンチン・パンパス",
+  "region_en": "Pampas, Argentina",
+  "region_ko": "아르헨티나 팜파스",
+  "region_zh": "阿根廷潘帕斯",
+  "lat": -34.6,
+  "lng": -63.6
  },
  {
   "no": 186,
@@ -2382,7 +3492,13 @@
   "hook": "キャビアの親。恐竜時代から生きる、骨格が軟骨の古代魚",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カスピ海",
+  "region_en": "Caspian Sea",
+  "region_ko": "카스피해",
+  "region_zh": "里海",
+  "lat": 42.0,
+  "lng": 50.5
  },
  {
   "no": 187,
@@ -2394,7 +3510,13 @@
   "hook": "チャンプレーン湖の水棲UMA。ネッシーに次ぐ湖の怪物",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・シャンプレーン湖",
+  "region_en": "Lake Champlain, USA",
+  "region_ko": "미국 섐플레인호",
+  "region_zh": "美国尚普兰湖",
+  "lat": 44.3,
+  "lng": -73.3
  },
  {
   "no": 188,
@@ -2406,7 +3528,13 @@
   "hook": "最大のシカ。角の幅は2m近く、水中を泳いで藻を食べる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・アラスカ州",
+  "region_en": "Alaska, USA",
+  "region_ko": "미국 알래스카주",
+  "region_zh": "美国阿拉斯加州",
+  "lat": 64.0,
+  "lng": -152.0
  },
  {
   "no": 189,
@@ -2418,7 +3546,13 @@
   "hook": "最後の1頭「ロンサム・ジョージ」の物語。亜種絶滅の象徴",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ガラパゴス諸島・ピンタ島",
+  "region_en": "Pinta Island, Galápagos",
+  "region_ko": "갈라파고스 핀타섬",
+  "region_zh": "加拉帕戈斯平塔岛",
+  "lat": 0.58,
+  "lng": -90.75
  },
  {
   "no": 190,
@@ -2430,7 +3564,13 @@
   "hook": "接点：流れ星や火球の落下目撃と、山伏の装束。山の怪異の実在のタネ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "京都府・鞍馬山",
+  "region_en": "Mt. Kurama, Kyoto, Japan",
+  "region_ko": "교토부 구라마산",
+  "region_zh": "京都府鞍马山",
+  "lat": 35.12,
+  "lng": 135.77
  },
  {
   "no": 191,
@@ -2442,7 +3582,13 @@
   "hook": "車サイズの鎧を持つ、巨大アルマジロの祖先",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アルゼンチン",
+  "region_en": "Argentina",
+  "region_ko": "아르헨티나",
+  "region_zh": "阿根廷",
+  "lat": -38.0,
+  "lng": -62.0
  },
  {
   "no": 192,
@@ -2454,7 +3600,13 @@
   "hook": "人の顔を覚え、道具を作る。都市で最も賢い隣人",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "東京都心",
+  "region_en": "Central Tokyo, Japan",
+  "region_ko": "도쿄 도심",
+  "region_zh": "东京市中心",
+  "lat": 35.68,
+  "lng": 139.69
  },
  {
   "no": 193,
@@ -2466,7 +3618,13 @@
   "hook": "長い尾でバランスを取る雪山のハンター。ほとんど鳴けない",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "モンゴル・アルタイ山脈",
+  "region_en": "Altai Mountains, Mongolia",
+  "region_ko": "몽골 알타이산맥",
+  "region_zh": "蒙古阿尔泰山脉",
+  "lat": 47.5,
+  "lng": 91.0
  },
  {
   "no": 194,
@@ -2478,7 +3636,13 @@
   "hook": "脚を広げると3.7m。世界最大の節足動物",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "駿河湾",
+  "region_en": "Suruga Bay, Japan",
+  "region_ko": "스루가만",
+  "region_zh": "骏河湾",
+  "lat": 34.65,
+  "lng": 138.75
  },
  {
   "no": 195,
@@ -2490,7 +3654,13 @@
   "hook": "「恐怖の鳥」。斧のような嘴を持つ高さ3m級の肉食鳥",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アルゼンチン・パタゴニア",
+  "region_en": "Patagonia, Argentina",
+  "region_ko": "아르헨티나 파타고니아",
+  "region_zh": "阿根廷巴塔哥尼亚",
+  "lat": -50.0,
+  "lng": -70.0
  },
  {
   "no": 196,
@@ -2502,7 +3672,13 @@
   "hook": "日本の森のクマ。木登りが得意で、冬眠中に出産する",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・本州",
+  "region_en": "Honshu, Japan",
+  "region_ko": "일본 혼슈",
+  "region_zh": "日本本州",
+  "lat": 37.0,
+  "lng": 137.5
  },
  {
   "no": 197,
@@ -2514,7 +3690,13 @@
   "hook": "コロンブスの時代から狩られ、1952年を最後に消えたアザラシ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カリブ海",
+  "region_en": "Caribbean Sea",
+  "region_ko": "카리브해",
+  "region_zh": "加勒比海",
+  "lat": 18.0,
+  "lng": -75.0
  },
  {
   "no": 198,
@@ -2526,7 +3708,13 @@
   "hook": "クラゲだけを食べてクジラ級に巨大化した生物。オサガメとマンボウの実在が土台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "太平洋赤道域の深海",
+  "region_en": "Equatorial Pacific Deep Sea",
+  "region_ko": "태평양 적도 해역 심해",
+  "region_zh": "太平洋赤道海域深海",
+  "lat": -5.0,
+  "lng": 155.0
  },
  {
   "no": 199,
@@ -2538,7 +3726,13 @@
   "hook": "コブラの仲間で毒は強いが、性格はおとなしい海のヘビ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "インド太平洋",
+  "region_en": "Indo-Pacific",
+  "region_ko": "인도·태평양",
+  "region_zh": "印度洋-太平洋",
+  "lat": -10.0,
+  "lng": 120.0
  },
  {
   "no": 200,
@@ -2550,7 +3744,13 @@
   "hook": "接点：プラハのユダヤ伝承と実在のゲットー。人形を動かす伝説は自動機械（からくり）の夢とつながる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "チェコ・プラハ",
+  "region_en": "Prague, Czechia",
+  "region_ko": "체코 프라하",
+  "region_zh": "捷克布拉格",
+  "lat": 50.09,
+  "lng": 14.42
  },
  {
   "no": 201,
@@ -2562,7 +3762,13 @@
   "hook": "大人にならないサンショウウオ。手足も心臓も再生する",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "メキシコ・ソチミルコ",
+  "region_en": "Xochimilco, Mexico",
+  "region_ko": "멕시코 소치밀코",
+  "region_zh": "墨西哥索奇米尔科",
+  "lat": 19.28,
+  "lng": -99.1
  },
  {
   "no": 202,
@@ -2574,7 +3780,13 @@
   "hook": "「卵泥棒」の汚名は冤罪だった。自らの卵を守る親の化石",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "モンゴル・ゴビ砂漠",
+  "region_en": "Gobi Desert, Mongolia",
+  "region_ko": "몽골 고비 사막",
+  "region_zh": "蒙古戈壁沙漠",
+  "lat": 43.6,
+  "lng": 101.5
  },
  {
   "no": 203,
@@ -2586,7 +3798,13 @@
   "hook": "日本にも来る最大級のワシ。尾の白さが成鳥の証",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "北海道・知床",
+  "region_en": "Shiretoko, Hokkaido",
+  "region_ko": "홋카이도 시레토코",
+  "region_zh": "北海道知床",
+  "lat": 43.9,
+  "lng": 145.0
  },
  {
   "no": 204,
@@ -2598,7 +3816,13 @@
   "hook": "潮だまりの小さなタコ。唾液にフグと同じ猛毒テトロドトキシン",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "沖縄・奄美海域",
+  "region_en": "Amami-Okinawa, Japan",
+  "region_ko": "오키나와·아마미 해역",
+  "region_zh": "冲绳·奄美海域",
+  "lat": 27.8,
+  "lng": 128.4
  },
  {
   "no": 205,
@@ -2610,7 +3834,13 @@
   "hook": "ヤシの実を割る最強のハサミ。陸最大の節足動物",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "クリスマス島",
+  "region_en": "Christmas Island",
+  "region_ko": "크리스마스섬",
+  "region_zh": "圣诞岛",
+  "lat": -10.45,
+  "lng": 105.7
  },
  {
   "no": 206,
@@ -2622,7 +3852,13 @@
   "hook": "70cmの爪を持つ草食恐竜。「鎌のトカゲ」の正体",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "モンゴル・ネメグト",
+  "region_en": "Nemegt, Mongolia",
+  "region_ko": "몽골 네메그트",
+  "region_zh": "蒙古耐梅盖特",
+  "lat": 43.4,
+  "lng": 100.5
  },
  {
   "no": 207,
@@ -2634,7 +3870,13 @@
   "hook": "若返りを繰り返す「不老不死のクラゲ」。老化を巻き戻す",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "地中海",
+  "region_en": "Mediterranean Sea",
+  "region_ko": "지중해",
+  "region_zh": "地中海",
+  "lat": 41.0,
+  "lng": 20.0
  },
  {
   "no": 208,
@@ -2646,7 +3888,13 @@
   "hook": "映画の襟巻きと毒は創作。本物は立派な二つのトサカを持つ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・アリゾナ州",
+  "region_en": "Arizona, USA",
+  "region_ko": "미국 애리조나주",
+  "region_zh": "美国亚利桑那州",
+  "lat": 36.1,
+  "lng": -111.0
  },
  {
   "no": 209,
@@ -2658,7 +3906,13 @@
   "hook": "舌は体より長く、目は別々に動く。色が変わる本当の理由",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "マダガスカル島",
+  "region_en": "Madagascar",
+  "region_ko": "마다가스카르",
+  "region_zh": "马达加斯加",
+  "lat": -16.5,
+  "lng": 44.5
  },
  {
   "no": 210,
@@ -2670,7 +3924,13 @@
   "hook": "接点：北米先住民の伝承と、巨大翼竜プテラノドンの化石発見地が重なる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・イリノイ州",
+  "region_en": "Illinois, USA",
+  "region_ko": "미국 일리노이주",
+  "region_zh": "美国伊利诺伊州",
+  "lat": 39.0,
+  "lng": -89.5
  },
  {
   "no": 211,
@@ -2682,7 +3942,13 @@
   "hook": "噛む力は体の割に哺乳類最強クラス。絶叫のような鳴き声",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "タスマニア島",
+  "region_en": "Tasmania, Australia",
+  "region_ko": "태즈메이니아섬",
+  "region_zh": "塔斯马尼亚岛",
+  "lat": -41.5,
+  "lng": 146.9
  },
  {
   "no": 212,
@@ -2694,7 +3960,13 @@
   "hook": "脳が最も大きく「最も賢い恐竜」と呼ばれる。夜行性の大きな目",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カナダ・アルバータ州",
+  "region_en": "Alberta, Canada",
+  "region_ko": "캐나다 앨버타주",
+  "region_zh": "加拿大艾伯塔省",
+  "lat": 50.8,
+  "lng": -111.4
  },
  {
   "no": 213,
@@ -2706,7 +3978,13 @@
   "hook": "産む卵は3億個とも。実は速く泳ぎ、深海へも潜る",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "房総沖",
+  "region_en": "Off Boso, Japan",
+  "region_ko": "일본 보소 앞바다",
+  "region_zh": "日本房总近海",
+  "lat": 34.8,
+  "lng": 140.3
  },
  {
   "no": 214,
@@ -2718,7 +3996,13 @@
   "hook": "群れると性格も体色も変わる「相変異」。数百億匹の大群になる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "サヘル地域",
+  "region_en": "Sahel, Africa",
+  "region_ko": "사헬 지역",
+  "region_zh": "萨赫勒地区",
+  "lat": 18.0,
+  "lng": -10.0
  },
  {
   "no": 215,
@@ -2730,7 +4014,13 @@
   "hook": "言葉を理解する灰色のオウム。知能は幼児並みとも",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "コンゴ盆地",
+  "region_en": "Congo Basin",
+  "region_ko": "콩고 분지",
+  "region_zh": "刚果盆地",
+  "lat": 0.0,
+  "lng": 23.0
  },
  {
   "no": 216,
@@ -2742,7 +4032,13 @@
   "hook": "ラプトル最大級。映画のラプトルのサイズはこっちが本物",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・ユタ州",
+  "region_en": "Utah, USA",
+  "region_ko": "미국 유타주",
+  "region_zh": "美国犹他州",
+  "lat": 38.5,
+  "lng": -109.4
  },
  {
   "no": 217,
@@ -2754,7 +4050,13 @@
   "hook": "「お気に入りの石」を持ち歩く習性。家族の絆が強い水辺のハンター",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "シンガポール",
+  "region_en": "Singapore",
+  "region_ko": "싱가포르",
+  "region_zh": "新加坡",
+  "lat": 1.35,
+  "lng": 103.8
  },
  {
   "no": 218,
@@ -2766,7 +4068,13 @@
   "hook": "皮膚まで残った「ミイラ化石」が見つかる恐竜",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カナダ・エドモントン",
+  "region_en": "Edmonton, Canada",
+  "region_ko": "캐나다 에드먼턴",
+  "region_zh": "加拿大埃德蒙顿",
+  "lat": 53.5,
+  "lng": -113.5
  },
  {
   "no": 219,
@@ -2778,7 +4086,13 @@
   "hook": "木から15m落ちても平気なトカゲ。頭に「第三の目」を持つ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ベネズエラ",
+  "region_en": "Venezuela",
+  "region_ko": "베네수엘라",
+  "region_zh": "委内瑞拉",
+  "lat": 10.5,
+  "lng": -71.6
  },
  {
   "no": 220,
@@ -2790,7 +4104,13 @@
   "hook": "接点：クラゲの英語名「medusa」の由来。ヘビの髪はクラゲの触手の姿と重なる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ギリシャ・コリントス",
+  "region_en": "Corinth, Greece",
+  "region_ko": "그리스 코린토스",
+  "region_zh": "希腊科林斯",
+  "lat": 37.9,
+  "lng": 22.98
  },
  {
   "no": 221,
@@ -2802,7 +4122,13 @@
   "hook": "首だけで全長の半分。最も首が長い恐竜のひとつ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "中国・四川省自貢",
+  "region_en": "Zigong, Sichuan, China",
+  "region_ko": "중국 쓰촨 쯔궁",
+  "region_zh": "中国四川自贡",
+  "lat": 29.35,
+  "lng": 104.77
  },
  {
   "no": 222,
@@ -2814,7 +4140,13 @@
   "hook": "牙は伸び続ける犬歯。氷の上に体を引き上げる道具でもある",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ベーリング海峡",
+  "region_en": "Bering Strait",
+  "region_ko": "베링 해협",
+  "region_zh": "白令海峡",
+  "lat": 65.7,
+  "lng": -169.0
  },
  {
   "no": 223,
@@ -2826,7 +4158,13 @@
   "hook": "3億年前から生きる昆虫界の成功者。森では分解者として欠かせない",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "東京都心",
+  "region_en": "Central Tokyo, Japan",
+  "region_ko": "도쿄 도심",
+  "region_zh": "东京市中心",
+  "lat": 35.65,
+  "lng": 139.72
  },
  {
   "no": 224,
@@ -2838,7 +4176,13 @@
   "hook": "季節で羽色が変わる高山の鳥。日本の特別天然記念物",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "長野県・北アルプス",
+  "region_en": "Northern Alps, Nagano, Japan",
+  "region_ko": "나가노현 북알프스",
+  "region_zh": "长野县北阿尔卑斯",
+  "lat": 36.6,
+  "lng": 137.7
  },
  {
   "no": 225,
@@ -2850,7 +4194,13 @@
   "hook": "魚を食べた英国の恐竜。胃の中から魚の鱗の化石が見つかった",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "英国・サリー",
+  "region_en": "Surrey, England",
+  "region_ko": "영국 서리",
+  "region_zh": "英国萨里",
+  "lat": 51.25,
+  "lng": -0.55
  },
  {
   "no": 226,
@@ -2862,7 +4212,13 @@
   "hook": "歯がオレンジ色なのは鉄分。ダムで生態系を作る技師",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "カナダ",
+  "region_en": "Canada",
+  "region_ko": "캐나다",
+  "region_zh": "加拿大",
+  "lat": 55.0,
+  "lng": -105.0
  },
  {
   "no": 227,
@@ -2874,7 +4230,13 @@
   "hook": "北米唯一のインコ。群れごと撃たれて絶滅した",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・ミシシッピ川流域",
+  "region_en": "Mississippi Basin, USA",
+  "region_ko": "미국 미시시피 분지",
+  "region_zh": "美国密西西比河流域",
+  "lat": 30.0,
+  "lng": -88.0
  },
  {
   "no": 228,
@@ -2886,7 +4248,13 @@
   "hook": "寿命200年超。体に江戸時代の銛が残っていた個体もいた",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ボーフォート海",
+  "region_en": "Beaufort Sea",
+  "region_ko": "보퍼트해",
+  "region_zh": "波弗特海",
+  "lat": 71.0,
+  "lng": -143.0
  },
  {
   "no": 229,
@@ -2898,7 +4266,13 @@
   "hook": "最大のカラス。遊びをし、道具を使う知能を持つ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アイスランド",
+  "region_en": "Iceland",
+  "region_ko": "아이슬란드",
+  "region_zh": "冰岛",
+  "lat": 65.0,
+  "lng": -18.6
  },
  {
   "no": 230,
@@ -2910,7 +4284,13 @@
   "hook": "接点：実在の鳥トラツグミの不気味な鳴き声。「鵺の鳴く夜」の正体",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "京都市",
+  "region_en": "Kyoto City, Japan",
+  "region_ko": "교토시",
+  "region_zh": "京都市",
+  "lat": 35.02,
+  "lng": 135.76
  },
  {
   "no": 231,
@@ -2922,7 +4302,13 @@
   "hook": "耳で地中の音を聞き、雪にダイブして狩る",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "北海道",
+  "region_en": "Hokkaido, Japan",
+  "region_ko": "홋카이도",
+  "region_zh": "北海道",
+  "lat": 43.2,
+  "lng": 141.8
  },
  {
   "no": 232,
@@ -2934,7 +4320,13 @@
   "hook": "人家に巣を作る最も身近な渡り鳥。実は激減している",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・中部",
+  "region_en": "Central Japan",
+  "region_ko": "일본 중부",
+  "region_zh": "日本中部",
+  "lat": 35.5,
+  "lng": 138.9
  },
  {
   "no": 233,
@@ -2946,7 +4338,13 @@
   "hook": "魚なのに肺で呼吸。乾いた泥の中で数年眠る",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "オーストラリア・バーネット川",
+  "region_en": "Burnett River, Australia",
+  "region_ko": "호주 버넷강",
+  "region_zh": "澳大利亚伯内特河",
+  "lat": -25.3,
+  "lng": 152.2
  },
  {
   "no": 234,
@@ -2958,7 +4356,13 @@
   "hook": "前脚も後ろ脚も翼の「四翼恐竜」。羽毛の色まで判明している",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "中国・遼寧省",
+  "region_en": "Liaoning, China",
+  "region_ko": "중국 랴오닝성",
+  "region_zh": "中国辽宁省",
+  "lat": 41.2,
+  "lng": 121.7
  },
  {
   "no": 235,
@@ -2970,7 +4374,13 @@
   "hook": "全身が鱗の哺乳類。最も密猟される哺乳類とも言われる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ベトナム",
+  "region_en": "Vietnam",
+  "region_ko": "베트남",
+  "region_zh": "越南",
+  "lat": 16.0,
+  "lng": 107.8
  },
  {
   "no": 236,
@@ -2982,7 +4392,13 @@
   "hook": "首を回してこちらを見る唯一の昆虫。メスはオスを食べる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・関東",
+  "region_en": "Kanto, Japan",
+  "region_ko": "일본 간토",
+  "region_zh": "日本关东",
+  "lat": 35.85,
+  "lng": 139.4
  },
  {
   "no": 237,
@@ -2994,7 +4410,13 @@
   "hook": "「アホウ」は誤解。何年も着陸せず海を渡る",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "伊豆諸島・鳥島",
+  "region_en": "Torishima, Izu Islands, Japan",
+  "region_ko": "이즈 제도 도리시마",
+  "region_zh": "伊豆群岛鸟岛",
+  "lat": 30.48,
+  "lng": 140.3
  },
  {
   "no": 238,
@@ -3006,7 +4428,13 @@
   "hook": "ダチョウ型恐竜。群れで走るスピード型",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "モンゴル・ゴビ砂漠",
+  "region_en": "Gobi Desert, Mongolia",
+  "region_ko": "몽골 고비 사막",
+  "region_zh": "蒙古戈壁沙漠",
+  "lat": 43.7,
+  "lng": 100.7
  },
  {
   "no": 239,
@@ -3018,7 +4446,13 @@
   "hook": "実はイヌ科。日本では「化ける」伝承の主役",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・中部地区",
+  "region_en": "Chubu, Japan",
+  "region_ko": "일본 주부 지방",
+  "region_zh": "日本中部地区",
+  "lat": 35.2,
+  "lng": 136.9
  },
  {
   "no": 240,
@@ -3030,7 +4464,13 @@
   "hook": "接点：海獣（アザラシやエイ）の漂着記録が起源という説。疫病退散の護符絵は実在する",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "熊本県沖",
+  "region_en": "Off Kumamoto, Japan",
+  "region_ko": "구마모토현 앞바다",
+  "region_zh": "熊本县近海",
+  "lat": 32.7,
+  "lng": 130.2
  },
  {
   "no": 241,
@@ -3042,7 +4482,13 @@
   "hook": "体重70t級とも言われる、最大級の陸上動物候補",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アルゼンチン・ネウケン",
+  "region_en": "Neuquén, Argentina",
+  "region_ko": "아르헨티나 네우켄",
+  "region_zh": "阿根廷内乌肯",
+  "lat": -38.95,
+  "lng": -68.07
  },
  {
   "no": 242,
@@ -3054,7 +4500,13 @@
   "hook": "暗闇でぼんやり光る、得体の知れないヘビ状の生き物。陸の発光・蛍光生物が土台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "京都の山中",
+  "region_en": "Mountains of Kyoto, Japan",
+  "region_ko": "교토의 산속",
+  "region_zh": "京都山中",
+  "lat": 35.3,
+  "lng": 135.6
  },
  {
   "no": 243,
@@ -3066,7 +4518,13 @@
   "hook": "体長17cm級、世界最長のカブトムシ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "グアドループ島",
+  "region_en": "Guadeloupe",
+  "region_ko": "과들루프",
+  "region_zh": "瓜德罗普",
+  "lat": 16.2,
+  "lng": -61.6
  },
  {
   "no": 244,
@@ -3078,7 +4536,13 @@
   "hook": "水族館の定番。温暖な海岸に暮らすペンギン",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "チリ沿岸",
+  "region_en": "Chilean Coast",
+  "region_ko": "칠레 연안",
+  "region_zh": "智利沿岸",
+  "lat": -30.0,
+  "lng": -71.8
  },
  {
   "no": 245,
@@ -3090,7 +4554,13 @@
   "hook": "ティラノサウルス以前の北米の大型肉食恐竜",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・オクラホマ州",
+  "region_en": "Oklahoma, USA",
+  "region_ko": "미국 오클라호마주",
+  "region_zh": "美国俄克拉荷马州",
+  "lat": 34.2,
+  "lng": -96.7
  },
  {
   "no": 246,
@@ -3102,7 +4572,13 @@
   "hook": "脚だけシマウマ模様の「森のキリン」。発見は1901年",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "コンゴ・イトゥリの森",
+  "region_en": "Ituri Forest, Congo",
+  "region_ko": "콩고 이투리 숲",
+  "region_zh": "刚果伊图里森林",
+  "lat": 1.4,
+  "lng": 28.6
  },
  {
   "no": 247,
@@ -3114,7 +4590,13 @@
   "hook": "日本最大級のクワガタ。かつて「黒いダイヤ」と呼ばれた",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・中部の里山",
+  "region_en": "Satoyama, Central Japan",
+  "region_ko": "일본 중부 사토야마",
+  "region_zh": "日本中部里山",
+  "lat": 35.35,
+  "lng": 138.8
  },
  {
   "no": 248,
@@ -3126,7 +4608,13 @@
   "hook": "100年以上生きる巨亀。島ごとに甲羅の形が違う",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ガラパゴス諸島",
+  "region_en": "Galápagos Islands",
+  "region_ko": "갈라파고스 제도",
+  "region_zh": "加拉帕戈斯群岛",
+  "lat": -0.83,
+  "lng": -90.3
  },
  {
   "no": 249,
@@ -3138,7 +4626,13 @@
   "hook": "最大の有袋類。サイほどの体のウォンバットの仲間",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "オーストラリア・カラボンナ湖",
+  "region_en": "Lake Callabonna, Australia",
+  "region_ko": "호주 캘러보나호",
+  "region_zh": "澳大利亚卡拉博纳湖",
+  "lat": -29.7,
+  "lng": 140.6
  },
  {
   "no": 250,
@@ -3150,7 +4644,13 @@
   "hook": "接点：実在のホワイトタイガー（ベンガルトラの白変種）。四神の西の守り神",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "中国・西安",
+  "region_en": "Xi'an, China",
+  "region_ko": "중국 시안",
+  "region_zh": "中国西安",
+  "lat": 34.26,
+  "lng": 108.94
  },
  {
   "no": 251,
@@ -3162,7 +4662,13 @@
   "hook": "細い中指で木を叩き、音で虫を探す夜の霊長類",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "マダガスカル島東部",
+  "region_en": "Eastern Madagascar",
+  "region_ko": "마다가스카르 동부",
+  "region_zh": "马达加斯加东部",
+  "lat": -15.3,
+  "lng": 50.3
  },
  {
   "no": 252,
@@ -3174,7 +4680,13 @@
   "hook": "羽毛の色（赤茶の縞模様の尾）が判明した最初の恐竜",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "中国・遼寧省",
+  "region_en": "Liaoning, China",
+  "region_ko": "중국 랴오닝성",
+  "region_zh": "中国辽宁省",
+  "lat": 41.55,
+  "lng": 121.05
  },
  {
   "no": 253,
@@ -3186,7 +4698,13 @@
   "hook": "イソギンチャクと共生。群れのトップがオスからメスへ性転換する",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "沖縄・慶良間諸島",
+  "region_en": "Kerama Islands, Okinawa",
+  "region_ko": "오키나와 케라마 제도",
+  "region_zh": "冲绳庆良间群岛",
+  "lat": 26.3,
+  "lng": 127.42
  },
  {
   "no": 254,
@@ -3198,7 +4716,13 @@
   "hook": "日本最大の水生昆虫。「水中最強のハンター」はオスが卵を守る",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・近畿の水田",
+  "region_en": "Kinki, Japan",
+  "region_ko": "일본 긴키",
+  "region_zh": "日本近畿",
+  "lat": 34.75,
+  "lng": 135.8
  },
  {
   "no": 255,
@@ -3210,7 +4734,13 @@
   "hook": "かつてオーストラリア軍と「戦争」をした鳥",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "オーストラリア内陸",
+  "region_en": "Outback, Australia",
+  "region_ko": "호주 아웃백",
+  "region_zh": "澳大利亚内陆",
+  "lat": -26.0,
+  "lng": 134.0
  },
  {
   "no": 256,
@@ -3222,7 +4752,13 @@
   "hook": "サーベルタイガーのそっくりさん。実は有袋類の仲間",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アルゼンチン",
+  "region_en": "Argentina",
+  "region_ko": "아르헨티나",
+  "region_zh": "阿根廷",
+  "lat": -33.5,
+  "lng": -64.8
  },
  {
   "no": 257,
@@ -3234,7 +4770,13 @@
   "hook": "毒を持つ数少ない霊長類。肘の毒腺を舐めてから噛む",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "バングラデシュ",
+  "region_en": "Bangladesh",
+  "region_ko": "방글라데시",
+  "region_zh": "孟加拉国",
+  "lat": 24.5,
+  "lng": 91.9
  },
  {
   "no": 258,
@@ -3246,7 +4788,13 @@
   "hook": "日本では一度絶滅し、放鳥で空に戻った鳥",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "兵庫県・豊岡市",
+  "region_en": "Toyooka, Hyogo, Japan",
+  "region_ko": "효고현 도요오카시",
+  "region_zh": "兵库县丰冈市",
+  "lat": 35.55,
+  "lng": 134.82
  },
  {
   "no": 259,
@@ -3258,7 +4806,13 @@
   "hook": "切っても切っても再生する幹細胞の塊。不老研究の主役",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・中部の渓流",
+  "region_en": "Mountain Streams, Central Japan",
+  "region_ko": "일본 중부 계류",
+  "region_zh": "日本中部溪流",
+  "lat": 35.45,
+  "lng": 137.85
  },
  {
   "no": 260,
@@ -3270,7 +4824,13 @@
   "hook": "接点：実在のカラス（ワタリガラス）と太陽信仰。三本足の烏は東アジアに広く伝わる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "和歌山県・熊野",
+  "region_en": "Kumano, Wakayama, Japan",
+  "region_ko": "와카야마현 구마노",
+  "region_zh": "和歌山县熊野",
+  "lat": 33.9,
+  "lng": 135.77
  },
  {
   "no": 261,
@@ -3282,7 +4842,13 @@
   "hook": "8の字ダンスで花の場所を伝える。刺すと自らも死ぬ針を持つ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・信州",
+  "region_en": "Shinshu, Nagano, Japan",
+  "region_ko": "나가노현 신슈",
+  "region_zh": "长野县信州",
+  "lat": 36.2,
+  "lng": 138.1
  },
  {
   "no": 262,
@@ -3294,7 +4860,13 @@
   "hook": "最古のネコとも言われる丸い体。瞳孔が丸い野生ネコ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "モンゴルの草原",
+  "region_en": "Mongolian Steppe",
+  "region_ko": "몽골 초원",
+  "region_zh": "蒙古草原",
+  "lat": 47.9,
+  "lng": 106.9
  },
  {
   "no": 263,
@@ -3306,7 +4878,13 @@
   "hook": "日本の夏の主役。角の大きさは栄養状態で変わる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本・関東の里山",
+  "region_en": "Kanto Satoyama, Japan",
+  "region_ko": "일본 간토 사토야마",
+  "region_zh": "日本关东里山",
+  "lat": 36.1,
+  "lng": 140.1
  },
  {
   "no": 264,
@@ -3318,7 +4896,13 @@
   "hook": "最大のアシカ。岩場で吠える北の海の主",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "オホーツク海",
+  "region_en": "Sea of Okhotsk",
+  "region_ko": "오호츠크해",
+  "region_zh": "鄂霍次克海",
+  "lat": 55.0,
+  "lng": 150.0
  },
  {
   "no": 265,
@@ -3330,7 +4914,13 @@
   "hook": "角の幅は3.5m超。氷河期を代表する巨大ジカ",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アイルランド",
+  "region_en": "Ireland",
+  "region_ko": "아일랜드",
+  "region_zh": "爱尔兰",
+  "lat": 53.3,
+  "lng": -8.2
  },
  {
   "no": 266,
@@ -3342,7 +4932,13 @@
   "hook": "文を組み合わせて伝える「鳥の言葉」の研究で有名",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "東京・都市部",
+  "region_en": "Urban Tokyo, Japan",
+  "region_ko": "도쿄 도시부",
+  "region_zh": "东京市区",
+  "lat": 35.72,
+  "lng": 139.78
  },
  {
   "no": 267,
@@ -3354,7 +4950,13 @@
   "hook": "葉を切り、巣でキノコを育てる「農業するアリ」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "コスタリカ",
+  "region_en": "Costa Rica",
+  "region_ko": "코스타리카",
+  "region_zh": "哥斯达黎加",
+  "lat": 10.2,
+  "lng": -84.3
  },
  {
   "no": 268,
@@ -3366,7 +4968,13 @@
   "hook": "真っ黒で、夜にしか姿を見せないクマ。黒化（メラニズム）という実在の変異が土台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "北海道・大雪山系",
+  "region_en": "Daisetsuzan, Hokkaido",
+  "region_ko": "홋카이도 다이세쓰산",
+  "region_zh": "北海道大雪山系",
+  "lat": 43.66,
+  "lng": 142.86
  },
  {
   "no": 269,
@@ -3378,7 +4986,13 @@
   "hook": "絶滅したはずが70年後に西湖で再発見された「幻の魚」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "秋田県・田沢湖",
+  "region_en": "Lake Tazawa, Akita, Japan",
+  "region_ko": "아키타현 다자와호",
+  "region_zh": "秋田县田泽湖",
+  "lat": 39.72,
+  "lng": 140.66
  },
  {
   "no": 270,
@@ -3390,7 +5004,13 @@
   "hook": "接点：大江山の鉱山と山賊集団が「鬼」と呼ばれた背景。鬼伝説の実在の舞台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "京都府・大江山",
+  "region_en": "Mt. Oe, Kyoto, Japan",
+  "region_ko": "교토부 오에산",
+  "region_zh": "京都府大江山",
+  "lat": 35.47,
+  "lng": 135.15
  },
  {
   "no": 271,
@@ -3402,7 +5022,13 @@
   "hook": "体の割に耳が最大級。砂漠で水なしでも生きられる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アルジェリア・サハラ",
+  "region_en": "Algerian Sahara",
+  "region_ko": "알제리 사하라",
+  "region_zh": "阿尔及利亚撒哈拉",
+  "lat": 24.0,
+  "lng": 9.6
  },
  {
   "no": 272,
@@ -3414,7 +5040,13 @@
   "hook": "史上最大級の陸上哺乳類。角のない巨大なサイの仲間",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "パキスタン・バルチスタン",
+  "region_en": "Balochistan, Pakistan",
+  "region_ko": "파키스탄 발루치스탄",
+  "region_zh": "巴基斯坦俾路支省",
+  "lat": 29.2,
+  "lng": 66.8
  },
  {
   "no": 273,
@@ -3426,7 +5058,13 @@
   "hook": "体が青く光るイカ。富山湾の春の使者",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "富山湾",
+  "region_en": "Toyama Bay, Japan",
+  "region_ko": "도야마만",
+  "region_zh": "富山湾",
+  "lat": 36.9,
+  "lng": 137.3
  },
  {
   "no": 274,
@@ -3438,7 +5076,13 @@
   "hook": "数十万匹の軍隊で行軍し、通った跡のすべてを食べ尽くす",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アマゾン熱帯雨林",
+  "region_en": "Amazon Rainforest",
+  "region_ko": "아마존 열대우림",
+  "region_zh": "亚马逊热带雨林",
+  "lat": -3.3,
+  "lng": -64.7
  },
  {
   "no": 275,
@@ -3450,7 +5094,13 @@
   "hook": "「雪の妖精」。北海道の冬に現れる白い小鳥",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "北海道",
+  "region_en": "Hokkaido, Japan",
+  "region_ko": "홋카이도",
+  "region_zh": "北海道",
+  "lat": 43.35,
+  "lng": 142.2
  },
  {
   "no": 276,
@@ -3462,7 +5112,13 @@
   "hook": "舌は60cm。1日にアリを3万匹食べる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "ブラジル・セラード",
+  "region_en": "Cerrado, Brazil",
+  "region_ko": "브라질 세라도",
+  "region_zh": "巴西塞拉多",
+  "lat": -15.8,
+  "lng": -47.9
  },
  {
   "no": 277,
@@ -3474,7 +5130,13 @@
   "hook": "日本最大のガ。与那国島の夜に舞う巨大な翅",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "沖縄県・与那国島",
+  "region_en": "Yonaguni Island, Japan",
+  "region_ko": "오키나와 요나구니섬",
+  "region_zh": "冲绳与那国岛",
+  "lat": 24.47,
+  "lng": 123.0
  },
  {
   "no": 278,
@@ -3486,7 +5148,13 @@
   "hook": "クローン技術で一度だけ「復活」した絶滅動物",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "スペイン・ピレネー山脈",
+  "region_en": "Spanish Pyrenees",
+  "region_ko": "스페인 피레네",
+  "region_zh": "西班牙比利牛斯山脉",
+  "lat": 42.65,
+  "lng": -0.06
  },
  {
   "no": 279,
@@ -3498,7 +5166,13 @@
   "hook": "砂漠の最小ネコ。水をほとんど飲まずに生きる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アラビア砂漠",
+  "region_en": "Arabian Desert",
+  "region_ko": "아라비아 사막",
+  "region_zh": "阿拉伯沙漠",
+  "lat": 24.0,
+  "lng": 45.0
  },
  {
   "no": 280,
@@ -3510,7 +5184,13 @@
   "hook": "接点：長寿の飼い猫と、尾が二つに分かれて見える実在の猫の姿にまつわる民俗",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "江戸（東京）",
+  "region_en": "Edo (Tokyo), Japan",
+  "region_ko": "에도(도쿄)",
+  "region_zh": "江户（东京）",
+  "lat": 35.685,
+  "lng": 139.76
  },
  {
   "no": 281,
@@ -3522,7 +5202,13 @@
   "hook": "日本で見つかった首長竜。映画のモデルにもなった",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "福島県いわき市",
+  "region_en": "Iwaki, Fukushima, Japan",
+  "region_ko": "후쿠시마현 이와키시",
+  "region_zh": "福岛县磐城市",
+  "lat": 36.9,
+  "lng": 140.9
  },
  {
   "no": 282,
@@ -3534,7 +5220,13 @@
   "hook": "耳の房が目立つ砂漠のネコ。鳥を空中で叩き落とす",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "インド・ラジャスタン",
+  "region_en": "Rajasthan, India",
+  "region_ko": "인도 라자스탄",
+  "region_zh": "印度拉贾斯坦邦",
+  "lat": 27.2,
+  "lng": 73.5
  },
  {
   "no": 283,
@@ -3546,7 +5238,13 @@
   "hook": "日本近海にいたアシカ。最後の確認は1970年代",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "隠岐諸島",
+  "region_en": "Oki Islands, Japan",
+  "region_ko": "오키 제도",
+  "region_zh": "隐岐群岛",
+  "lat": 36.25,
+  "lng": 133.3
  },
  {
   "no": 284,
@@ -3558,7 +5256,13 @@
   "hook": "日本に渡来する最大級のワシ。冬の北海道の空の王者",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "北海道・羅臼",
+  "region_en": "Rausu, Hokkaido",
+  "region_ko": "홋카이도 라우스",
+  "region_zh": "北海道罗臼",
+  "lat": 44.02,
+  "lng": 145.19
  },
  {
   "no": 285,
@@ -3570,7 +5274,13 @@
   "hook": "背中の帆を持つが恐竜ではない。哺乳類の遠い親戚",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・テキサス州レッドベッド",
+  "region_en": "Red Beds, Texas, USA",
+  "region_ko": "미국 텍사스 레드베즈",
+  "region_zh": "美国得克萨斯州红层",
+  "lat": 33.9,
+  "lng": -98.5
  },
  {
   "no": 286,
@@ -3582,7 +5292,13 @@
   "hook": "パンチの加速は銃弾級。目には12種類の色覚センサー",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "瀬戸内海",
+  "region_en": "Seto Inland Sea, Japan",
+  "region_ko": "세토 내해",
+  "region_zh": "濑户内海",
+  "lat": 34.2,
+  "lng": 134.2
  },
  {
   "no": 287,
@@ -3594,7 +5310,13 @@
   "hook": "南米原産の攻撃的なアリ。日本の港でも発見されニュースになった",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・テキサス州オースティン",
+  "region_en": "Austin, Texas, USA",
+  "region_ko": "미국 텍사스 오스틴",
+  "region_zh": "美国得克萨斯州奥斯汀",
+  "lat": 30.27,
+  "lng": -97.74
  },
  {
   "no": 288,
@@ -3606,7 +5328,13 @@
   "hook": "雷に7回打たれて生還した男。特殊能力は「雷耐性」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・バージニア州シェナンドー",
+  "region_en": "Shenandoah, Virginia, USA",
+  "region_ko": "미국 버지니아 셰넌도어",
+  "region_zh": "美国弗吉尼亚州谢南多厄",
+  "lat": 38.3,
+  "lng": -78.9
  },
  {
   "no": 289,
@@ -3618,7 +5346,13 @@
   "hook": "高度10,160mから落ちて生還。「落下耐性」の世界記録",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "チェコ・スルプスカー・カメニツェ",
+  "region_en": "Srbská Kamenice, Czechia",
+  "region_ko": "체코 스릅스카 카메니체",
+  "region_zh": "捷克斯尔布斯卡卡梅尼采",
+  "lat": 50.82,
+  "lng": 14.35
  },
  {
   "no": 290,
@@ -3630,7 +5364,13 @@
   "hook": "接点：空を漂う白い布の姿は、実在のエイ（オニイトマキエイ）のシルエットが起源という説",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "鹿児島県",
+  "region_en": "Kagoshima, Japan",
+  "region_ko": "가고시마현",
+  "region_zh": "鹿儿岛县",
+  "lat": 31.4,
+  "lng": 130.9
  },
  {
   "no": 291,
@@ -3642,7 +5382,13 @@
   "hook": "どんな拘束からも脱出した脱出王。「拘束耐性」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・ニューヨーク市",
+  "region_en": "New York City, USA",
+  "region_ko": "미국 뉴욕시",
+  "region_zh": "美国纽约市",
+  "lat": 40.72,
+  "lng": -74.0
  },
  {
   "no": 292,
@@ -3654,7 +5400,13 @@
   "hook": "氷水に2時間近く浸かるアイスマン。体温調節が異常値",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "オランダ",
+  "region_en": "Netherlands",
+  "region_ko": "네덜란드",
+  "region_zh": "荷兰",
+  "lat": 52.1,
+  "lng": 5.3
  },
  {
   "no": 293,
@@ -3666,7 +5418,13 @@
   "hook": "頭に角を持つイルカ。イッカクの牙と、交雑個体「ナールガ」の実在確認が土台",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "日本南方沖",
+  "region_en": "South of Japan",
+  "region_ko": "일본 남쪽 앞바다",
+  "region_zh": "日本南方近海",
+  "lat": 32.0,
+  "lng": 139.0
  },
  {
   "no": 294,
@@ -3678,7 +5436,13 @@
   "hook": "一度見た街並みを細部まで描く「人間カメラ」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "英国・ロンドン",
+  "region_en": "London, UK",
+  "region_ko": "영국 런던",
+  "region_zh": "英国伦敦",
+  "lat": 51.5,
+  "lng": -0.12
  },
  {
   "no": 295,
@@ -3690,7 +5454,13 @@
   "hook": "ギネス記録を600以上狩り続けた男。特殊能力は「記録を狩ること」",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・ニューヨーク市クイーンズ",
+  "region_en": "Queens, New York, USA",
+  "region_ko": "미국 뉴욕 퀸스",
+  "region_zh": "美国纽约皇后区",
+  "lat": 40.75,
+  "lng": -73.87
  },
  {
   "no": 296,
@@ -3702,7 +5472,13 @@
   "hook": "身長272cm。実在した巨人",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・イリノイ州アルトン",
+  "region_en": "Alton, Illinois, USA",
+  "region_ko": "미국 일리노이 알턴",
+  "region_zh": "美国伊利诺伊州奥尔顿",
+  "lat": 38.9,
+  "lng": -90.18
  },
  {
   "no": 297,
@@ -3714,7 +5490,13 @@
   "hook": "デッドリフト501kg。人間の体で0.5トンを持ち上げる",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "アイスランド・レイキャビク",
+  "region_en": "Reykjavík, Iceland",
+  "region_ko": "아이슬란드 레이캬비크",
+  "region_zh": "冰岛雷克雅未克",
+  "lat": 64.15,
+  "lng": -21.94
  },
  {
   "no": 298,
@@ -3729,7 +5511,13 @@
   "hook_zh": "最高时速44.72公里，双足行走的地球最速",
   "status": "scheduled",
   "date": "2026-12-04",
-  "youtube_url": "https://youtu.be/3e7xetl6Y5U"
+  "youtube_url": "https://youtu.be/3e7xetl6Y5U",
+  "region_ja": "ジャマイカ",
+  "region_en": "Jamaica",
+  "region_ko": "자메이카",
+  "region_zh": "牙买加",
+  "lat": 18.4,
+  "lng": -77.6
  },
  {
   "no": 299,
@@ -3741,7 +5529,13 @@
   "hook": "人類で初めて地球以外の天体に降り立った男。「到達距離」が異常値",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "米・オハイオ州ワパコネタ",
+  "region_en": "Wapakoneta, Ohio, USA",
+  "region_ko": "미국 오하이오 와파코네타",
+  "region_zh": "美国俄亥俄州瓦帕科内塔",
+  "lat": 40.57,
+  "lng": -84.19
  },
  {
   "no": 300,
@@ -3753,6 +5547,12 @@
   "hook": "最終回特例：図鑑の最後に載るのは、図鑑を作った生き物自身",
   "status": "planned",
   "date": null,
-  "youtube_url": null
+  "youtube_url": null,
+  "region_ja": "東アフリカ・大地溝帯",
+  "region_en": "Great Rift Valley, Africa",
+  "region_ko": "동아프리카 대지구대",
+  "region_zh": "东非大裂谷",
+  "lat": 0.3,
+  "lng": 36.0
  }
 ]

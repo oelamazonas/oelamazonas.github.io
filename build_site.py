@@ -30,6 +30,17 @@ SEO（2026-12-01 追加）:
 - JSON-LD（WebSite + ItemList、公開中のみ）を各言語ページに埋め込む。
 - sitemap.xml（4言語 + privacy）と robots.txt（sitemap 明記）を生成する。
 
+マップモード（2026-12-01 追加）:
+- 各言語トップページ右上に「図鑑／マップ」モード切替トグル（言語スイッチャーと並置）。
+- マップは Leaflet.js（CDN）+ CARTO dark basemap。ピンは全300体分。
+- 地域データは episodes.json の region_ja/en/ko/zh + lat/lng（全300件整備済み）。
+- マップ用データ（MAP_DATA）は {no, lat, lng} のみで、名前・フックは一切含めない。
+  region ラベルは生成時点で公開中の分だけ付ける。未公開のポップアップは
+  「？？？」＋分類＋公開日＋ティーザーのみ（地域名も出さない。ヒントはピンの位置だけ）。
+  公開判定はカードと同じ eff()（閲覧日ベース）で、公開日を過ぎればピンの中身も
+  再生成なしで自動的に本名表示に切り替わる（名前・フックは EPISODES 側から引く）。
+- 密集対策に Leaflet.markercluster を使用（世界観デザインの丸バッジ＋件数）。
+
 デザイン（2026-12-01 リニューアル）:
   80年代アメリカ映画ポスター×アメコミ。深海の紺黒に黄・赤・シアンのポップ3色、
   ロゴ風タイトル（金属グラデーション＋太い縁取り＋ハードシャドウ）、
@@ -100,7 +111,9 @@ LANGS = {
         "search_aria": "名前で検索",
         "foot_yt": "YouTubeチャンネル", "foot_privacy": "プライバシーポリシー",
         "itemlist_name": "公開中のクリーチャー一覧",
+        "mode_zukan": "図鑑", "mode_map": "マップ",
         "js": {
+            "map_detail": "図鑑ページへ", "map_watch": "▶ 動画を見る",
             "all": "すべて",
             "teaser": "その正体は、公開日の18:00に明かされる――乞うご期待！",
             "empty": "見つかりませんでした。別の名前や分類で探してみてください。",
@@ -124,7 +137,9 @@ LANGS = {
         "search_aria": "Search by name",
         "foot_yt": "YouTube Channel", "foot_privacy": "Privacy Policy",
         "itemlist_name": "Published Creatures",
+        "mode_zukan": "Zukan", "mode_map": "Map",
         "js": {
+            "map_detail": "View entry", "map_watch": "▶ Watch video",
             "all": "All",
             "teaser": "Its identity will be revealed at 18:00 on release day — stay tuned!",
             "empty": "No matches found. Try another name or category.",
@@ -148,7 +163,9 @@ LANGS = {
         "search_aria": "이름으로 검색",
         "foot_yt": "YouTube 채널", "foot_privacy": "개인정보 처리방침",
         "itemlist_name": "공개 중인 크리처 목록",
+        "mode_zukan": "도감", "mode_map": "지도",
         "js": {
+            "map_detail": "도감 페이지로", "map_watch": "▶ 영상 보기",
             "all": "전체",
             "teaser": "그 정체는 공개일 18:00에 밝혀진다―― 기대하시라!",
             "empty": "찾을 수 없습니다. 다른 이름이나 분류로 검색해 보세요.",
@@ -172,7 +189,9 @@ LANGS = {
         "search_aria": "按名称搜索",
         "foot_yt": "YouTube频道", "foot_privacy": "隐私政策",
         "itemlist_name": "已发布生物列表",
+        "mode_zukan": "图鉴", "mode_map": "地图",
         "js": {
+            "map_detail": "查看图鉴页", "map_watch": "▶ 观看视频",
             "all": "全部",
             "teaser": "它的真面目将在发布日18:00揭晓——敬请期待！",
             "empty": "没有找到。请换个名称或分类试试。",
@@ -232,6 +251,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <style>
   :root{
     --bg:#04060f; --bg2:#081026; --panel:#0d173a; --panel2:#080f26;
@@ -253,8 +274,10 @@ TEMPLATE = r"""<!DOCTYPE html>
   a{color:inherit;}
   ::selection{background:var(--yellow); color:#191100;}
 
-  /* ===== 言語スイッチャー ===== */
-  .lang-switch{position:absolute; top:14px; right:14px; z-index:5; display:flex; gap:6px;}
+  /* ===== 右上コントロール（言語＋モード切替） ===== */
+  .top-controls{position:absolute; top:14px; right:14px; z-index:20; display:flex;
+    flex-direction:column; align-items:flex-end; gap:8px;}
+  .lang-switch{display:flex; gap:6px;}
   .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
     padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
     color:var(--muted); box-shadow:3px 3px 0 #000; text-decoration:none;}
@@ -262,7 +285,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   .lang-switch a.on{background:var(--yellow); color:#191100;}
 
   /* ===== ヒーロー：映画ポスター ===== */
-  header{position:relative; overflow:hidden; padding:54px 20px 40px; text-align:center;
+  header{position:relative; overflow:hidden; padding:96px 20px 40px; text-align:center;
     background:
       repeating-conic-gradient(from -90deg at 50% -12%, rgba(255,210,63,.07) 0deg 6deg, transparent 6deg 13deg),
       radial-gradient(ellipse at 50% -10%, rgba(47,196,255,.20), transparent 55%),
@@ -375,15 +398,73 @@ TEMPLATE = r"""<!DOCTYPE html>
   .card.planned{opacity:.6;}
   .empty{grid-column:1/-1; text-align:center; color:var(--muted); padding:44px 0;}
 
+  /* ===== モード切替トグル ===== */
+  .mode-toggle{display:flex; border:3px solid #000; border-radius:10px; overflow:hidden;
+    box-shadow:4px 4px 0 #000; background:var(--panel2);}
+  .mt-btn{font-family:var(--pop); font-weight:800; font-size:.88rem; letter-spacing:.05em;
+    padding:8px 18px; background:transparent; color:var(--muted); border:0; cursor:pointer;
+    min-height:40px;}
+  .mt-btn + .mt-btn{border-left:3px solid #000;}
+  .mt-btn.on{background:var(--yellow); color:#191100;}
+
+  /* ===== マップモード ===== */
+  #mapwrap{margin-top:20px;}
+  #map{height:min(70vh,640px); min-height:420px; border:3px solid #000; border-radius:12px;
+    box-shadow:8px 8px 0 rgba(0,0,0,.55); background:#05070f; z-index:1;}
+  .leaflet-container{font-family:inherit; background:#05070f;}
+  .map-fallback{display:flex; align-items:center; justify-content:center; height:100%;
+    min-height:420px; color:var(--muted); font-family:var(--pop); font-weight:800;
+    padding:20px; text-align:center;}
+  .pin-wrap,.cluster-wrap{background:transparent; border:0;}
+  .pin{width:32px; height:32px; border-radius:50%; border:2.5px solid #000;
+    display:flex; align-items:center; justify-content:center; font-family:var(--pop);
+    font-weight:800; font-size:.68rem; box-shadow:2px 2px 0 rgba(0,0,0,.6); cursor:pointer;}
+  .pin-live{background:var(--yellow); color:#191100;}
+  .pin-soon{background:#39466e; color:var(--yellow);}
+  .cluster-badge{width:46px; height:46px; border-radius:50%; background:var(--cyan);
+    border:3px solid #000; box-shadow:3px 3px 0 #000; display:flex; align-items:center;
+    justify-content:center; font-family:var(--pop); font-weight:800; color:#03141d;
+    font-size:1rem;}
+  .cz-popup .leaflet-popup-content-wrapper{background:var(--panel); color:var(--text);
+    border:3px solid #000; border-radius:12px; box-shadow:6px 6px 0 rgba(0,0,0,.6);}
+  .cz-popup .leaflet-popup-content{margin:13px 15px; line-height:1.55; font-size:.9rem;}
+  .cz-popup .leaflet-popup-tip{background:var(--panel); border:2px solid #000;}
+  .cz-popup a.leaflet-popup-close-button{color:var(--text); font-size:22px;
+    width:34px; height:34px; line-height:30px; padding:0; z-index:10;}
+  .pop-thumb{display:block; width:100%; border-radius:8px; aspect-ratio:16/9; object-fit:cover;
+    background:#05070f;}
+  .pop-thumb-ph{aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;
+    border-radius:8px; background:#060b1e; font-family:var(--display); font-size:1.6rem;
+    font-weight:900; letter-spacing:.12em; color:transparent; -webkit-text-stroke:1.5px var(--yellow);}
+  .pop-no{display:inline-block; font-family:var(--pop); font-size:.7rem; font-weight:800;
+    letter-spacing:.08em; color:#191100; background:var(--yellow); border:2px solid #000;
+    border-radius:5px; box-shadow:2px 2px 0 #000; padding:2px 8px; transform:rotate(-4deg);
+    margin-top:10px;}
+  .pop-name{font-size:1.08rem; font-weight:900; line-height:1.35; margin-top:7px;}
+  .pop-cat{display:inline-block; font-size:.7rem; font-weight:800; color:var(--yellow);
+    border:2px solid rgba(255,210,63,.55); padding:1px 8px; border-radius:6px; margin-top:6px;}
+  .pop-region{color:var(--cyan); font-size:.82rem; font-weight:700; margin-top:7px;}
+  .pop-hook{font-size:.85rem; color:var(--muted); margin-top:6px;}
+  .pop-badges{margin-top:8px;}
+  .pop-btns{display:flex; gap:8px; margin-top:11px;}
+  .pop-btn{flex:1; display:flex; align-items:center; justify-content:center; min-height:46px;
+    text-align:center; font-family:var(--pop); font-weight:800; font-size:.85rem;
+    text-decoration:none; padding:10px 8px; border-radius:9px; border:2.5px solid #000;
+    box-shadow:3px 3px 0 #000;}
+  .pop-btn.detail{background:var(--panel2); color:var(--cyan);}
+  .pop-btn.watch{background:linear-gradient(180deg,#ff5a3c,#e8232a); color:#fff;}
+
   footer{border-top:4px solid var(--yellow); background:#05070f;
     padding:28px 16px 40px; text-align:center; color:var(--muted); font-size:.85rem;}
   footer a{color:var(--cyan); text-decoration:none; font-weight:700;}
   footer .links{display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;}
 
   @media (max-width:640px){
-    header{padding:40px 16px 30px;}
-    .lang-switch{top:10px; right:10px; gap:5px;}
+    header{padding:108px 16px 30px;}
+    .top-controls{top:10px; right:10px; gap:6px;}
+    .lang-switch{gap:5px;}
     .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
+    .mt-btn{font-size:.8rem; padding:6px 13px; min-height:36px;}
     .logo{font-size:.72rem; letter-spacing:.22em; padding:5px 12px 5px 15px;}
     h1{font-size:clamp(25px,8.4vw,72px); -webkit-text-stroke:1.5px #140a00;
       filter:drop-shadow(3px 3px 0 rgba(0,0,0,.92)) drop-shadow(7px 7px 0 rgba(255,65,54,.38));}
@@ -407,12 +488,20 @@ TEMPLATE = r"""<!DOCTYPE html>
     .name{font-size:.98rem;}
     .hook{font-size:.78rem;}
     .badge{font-size:.66rem; padding:2px 8px;}
+    #map{height:70vh; min-height:460px;}
+    .cz-popup .leaflet-popup-content{margin:11px 12px;}
   }
 </style>
 </head>
 <body>
 <header>
-  <nav class="lang-switch" aria-label="Language">%%LANG_SWITCH%%</nav>
+  <div class="top-controls">
+    <nav class="lang-switch" aria-label="Language">%%LANG_SWITCH%%</nav>
+    <div class="mode-toggle" role="group" aria-label="View mode">
+      <button type="button" class="mt-btn on" id="modeZukan">▦ %%MODE_ZUKAN%%</button>
+      <button type="button" class="mt-btn" id="modeMap">📍 %%MODE_MAP%%</button>
+    </div>
+  </div>
   <div class="logo">WORLD CREATURE ZUKAN</div>
   <h1>%%H1%%</h1>
   <p class="catch">%%CATCH%%</p>
@@ -428,11 +517,14 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
 </header>
 <main>
-  <div class="controls">
+  <div class="controls" id="controls">
     <input class="search" id="q" type="search" placeholder="%%SEARCH_PH%%" aria-label="%%SEARCH_ARIA%%">
     <div class="chips" id="chips"></div>
   </div>
   <div class="grid" id="grid"></div>
+  <div id="mapwrap" hidden>
+    <div id="map"></div>
+  </div>
 </main>
 <footer>
   <div class="links">
@@ -442,8 +534,11 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
   <div>© %%SITE_NAME%%</div>
 </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 const EPISODES = %%DATA%%;
+const MAP_DATA = %%MAP_DATA%%;
 const DETAIL_SUFFIX = "%%DETAIL_SUFFIX%%";
 const S = %%STRINGS%%;
 const CHIP_DEFS = %%CHIPS%%;
@@ -529,6 +624,112 @@ function renderStats(){
 
 document.getElementById("q").addEventListener("input", ev => { curQuery = ev.target.value.trim(); render(); });
 renderChips(); renderStats(); render();
+
+/* ===== マップモード（世界クリーチャーマップ） =====
+   MAP_DATA は {no, lat, lng} のみ（+公開中のみ region）。
+   名前・フックは EPISODES 側から引き、公開判定はカードと同じ eff() を使う。
+   未公開のポップアップには本名・フック・地域名を一切出さない。 */
+const EP_BY_NO = {};
+EPISODES.forEach(e => { EP_BY_NO[e.no] = e; });
+let mapObj = null;
+
+function badgeHtml(e){
+  const st = eff(e);
+  if (st === "live") return '<span class="badge b-live">' + esc(S.badge_live) + '</span>';
+  if (st === "soon") return '<span class="badge b-soon">' + esc(S.soon_fmt.replace("{d}", fmtDate(e.date))) + '</span>';
+  if (st === "making") return '<span class="badge b-making">' + esc(S.badge_making + (e.date ? S.making_suffix.replace("{d}", fmtDate(e.date)) : "")) + '</span>';
+  return '<span class="badge b-planned">' + esc(S.badge_planned) + '</span>';
+}
+
+function popupHtml(c){
+  const e = EP_BY_NO[c.no];
+  if (!e) return "";
+  const st = eff(e);
+  const no = "No." + String(e.no).padStart(3, "0");
+  if (st === "live"){
+    let h = '<img class="pop-thumb" loading="lazy" src="https://i.ytimg.com/vi/' + ytId(e.youtube_url) + '/hqdefault.jpg" alt="' + esc(e.name) + '">';
+    h += '<span class="pop-no">' + no + '</span>';
+    h += '<div class="pop-name">' + esc(e.name) + '</div>';
+    h += '<span class="pop-cat">' + esc(e.category) + '</span>';
+    if (c.region) h += '<div class="pop-region">📍 ' + esc(c.region) + '</div>';
+    if (e.hook) h += '<p class="pop-hook">' + esc(e.hook) + '</p>';
+    h += '<div class="pop-btns">';
+    if (e.detail) h += '<a class="pop-btn detail" href="creature/' + String(e.no).padStart(3, "0") + DETAIL_SUFFIX + '.html">' + esc(S.map_detail) + '</a>';
+    h += '<a class="pop-btn watch" href="' + e.youtube_url + '" target="_blank" rel="noopener">' + esc(S.map_watch) + '</a>';
+    h += '</div>';
+    return h;
+  }
+  /* 未公開：？？？＋分類＋公開日バッジ＋ティーザーのみ（リンク・地域名なし） */
+  let h = '<div class="pop-thumb-ph">？？？</div>';
+  h += '<span class="pop-no">' + no + '</span>';
+  h += '<div class="pop-name">？？？</div>';
+  h += '<span class="pop-cat">' + esc(e.category) + '</span>';
+  h += '<div class="pop-badges badges">' + badgeHtml(e) + '</div>';
+  h += '<p class="pop-hook">' + esc(S.teaser) + '</p>';
+  return h;
+}
+
+function initMap(){
+  if (mapObj) return;
+  const el = document.getElementById("map");
+  if (typeof L === "undefined"){
+    el.innerHTML = '<div class="map-fallback">MAP — https://world-creature-zukan.github.io/</div>';
+    return;
+  }
+  mapObj = L.map("map", {
+    center: [22, 10], zoom: 2, minZoom: 2, maxZoom: 11,
+    worldCopyJump: true, tap: true, dragging: true,
+    touchZoom: true, doubleClickZoom: true, scrollWheelZoom: true,
+    zoomSnap: 0.25, wheelPxPerZoomLevel: 90
+  });
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+    subdomains: "abcd", maxZoom: 19
+  }).addTo(mapObj);
+  let layer;
+  if (L.markerClusterGroup){
+    layer = L.markerClusterGroup({
+      maxClusterRadius: 55, spiderfyOnMaxZoom: true, showCoverageOnHover: false,
+      zoomToBoundsOnClick: true,
+      iconCreateFunction: cluster => L.divIcon({
+        html: '<div class="cluster-badge">' + cluster.getChildCount() + '</div>',
+        className: "cluster-wrap", iconSize: [46, 46]
+      })
+    });
+  } else {
+    layer = L.layerGroup();
+  }
+  MAP_DATA.forEach(c => {
+    const e = EP_BY_NO[c.no];
+    if (!e) return;
+    const live = eff(e) === "live";
+    const icon = L.divIcon({
+      className: "pin-wrap",
+      html: '<div class="pin ' + (live ? "pin-live" : "pin-soon") + '">' + (live ? e.no : "?") + '</div>',
+      iconSize: [32, 32], iconAnchor: [16, 16]
+    });
+    const marker = L.marker([c.lat, c.lng], { icon: icon, title: live ? e.name : "？？？" });
+    marker.bindPopup(() => popupHtml(c), { maxWidth: 300, className: "cz-popup", closeButton: true });
+    layer.addLayer(marker);
+  });
+  layer.addTo(mapObj);
+}
+
+function setMode(m){
+  const isMap = (m === "map");
+  document.getElementById("modeZukan").classList.toggle("on", !isMap);
+  document.getElementById("modeMap").classList.toggle("on", isMap);
+  document.getElementById("controls").style.display = isMap ? "none" : "";
+  document.getElementById("grid").style.display = isMap ? "none" : "";
+  const wrap = document.getElementById("mapwrap");
+  wrap.hidden = !isMap;
+  if (isMap){
+    initMap();
+    if (mapObj) setTimeout(() => mapObj.invalidateSize(), 60);
+  }
+}
+document.getElementById("modeZukan").addEventListener("click", () => setMode("zukan"));
+document.getElementById("modeMap").addEventListener("click", () => setMode("map"));
 </script>
 </body>
 </html>
@@ -592,6 +793,27 @@ def episode_view(e, lang):
 def is_live(e, today):
     return bool(e.get("youtube_url")) and (
         e["status"] == "published" or (e.get("date") and e["date"] <= today))
+
+
+def region_of(e, lang):
+    if lang == "ja":
+        return e.get("region_ja") or ""
+    return e.get(f"region_{lang}") or e.get("region_ja") or ""
+
+
+def map_data(episodes, lang, today):
+    """マップ用データ。{no, lat, lng} のみを基本とし、名前・フックは一切含めない。
+    region ラベルは生成時点で公開中の分だけ付ける（未公開分の地域名は出さない）。
+    未公開分は座標と No. だけが分かり、本名とは紐づかない形にする。"""
+    out = []
+    for e in episodes:
+        if e.get("lat") is None or e.get("lng") is None:
+            continue
+        rec = {"no": e["no"], "lat": e["lat"], "lng": e["lng"]}
+        if is_live(e, today):
+            rec["region"] = region_of(e, lang)
+        out.append(rec)
+    return out
 
 
 def build_jsonld(episodes, lang, today):
@@ -664,6 +886,9 @@ def build_page(episodes, lang, today):
         "%%FOOT_YT%%": L["foot_yt"],
         "%%FOOT_PRIVACY%%": L["foot_privacy"],
         "%%DETAIL_SUFFIX%%": DETAIL_SUFFIX[lang],
+        "%%MODE_ZUKAN%%": L["mode_zukan"],
+        "%%MODE_MAP%%": L["mode_map"],
+        "%%MAP_DATA%%": json.dumps(map_data(episodes, lang, today), ensure_ascii=False),
         "%%DATA%%": json.dumps([episode_view(e, lang) for e in episodes], ensure_ascii=False),
         "%%STRINGS%%": json.dumps(strings, ensure_ascii=False),
         "%%CHIPS%%": json.dumps(chips, ensure_ascii=False),

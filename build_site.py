@@ -31,13 +31,14 @@ TEMPLATE = r"""<!DOCTYPE html>
   *{box-sizing:border-box; margin:0; padding:0;}
   body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%,var(--bg) 100%);
     color:var(--text); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",
-    "Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif; line-height:1.6;}
+    "Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif; line-height:1.6;
+    overflow-x:hidden;}
   a{color:inherit;}
   header{padding:56px 20px 30px; text-align:center;
     background:radial-gradient(ellipse at 50% -20%, rgba(55,200,255,.18), transparent 60%),
                radial-gradient(ellipse at 85% 0%, rgba(255,94,138,.14), transparent 55%);}
   .logo{font-size:.85rem; letter-spacing:.35em; color:var(--accent3); font-weight:700;}
-  h1{font-size:clamp(2.2rem,7vw,4rem); font-weight:900; letter-spacing:.04em; line-height:1.15;
+  h1{font-size:clamp(26px,8.4vw,64px); font-weight:900; letter-spacing:.02em; line-height:1.15; white-space:nowrap;
     background:linear-gradient(92deg,#ffd23f 5%,#ff8a3f 35%,#ff5e8a 65%,#b06bff 100%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
     text-shadow:none; margin:.15em 0 .1em;}
@@ -93,6 +94,26 @@ TEMPLATE = r"""<!DOCTYPE html>
   footer{border-top:1px solid var(--line); padding:28px 16px 40px; text-align:center; color:var(--muted); font-size:.85rem;}
   footer a{color:var(--accent3); text-decoration:none;}
   footer .links{display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;}
+  @media (max-width:640px){
+    header{padding:40px 16px 24px;}
+    .logo{font-size:.78rem; letter-spacing:.28em;}
+    .catch{white-space:nowrap; font-size:clamp(1rem,4.8vw,1.5rem);}
+    .sub{text-align:left; font-size:15px; line-height:1.9;}
+    .cta{gap:10px;}
+    .btn{padding:11px 20px; font-size:.9rem;}
+    .stats{flex-wrap:nowrap; gap:8px; padding:0 4px;}
+    .stat{flex:1 1 0; min-width:0; padding:10px 4px; border-radius:12px;}
+    .stat .num{font-size:clamp(1.05rem,5.4vw,1.7rem); white-space:nowrap;}
+    .stat .lbl{font-size:11px; white-space:nowrap; letter-spacing:.05em;}
+    main{padding:20px 12px 56px;}
+    .chip{padding:5px 11px; font-size:.8rem;}
+    .grid{grid-template-columns:repeat(2,1fr); gap:10px;}
+    .thumb-ph{font-size:1.7rem;}
+    .body{padding:10px 11px 12px; gap:5px;}
+    .name{font-size:.98rem;}
+    .hook{font-size:.78rem;}
+    .badge{font-size:.66rem; padding:2px 8px;}
+  }
 </style>
 </head>
 <body>

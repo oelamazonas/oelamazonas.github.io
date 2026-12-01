@@ -3,6 +3,7 @@
 
 使い方: python3 build_site.py
 生成物: index.html（日本語）/ en.html / ko.html / zh.html / sitemap.xml / robots.txt
+        creature/NNN[-lang].html（クリーチャー個別ページ×4言語）
 - episodes.json を編集したら、このスクリプトを実行すると全ページが再生成される。
 - 公開中／公開予定の表示判定は、閲覧者のブラウザ側で「閲覧日」と各話の公開日を
   比較して行うため、予約分は公開日を過ぎると自動でリンク表示に切り替わる。
@@ -35,6 +36,7 @@ SEO（2026-12-01 追加）:
   サンバースト＋ハーフトーン、太枠＋ベタ影のカード、傾けたステッカー風No.バッジ。
 """
 import datetime
+import html as html_lib
 import json
 import os
 
@@ -180,6 +182,27 @@ LANGS = {
             "date_fmt": "{m}月{d}日",
         },
     },
+}
+
+# ===== クリーチャー個別ページ（SEO施策・2026-12-01追加） =====
+# 対象は公開中＋公開予定＋制作中のみ。制作予定（planned）はページを作らない
+# （薄いページの量産回避）。ステータスが進めば再生成で自動的に増える。
+DETAIL_STATUSES = ("published", "scheduled", "in_production")
+DETAIL_SUFFIX = {"ja": "", "en": "-en", "ko": "-ko", "zh": "-zh"}
+
+DETAIL_STRINGS = {
+    "ja": {"watch": "▶ YouTubeで動画を見る", "date": "公開日",
+           "prev": "← 前のクリーチャー", "next": "次のクリーチャー →",
+           "back": "図鑑トップへ戻る"},
+    "en": {"watch": "▶ Watch on YouTube", "date": "Release date",
+           "prev": "← Previous creature", "next": "Next creature →",
+           "back": "Back to the Zukan top"},
+    "ko": {"watch": "▶ YouTube에서 영상 보기", "date": "공개일",
+           "prev": "← 이전 크리처", "next": "다음 크리처 →",
+           "back": "도감 톱으로 돌아가기"},
+    "zh": {"watch": "▶ 在YouTube观看视频", "date": "发布日期",
+           "prev": "← 上一个生物", "next": "下一个生物 →",
+           "back": "返回图鉴首页"},
 }
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -421,6 +444,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 </footer>
 <script>
 const EPISODES = %%DATA%%;
+const DETAIL_SUFFIX = "%%DETAIL_SUFFIX%%";
 const S = %%STRINGS%%;
 const CHIP_DEFS = %%CHIPS%%;
 const pad = n => String(n).padStart(2, "0");
@@ -488,6 +512,7 @@ function render(){
       '<span class="cat">' + esc(e.category) + '</span>' +
       '<p class="hook">' + dispHook + '</p>' +
       '<div class="badges">' + badge + '</div></div>';
+    if (e.detail) return '<a class="card" href="creature/' + String(e.no).padStart(3, "0") + DETAIL_SUFFIX + '.html">' + inner + '</a>';
     return st === "live"
       ? '<a class="card" href="' + e.youtube_url + '" target="_blank" rel="noopener">' + inner + '</a>'
       : '<div class="card' + (st === "planned" ? " planned" : "") + '">' + inner + '</div>';
@@ -560,6 +585,7 @@ def episode_view(e, lang):
         "status": e["status"],
         "date": e.get("date"),
         "youtube_url": e.get("youtube_url"),
+        "detail": e["status"] in DETAIL_STATUSES,
     }
 
 
@@ -637,6 +663,7 @@ def build_page(episodes, lang, today):
         "%%SEARCH_ARIA%%": L["search_aria"],
         "%%FOOT_YT%%": L["foot_yt"],
         "%%FOOT_PRIVACY%%": L["foot_privacy"],
+        "%%DETAIL_SUFFIX%%": DETAIL_SUFFIX[lang],
         "%%DATA%%": json.dumps([episode_view(e, lang) for e in episodes], ensure_ascii=False),
         "%%STRINGS%%": json.dumps(strings, ensure_ascii=False),
         "%%CHIPS%%": json.dumps(chips, ensure_ascii=False),
@@ -646,7 +673,347 @@ def build_page(episodes, lang, today):
     return html
 
 
-def build_sitemap(today):
+DETAIL_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="%%HTML_LANG%%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+%%GA_TAG%%
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESC%%">
+<link rel="canonical" href="%%CANONICAL%%">
+%%HREFLANG%%
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:type" content="website">
+<meta property="og:url" content="%%CANONICAL%%">
+<meta property="og:site_name" content="%%SITE_NAME%%">
+<meta property="og:locale" content="%%OG_LOCALE%%">
+<meta property="og:image" content="%%OG_IMAGE%%">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%%TITLE%%">
+<meta name="twitter:description" content="%%DESC%%">
+<meta name="twitter:image" content="%%OG_IMAGE%%">
+<script type="application/ld+json">
+%%JSONLD%%
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04060f; --bg2:#081026; --panel:#0d173a; --panel2:#080f26;
+    --text:#f2f0e6; --muted:#a9b2cf; --line2:#2c3d78;
+    --yellow:#ffd23f; --red:#ff4136; --cyan:#2fc4ff;
+    --live:#2fe07c; --soon:#ffb02e; --making:#2fc4ff;
+    --display:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    --pop:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:
+      radial-gradient(rgba(130,160,255,.07) 1.2px, transparent 1.4px),
+      linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);
+    background-size:22px 22px, 100% 100%;
+    color:var(--text); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",
+    "Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif; line-height:1.6;
+    overflow-x:hidden;}
+  a{color:inherit;}
+  ::selection{background:var(--yellow); color:#191100;}
+  .lang-switch{position:absolute; top:14px; right:14px; z-index:5; display:flex; gap:6px;}
+  .lang-switch a{font-family:var(--pop); font-size:.78rem; font-weight:800; letter-spacing:.06em;
+    padding:4px 11px; border:2.5px solid #000; border-radius:6px; background:var(--panel2);
+    color:var(--muted); box-shadow:3px 3px 0 #000; text-decoration:none;}
+  .lang-switch a:hover{color:var(--text); transform:translateY(-1px);}
+  .lang-switch a.on{background:var(--yellow); color:#191100;}
+  .topbar{position:relative; max-width:880px; margin:0 auto; padding:20px 16px 4px;}
+  .logo{display:inline-block; font-family:var(--pop); font-size:.78rem; font-weight:800;
+    letter-spacing:.28em; color:#fff; background:linear-gradient(180deg,#ff5a3c,#e8232a);
+    border:3px solid #000; border-radius:8px; box-shadow:4px 4px 0 #000;
+    padding:5px 13px 5px 16px; transform:rotate(-2.5deg); text-decoration:none;}
+  main{max-width:880px; margin:0 auto; padding:22px 16px 60px;}
+  .panel{position:relative; background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:3px solid var(--line2); border-radius:14px; overflow:hidden;
+    box-shadow:8px 8px 0 rgba(0,0,0,.55);}
+  .media{position:relative;}
+  .thumb{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#05070f;}
+  .thumb-ph{aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(rgba(47,196,255,.16) 1.6px, transparent 1.8px),
+      radial-gradient(ellipse at 50% 120%, rgba(47,196,255,.18), transparent 70%), #060b1e;
+    background-size:15px 15px, 100% 100%;
+    font-family:var(--display); font-size:3.4rem; font-weight:900; letter-spacing:.12em;
+    color:transparent; -webkit-text-stroke:2px var(--yellow);}
+  .sticker{position:absolute; top:12px; left:12px; z-index:2; font-family:var(--pop);
+    font-size:.9rem; font-weight:800; letter-spacing:.08em; color:#191100;
+    background:var(--yellow); border:2.5px solid #000; border-radius:6px;
+    box-shadow:3px 3px 0 #000; padding:4px 12px; transform:rotate(-5deg);}
+  .body{padding:20px 22px 24px;}
+  h1{font-family:var(--display); font-size:clamp(1.7rem,5.4vw,2.6rem); font-weight:900;
+    line-height:1.3; margin-bottom:10px;}
+  .cat{display:inline-block; font-size:.78rem; font-weight:800; color:var(--yellow);
+    border:2px solid rgba(255,210,63,.55); padding:2px 11px; border-radius:6px;}
+  .badges{display:flex; gap:7px; flex-wrap:wrap; margin:14px 0 4px;}
+  .badge{font-family:var(--pop); font-size:.78rem; font-weight:800; padding:4px 12px;
+    border-radius:6px; letter-spacing:.04em; border:2px solid #000; box-shadow:2px 2px 0 #000;}
+  .b-live{background:var(--live); color:#04140a;}
+  .b-soon{background:var(--soon); color:#1d1200;}
+  .b-making{background:var(--making); color:#03141d;}
+  .b-early{background:var(--red); color:#fff; transform:rotate(-2deg);}
+  .daterow{font-family:var(--pop); font-size:.9rem; font-weight:800; color:var(--muted); margin-top:8px;}
+  .daterow b{color:var(--text);}
+  .hook{font-size:1.02rem; color:var(--text); margin-top:14px; line-height:1.8;}
+  .hook.teaser{color:var(--muted);}
+  .btn{display:inline-block; font-family:var(--pop); padding:13px 28px; border-radius:12px;
+    font-weight:800; text-decoration:none; font-size:1rem; border:3px solid #000;
+    box-shadow:6px 6px 0 rgba(0,0,0,.65); transition:transform .12s, box-shadow .12s;
+    margin-top:22px; background:linear-gradient(180deg,#ff5a3c,#e8232a); color:#fff;
+    transform:rotate(-1.2deg);}
+  .btn:hover{transform:rotate(0deg) translateY(-2px);}
+  .btn:active{transform:translate(3px,3px); box-shadow:3px 3px 0 rgba(0,0,0,.65);}
+  .nav{display:flex; gap:12px; justify-content:space-between; align-items:stretch;
+    margin-top:26px; flex-wrap:wrap;}
+  .nav a{flex:1 1 0; min-width:140px; text-align:center; font-family:var(--pop);
+    font-weight:800; font-size:.88rem; text-decoration:none; padding:11px 10px;
+    border-radius:10px; border:3px solid var(--line2); background:var(--panel2);
+    color:var(--muted); box-shadow:5px 5px 0 rgba(0,0,0,.5);}
+  .nav a:hover{color:var(--text); border-color:var(--yellow);}
+  .nav a small{display:block; font-size:.74rem; color:var(--cyan); margin-top:2px;}
+  .nav .spacer{flex:1 1 0; min-width:140px;}
+  footer{border-top:4px solid var(--yellow); background:#05070f;
+    padding:26px 16px 38px; text-align:center; color:var(--muted); font-size:.85rem;}
+  footer a{color:var(--cyan); text-decoration:none; font-weight:700;}
+  footer .links{display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;}
+  @media (max-width:640px){
+    .lang-switch{top:10px; right:10px; gap:5px;}
+    .lang-switch a{font-size:.7rem; padding:3px 8px; border-width:2px; box-shadow:2px 2px 0 #000;}
+    .thumb-ph{font-size:2.2rem; -webkit-text-stroke:1.5px var(--yellow);}
+    .body{padding:16px 15px 20px;}
+    .nav a,.nav .spacer{min-width:110px;}
+  }
+</style>
+</head>
+<body>
+<nav class="lang-switch" aria-label="Language">%%LANG_SWITCH%%</nav>
+<div class="topbar"><a class="logo" href="%%TOP_HREF%%">WORLD CREATURE ZUKAN</a></div>
+<main>
+  <article class="panel">
+    <div class="media">%%MEDIA%%<div class="sticker">%%NO%%</div></div>
+    <div class="body">
+      <h1>%%NAME%%</h1>
+      <span class="cat">%%CATEGORY%%</span>
+      <div class="badges">%%BADGES%%</div>
+      %%DATEROW%%
+      <p class="hook%%TEASER_CLS%%">%%HOOK%%</p>
+      %%WATCH%%
+    </div>
+  </article>
+  <nav class="nav">%%NAV%%</nav>
+</main>
+<footer>
+  <div class="links">
+    <a href="%%TOP_HREF%%">%%SITE_NAME%%</a>
+    <a href="https://www.youtube.com/@world_creature_zukan" target="_blank" rel="noopener">%%FOOT_YT%%</a>
+    <a href="%%PRIVACY_HREF%%">%%FOOT_PRIVACY%%</a>
+  </div>
+  <div>© %%SITE_NAME%%</div>
+</footer>
+</body>
+</html>
+"""
+
+
+def detail_filename(no, lang):
+    return f"{no:03d}{DETAIL_SUFFIX[lang]}.html"
+
+
+def detail_url(no, lang):
+    return f"{SITE}/creature/{detail_filename(no, lang)}"
+
+
+def fmt_date_full(d, lang):
+    if not d:
+        return ""
+    y, m, dd = (int(x) for x in d.split("-"))
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    if lang == "en":
+        return f"{months[m - 1]} {dd}, {y}"
+    if lang == "ko":
+        return f"{y}년 {m}월 {dd}일"
+    return f"{y}年{m}月{dd}日"
+
+
+def build_detail_jsonld(e, lang, live):
+    L = LANGS[lang]
+    url = detail_url(e["no"], lang)
+    if live:
+        video = {
+            "@type": "VideoObject",
+            "name": name_of(e, lang),
+            "description": hook_of(e, lang) or L["desc"],
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{e['youtube_url'].split('/')[-1]}/hqdefault.jpg",
+            "url": e["youtube_url"],
+        }
+        if e.get("date"):
+            video["uploadDate"] = e["date"]
+        data = {
+            "@context": "https://schema.org",
+            "@type": "ItemPage",
+            "name": f"{name_of(e, lang)} | {L['site_name']}",
+            "url": url,
+            "inLanguage": lang,
+            "isPartOf": {"@type": "WebSite", "name": L["site_name"], "url": page_url(lang)},
+            "mainEntity": video,
+        }
+    else:
+        # 未公開分は本名・フックを構造化データにも一切出さない
+        data = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": f"No.{e['no']:03d} | {L['site_name']}",
+            "url": url,
+            "inLanguage": lang,
+            "isPartOf": {"@type": "WebSite", "name": L["site_name"], "url": page_url(lang)},
+        }
+    return json.dumps(data, ensure_ascii=False, indent=1)
+
+
+def build_detail_page(e, lang, today, prev_e, next_e):
+    L = LANGS[lang]
+    D = DETAIL_STRINGS[lang]
+    J = L["js"]
+    live = is_live(e, today)
+    no3 = f"{e['no']:03d}"
+    esc = lambda s: html_lib.escape(str(s or ""), quote=True)
+
+    if live:
+        disp_name = name_of(e, lang)
+        title = f"{disp_name} | No.{no3} | {L['site_name']}"
+        desc = hook_of(e, lang) or L["desc"]
+        og_image = f"https://i.ytimg.com/vi/{e['youtube_url'].split('/')[-1]}/hqdefault.jpg"
+        media = (f'<img class="thumb" src="{og_image}" alt="{esc(disp_name)}">')
+        hook_html = esc(hook_of(e, lang))
+        teaser_cls = ""
+        watch = (f'<a class="btn" href="{e["youtube_url"]}" target="_blank" '
+                 f'rel="noopener">{esc(D["watch"])}</a>')
+        badges = f'<span class="badge b-live">{esc(J["badge_live"])}</span>'
+    else:
+        disp_name = "？？？"
+        title = f"？？？ | No.{no3} | {L['site_name']}"
+        desc = J["teaser"]
+        og_image = OG_IMAGE
+        media = '<div class="thumb-ph">？？？</div>'
+        hook_html = esc(J["teaser"])
+        teaser_cls = " teaser"
+        watch = ""
+        if e["status"] == "in_production":
+            btxt = J["badge_making"]
+            if e.get("date"):
+                btxt += J["making_suffix"].replace("{d}", fmt_date(e["date"], J))
+            badges = f'<span class="badge b-making">{esc(btxt)}</span>'
+        else:
+            btxt = J["soon_fmt"].replace("{d}", fmt_date(e["date"], J)) if e.get("date") else J["teaser"]
+            badges = f'<span class="badge b-soon">{esc(btxt)}</span>'
+    if e["no"] == 298:
+        badges += f'<span class="badge b-early">{esc(J["badge_early"])}</span>'
+
+    daterow = ""
+    if e.get("date"):
+        daterow = (f'<div class="daterow">{esc(D["date"])}：<b>'
+                   f'{esc(fmt_date_full(e["date"], lang))}</b></div>')
+
+    hreflang = "\n".join(
+        f'<link rel="alternate" hreflang="{l}" href="{detail_url(e["no"], l)}">'
+        for l in LANG_ORDER)
+    hreflang += (f'\n<link rel="alternate" hreflang="x-default" '
+                 f'href="{detail_url(e["no"], "ja")}">')
+    switcher = "".join(
+        f'<a href="{detail_filename(e["no"], l)}" hreflang="{l}"' +
+        (' class="on"' if l == lang else "") + f'>{LANG_LABEL[l]}</a>'
+        for l in LANG_ORDER)
+
+    def nav_link(target, label):
+        if target is None:
+            return '<span class="spacer"></span>'
+        t_live = is_live(target, today)
+        t_name = name_of(target, lang) if t_live else "？？？"
+        return (f'<a href="{detail_filename(target["no"], lang)}">{esc(label)}'
+                f'<small>No.{target["no"]:03d} {esc(t_name)}</small></a>')
+
+    nav = (nav_link(prev_e, D["prev"]) +
+           f'<a href="../{LANG_FILE[lang]}">{esc(D["back"])}</a>' +
+           nav_link(next_e, D["next"]))
+
+    html = DETAIL_TEMPLATE
+    repl = {
+        "%%GA_TAG%%": GA_SNIPPET,
+        "%%HTML_LANG%%": lang,
+        "%%TITLE%%": esc(title),
+        "%%DESC%%": esc(desc),
+        "%%CANONICAL%%": detail_url(e["no"], lang),
+        "%%HREFLANG%%": hreflang,
+        "%%OG_LOCALE%%": OG_LOCALE[lang],
+        "%%OG_IMAGE%%": og_image,
+        "%%SITE_NAME%%": esc(L["site_name"]),
+        "%%JSONLD%%": build_detail_jsonld(e, lang, live),
+        "%%LANG_SWITCH%%": switcher,
+        "%%TOP_HREF%%": f"../{LANG_FILE[lang]}",
+        "%%PRIVACY_HREF%%": "../privacy.html",
+        "%%MEDIA%%": media,
+        "%%NO%%": f"No.{no3}",
+        "%%NAME%%": esc(disp_name),
+        "%%CATEGORY%%": esc(translate_category(e["category"], lang)),
+        "%%BADGES%%": badges,
+        "%%DATEROW%%": daterow,
+        "%%TEASER_CLS%%": teaser_cls,
+        "%%HOOK%%": hook_html,
+        "%%WATCH%%": watch,
+        "%%NAV%%": nav,
+        "%%FOOT_YT%%": esc(L["foot_yt"]),
+        "%%FOOT_PRIVACY%%": esc(L["foot_privacy"]),
+    }
+    for k, v in repl.items():
+        html = html.replace(k, v)
+    return html
+
+
+def fmt_date(d, J):
+    """LANGS[*]['js']['date_fmt'] 形式で日付を整形する（トップページJSと同一規則）。"""
+    if not d:
+        return ""
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    _, m, dd = (int(x) for x in d.split("-"))
+    return (J["date_fmt"].replace("{m}", str(m)).replace("{d}", str(dd))
+            .replace("{mon}", months[m - 1]))
+
+
+def detail_targets(episodes):
+    return sorted((e for e in episodes if e["status"] in DETAIL_STATUSES),
+                  key=lambda e: e["no"])
+
+
+def build_detail_pages(episodes, today):
+    targets = detail_targets(episodes)
+    outdir = os.path.join(HERE, "creature")
+    os.makedirs(outdir, exist_ok=True)
+    count = 0
+    for i, e in enumerate(targets):
+        prev_e = targets[i - 1] if i > 0 else None
+        next_e = targets[i + 1] if i + 1 < len(targets) else None
+        for lang in LANG_ORDER:
+            html = build_detail_page(e, lang, today, prev_e, next_e)
+            out = os.path.join(outdir, detail_filename(e["no"], lang))
+            with open(out, "w", encoding="utf-8") as f:
+                f.write(html)
+            count += 1
+    print(f"generated {count} detail pages in {outdir} "
+          f"({len(targets)} episodes x {len(LANG_ORDER)} langs)")
+    return targets
+
+
+def build_sitemap(episodes, today):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
              'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -658,6 +1025,15 @@ def build_sitemap(today):
         lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("ja")}"/>')
         lines.append(f"    <lastmod>{today}</lastmod>")
         lines.append("  </url>")
+    for e in detail_targets(episodes):
+        for lang in LANG_ORDER:
+            lines.append("  <url>")
+            lines.append(f"    <loc>{detail_url(e['no'], lang)}</loc>")
+            for l in LANG_ORDER:
+                lines.append(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{detail_url(e["no"], l)}"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{detail_url(e["no"], "ja")}"/>')
+            lines.append(f"    <lastmod>{today}</lastmod>")
+            lines.append("  </url>")
     lines.append("  <url>")
     lines.append(f"    <loc>{SITE}/privacy.html</loc>")
     lines.append(f"    <lastmod>{today}</lastmod>")
@@ -680,7 +1056,8 @@ def main():
         with open(out, "w", encoding="utf-8") as f:
             f.write(html)
         print(f"generated {out} ({len(html)} bytes, lang={lang})")
-    for name, content in [("sitemap.xml", build_sitemap(today)),
+    build_detail_pages(episodes, today)
+    for name, content in [("sitemap.xml", build_sitemap(episodes, today)),
                           ("robots.txt", build_robots())]:
         out = os.path.join(HERE, name)
         with open(out, "w", encoding="utf-8") as f:
